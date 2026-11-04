@@ -1,0 +1,43 @@
+@mixin colors {
+  color-scheme: dark;
+
+  --paper: #142019;
+  --surface: #1d2a22;
+  --panel: #1b2921;
+  --sidebar: #18251d;
+  --ink: #e3ece4;
+  --muted: #a7b7a9;
+  --line: #3b4f40;
+  --line-strong: #6a826f;
+  --mint: #294d38;
+  --mint-dark: #b4e3c4;
+  --dark: #0d1811;
+  --danger: #ffb0a6;
+  --danger-bg: #3c2420;
+  --amber: #e8c486;
+  --amber-bg: #382e1c;
+  --hover: #24382b;
+  --selected: #2b4132;
+  --source-bg: #203226;
+  --avatar-bg: #314536;
+  --accent-text: #9aba9f;
+  --accent-line: #5f9a6c;
+  --success: #86c697;
+  --status: #9cbd99;
+  --notice-text: #bccfbe;
+  --notice-accent: #b4e3c4;
+  --primary-bg: #b4e3c4;
+  --primary-hover: #caefd6;
+  --primary-text: #14231a;
+  --danger-button-bg: #a9352e;
+  --danger-button-text: #ffffff;
+  --switch-bg: #33483a;
+  --switch-border: #6a826f;
+  --switch-thumb: #f7f8f3;
+  --overlay: #020705b8;
+  --shadow-dialog: #00000066;
+  --shadow-popover: rgb(0 0 0 / 30%);
+  --decoration-bg: #12291b;
+  --decoration-dot: #83c19a;
+  --decoration-border: rgb(180 227 196 / 35%);
+}
