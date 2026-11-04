@@ -1,0 +1,10 @@
+# Local reference prototype
+/ai-lab.html
+
+# Machine-local assistant state
+/.agents/
+/.aws/
+/.codex/
+
+# Generated Symfony configuration reference
+/backend/config/reference.php
