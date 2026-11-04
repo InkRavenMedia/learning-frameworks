@@ -2,6 +2,8 @@ import { TextEncoder } from 'node:util'
 import { describe, it, expect, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia } from 'pinia'
+import { nextTick } from 'vue'
+import WorkspaceModal from '@/components/modals/WorkspaceModal/WorkspaceModal.vue'
 import { createI18n } from 'vue-i18n'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
@@ -11,7 +13,7 @@ import en from '@/i18n/messages/en'
 import { useWorkspaceStore } from '@/stores/workspace'
 
 describe('App', () => {
-  it('preserves the chat draft across page navigation', async () => {
+  it('opens workspace settings and preserves the chat draft across page navigation', async () => {
     vi.stubGlobal('TextEncoder', TextEncoder)
     localStorage.clear()
     const pinia = createPinia()
@@ -37,9 +39,18 @@ describe('App', () => {
     const wrapper = mount(App, {
       global: {
         plugins: [pinia, router, i18n],
+        stubs: { WorkspaceModal: true },
       },
     })
     try {
+      const modal = wrapper.getComponent(WorkspaceModal)
+      expect(modal.props('open')).toBe(false)
+      await wrapper.get('[aria-label="Open workspace settings"]').trigger('click')
+      expect(modal.props('open')).toBe(true)
+      modal.vm.$emit('close')
+      await nextTick()
+      expect(modal.props('open')).toBe(false)
+
       await wrapper.get('textarea').setValue('A draft to keep')
       await router.push('/knowledge')
       await flushPromises()
