@@ -1,0 +1,27 @@
+.header-mobile-menu-trigger {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+  padding: 0;
+
+  border: 1px solid var(--line);
+  color: var(--ink);
+
+  &:hover {
+    background: var(--panel);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mint-dark);
+    outline-offset: 3px;
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.5;
+  }
+}

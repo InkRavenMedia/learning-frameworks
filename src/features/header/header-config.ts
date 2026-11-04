@@ -1,5 +1,7 @@
 import type { SupportedLocale } from '@/i18n/locale'
 
+export const MOBILE_MENU_ID = 'mobile-menu'
+
 export const HEADER_TRANSLATION = {
   home: 'header.home',
   localOnly: 'header.localOnly',
@@ -28,3 +30,25 @@ export const LANGUAGE_TRANSLATION = {
   en: HEADER_TRANSLATION.english,
   de: HEADER_TRANSLATION.german,
 } as const satisfies Record<SupportedLocale, HeaderTranslationKey>
+
+export interface NavigationRouteMetadata {
+  translationKey: HeaderTranslationKey
+  order: number
+}
+
+function isHeaderTranslationKey(value: unknown): value is HeaderTranslationKey {
+  return Object.values(HEADER_TRANSLATION).some((translationKey) => {
+    return translationKey === value
+  })
+}
+
+export function isNavigationRouteMetadata(value: unknown): value is NavigationRouteMetadata {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    'translationKey' in value &&
+    isHeaderTranslationKey(value.translationKey) &&
+    'order' in value &&
+    typeof value.order === 'number'
+  )
+}

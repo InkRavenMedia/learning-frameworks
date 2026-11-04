@@ -1,0 +1,50 @@
+.header {
+  height: 80px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 40px;
+
+  padding: 0 34px;
+
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  background: var(--paper);
+  border-bottom: 1px solid var(--line-strong);
+
+  &__desktop {
+    // Preserve the header grid while grouping the desktop content for visibility.
+    display: contents;
+  }
+
+  &__mobile-trigger {
+    display: none;
+  }
+
+  &__tools {
+    display: flex;
+    align-items: center;
+    align-self: center;
+    justify-self: end;
+    gap: 18px;
+  }
+
+  @media (max-width: 1280px) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding-inline: 20px;
+
+    &__desktop {
+      display: none;
+    }
+
+    &__mobile-trigger {
+      display: block;
+      justify-self: end;
+    }
+  }
+}

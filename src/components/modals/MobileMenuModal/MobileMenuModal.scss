@@ -1,0 +1,111 @@
+.mobile-menu-modal {
+  --header-control-size: 44px;
+  --header-select-font: 12px var(--mono);
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background: var(--overlay);
+  }
+
+  &__heading {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 20px;
+    padding: max(18px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 18px
+      max(20px, env(safe-area-inset-left));
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  &__close {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--line);
+
+    &:hover {
+      background: var(--panel);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mint-dark);
+      outline-offset: 3px;
+    }
+
+    svg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.5;
+    }
+  }
+
+  &__body {
+    width: 100%;
+    max-width: 720px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    margin-inline: auto;
+    padding: 24px max(20px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom))
+      max(20px, env(safe-area-inset-left));
+  }
+
+  &__settings {
+    margin-top: auto;
+  }
+
+  &__label {
+    margin-bottom: 14px;
+    color: var(--muted);
+    font: 10px var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  &__setting {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+
+    > span {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__status {
+    margin-top: 24px;
+  }
+}

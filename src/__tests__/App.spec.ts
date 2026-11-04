@@ -2,20 +2,24 @@ import { TextEncoder } from 'node:util'
 import { describe, it, expect, vi } from 'vitest'
 import { flushPromises, mount } from '@vue/test-utils'
 import { createPinia } from 'pinia'
-import { nextTick } from 'vue'
-import WorkspaceModal from '@/components/modals/WorkspaceModal/WorkspaceModal.vue'
 import { createI18n } from 'vue-i18n'
+import { nextTick } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
 import App from '../App.vue'
 import ChatView from '@/views/ChatView/ChatView.vue'
+import KnowledgeView from '@/views/KnowledgeView/KnowledgeView.vue'
 import en from '@/i18n/messages/en'
 import { useWorkspaceStore } from '@/stores/workspace'
+import WorkspaceModal from '@/components/modals/WorkspaceModal/WorkspaceModal.vue'
+import MobileMenuModal from '@/components/modals/MobileMenuModal/MobileMenuModal.vue'
+import { initializeTheme } from '@/features/theme/use-theme'
 
 describe('App', () => {
-  it('opens workspace settings and preserves the chat draft across page navigation', async () => {
+  it('connects the header to the modal host and preserves the chat draft across page navigation', async () => {
     vi.stubGlobal('TextEncoder', TextEncoder)
     localStorage.clear()
+    initializeTheme()
     const pinia = createPinia()
     const router = createRouter({
       history: createMemoryHistory(),
@@ -29,7 +33,7 @@ describe('App', () => {
         {
           path: '/knowledge',
           name: 'knowledge',
-          component: { template: '<div>Knowledge</div>' },
+          component: KnowledgeView,
           meta: { navigation: { translationKey: 'header.knowledge', order: 2 } },
         },
       ],
@@ -39,10 +43,28 @@ describe('App', () => {
     const wrapper = mount(App, {
       global: {
         plugins: [pinia, router, i18n],
-        stubs: { WorkspaceModal: true },
+        stubs: { WorkspaceModal: true, MobileMenuModal: true },
       },
     })
     try {
+      expect(wrapper.find('.header-logo').text()).toBe('AI/Lab')
+      expect(wrapper.find('.header-local-indicator').text()).toBe('LOCAL ONLY')
+      expect(wrapper.find('[aria-label="Open workspace settings"]').exists()).toBe(true)
+      expect(wrapper.find('[aria-label="Open navigation menu"]').exists()).toBe(true)
+      const mobileMenu = wrapper.getComponent(MobileMenuModal)
+      await wrapper.get('[aria-label="Open navigation menu"]').trigger('click')
+      expect(mobileMenu.props('open')).toBe(true)
+      expect(wrapper.get('[aria-label="Open navigation menu"]').attributes('aria-expanded')).toBe(
+        'true',
+      )
+      mobileMenu.vm.$emit('close')
+      await nextTick()
+      expect(mobileMenu.props('open')).toBe(false)
+      const themeSwitch = wrapper.get('[role="switch"]')
+      expect(themeSwitch.attributes('aria-checked')).toBe('true')
+      await themeSwitch.trigger('click')
+      expect(document.documentElement.dataset.theme).toBe('light')
+
       const modal = wrapper.getComponent(WorkspaceModal)
       expect(modal.props('open')).toBe(false)
       await wrapper.get('[aria-label="Open workspace settings"]').trigger('click')
@@ -57,10 +79,14 @@ describe('App', () => {
       await router.push('/chat')
       await flushPromises()
       expect(wrapper.get<HTMLTextAreaElement>('textarea').element.value).toBe('A draft to keep')
+      expect(themeSwitch.attributes('aria-checked')).toBe('false')
+      expect(document.documentElement.dataset.theme).toBe('light')
     } finally {
       wrapper.unmount()
       useWorkspaceStore(pinia).$dispose()
       vi.unstubAllGlobals()
+      localStorage.removeItem('ai-lab.theme')
+      initializeTheme()
     }
   })
 })
