@@ -1,0 +1,66 @@
+export default {
+  home: 'AI Lab – Startseite',
+  localOnly: 'NUR LOKAL',
+  workspaceSettings: 'Arbeitsbereich-Einstellungen öffnen',
+  language: 'Sprache',
+  english: 'English',
+  german: 'Deutsch',
+  darkMode: 'Dunkler Modus',
+  switchToDark: 'Zum dunklen Modus wechseln',
+  switchToLight: 'Zum hellen Modus wechseln',
+  openMenu: 'Navigationsmenü öffnen',
+  closeMenu: 'Navigationsmenü schließen',
+  mobileMenu: 'Navigationsmenü',
+  mainNavigation: 'Hauptnavigation',
+  preferences: 'Einstellungen',
+  workspace: 'Arbeitsbereich & Sicherungen',
+  workspaceDialog: {
+    eyebrow: 'ARBEITSBEREICH / DEINE DATEN',
+    title: 'Dein lokaler Arbeitsbereich.',
+    sessionHeading: 'Läuft in dieser Sitzung.',
+    savedHeading: 'In diesem Browser gespeichert.',
+    description:
+      'Erkunde die lokale Demo. Es ist kein Modell verbunden und es werden keine Dokumente hochgeladen.',
+    storageNotice:
+      'Unterhaltungen werden derzeit im Arbeitsspeicher gehalten und beim Verlassen der Chat-Seite oder Neuladen der App gelöscht.',
+    close: 'Arbeitsbereich-Einstellungen schließen',
+    done: 'Zurück zum Erkunden',
+    footer: 'LOKALE DATEN / KEINE CLOUD',
+    export: 'Arbeitsbereich exportieren',
+    import: 'JSON importieren',
+    backupNotice:
+      'Sicherungen enthalten Quelltexte, Unterhaltungen und Aktivitäten. Bewahre sie privat auf. Reine Aktivitätsexporte können nicht als Arbeitsbereich importiert werden.',
+    demoHeading: 'Fehlerfälle erkunden.',
+    demoDescription:
+      'Mit den Demo-Einstellungen kannst du Ladezeiten, leere Ergebnisse und die Wiederherstellung erkunden.',
+    slow: 'Simulierte Vorgänge verlangsamen',
+    noResults: 'Keine Suchtreffer zurückgeben',
+    failNext: 'Den nächsten passenden Vorgang einmal fehlschlagen lassen',
+    failureNone: 'Keine — normales Verhalten',
+    failureIngestion: 'Nächste Dokumentindexierung',
+    failureChat: 'Nächste Chatantwort',
+    failureTool: 'Nächste Werkzeugausführung',
+    failureHelp:
+      'Der nächste passende Vorgang schlägt fehl. Danach wird diese Einstellung zurückgesetzt.',
+    resetHeading: 'Ein neuer Anfang.',
+    resetDescription:
+      'Stelle die drei Beispieldokumente wieder her und entferne lokale Unterhaltungen, Dokumente und Aktivitäten. Ohne Sicherung kann dies nicht rückgängig gemacht werden.',
+    reset: 'Arbeitsbereich zurücksetzen',
+    resetConfirmHeading: 'Neu anfangen?',
+    restoreHeading: 'Diesen Arbeitsbereich wiederherstellen?',
+    restore: 'Arbeitsbereich wiederherstellen',
+    replaceWarning:
+      'Dies ersetzt deine lokalen Dokumente, Unterhaltungen, Einstellungen und Aktivitäten und stoppt laufende Demo-Vorgänge. Exportiere zuerst eine Sicherung, um deine bisherige Arbeit zu behalten.',
+    cancel: 'Abbrechen',
+    exported: 'Arbeitsbereich exportiert. Diese Datei enthält deine lokalen Texte.',
+    restored:
+      'Arbeitsbereich wiederhergestellt. Dokumente, Unterhaltungen und Aktivitäten sind verbunden.',
+    resetDone: 'Arbeitsbereich auf die ursprünglichen Beispiele zurückgesetzt.',
+    operationFailed:
+      'Der Vorgang konnte nicht abgeschlossen werden. Dein Arbeitsbereich wurde nicht ersetzt.',
+  },
+  chat: 'Chat',
+  knowledge: 'Wissen',
+  mcpTools: 'MCP-Werkzeuge',
+  activity: 'Aktivität',
+}
