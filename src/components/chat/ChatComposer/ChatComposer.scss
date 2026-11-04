@@ -1,0 +1,49 @@
+.chat-composer {
+  flex-shrink: 0;
+
+  padding-top: 14px;
+
+  &__box {
+    border: 1px solid var(--ink);
+
+    background: var(--surface);
+  }
+
+  &__label {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+  }
+
+  &__input {
+    display: block;
+
+    width: 100%;
+    min-height: 78px;
+    max-height: 180px;
+
+    padding: 16px 17px 5px;
+
+    resize: vertical;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+    color: var(--ink);
+
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.6;
+
+    &:focus-visible {
+      outline: 2px solid var(--mint-dark);
+      outline-offset: -3px;
+    }
+  }
+}

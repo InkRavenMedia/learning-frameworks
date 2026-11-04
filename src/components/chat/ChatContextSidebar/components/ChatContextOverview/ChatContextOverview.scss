@@ -1,0 +1,104 @@
+.chat-context-sidebar {
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  &__eyebrow-icon {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 auto;
+
+    stroke-width: 1.75;
+  }
+
+  &__title {
+    margin-top: 27px;
+
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+  }
+
+  &__description {
+    margin-top: 10px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  &__flow {
+    margin-top: 30px;
+  }
+
+  &__step {
+    position: relative;
+
+    display: flex;
+    gap: 11px;
+
+    padding-bottom: 26px;
+
+    &:not(:last-child)::after {
+      content: '';
+
+      position: absolute;
+      top: 27px;
+      left: 12px;
+
+      width: 1px;
+      height: calc(100% - 28px);
+
+      background: var(--line-strong);
+    }
+  }
+
+  &__number {
+    display: grid;
+    place-items: center;
+
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--line);
+    background: var(--selected);
+
+    font-family: var(--mono);
+    font-size: 9px;
+  }
+
+  &__step:first-child &__number {
+    border-color: var(--accent-line);
+    background: var(--mint);
+  }
+
+  &__step-content {
+    strong {
+      display: block;
+      padding-top: 3px;
+
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    p {
+      margin-top: 4px;
+
+      color: var(--muted);
+
+      font-size: 10px;
+      line-height: 1.7;
+    }
+  }
+}

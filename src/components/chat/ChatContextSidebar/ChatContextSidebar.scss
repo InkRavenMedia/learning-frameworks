@@ -1,0 +1,29 @@
+.chat-context-sidebar {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  padding: 29px 21px 24px;
+
+  border-left: 1px solid var(--line);
+
+  background: var(--sidebar);
+}
+
+@media (min-width: 1700px) {
+  .chat-context-sidebar {
+    padding: 35px 30px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .chat-context-sidebar {
+    padding-inline: 17px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .chat-context-sidebar {
+    display: none;
+  }
+}

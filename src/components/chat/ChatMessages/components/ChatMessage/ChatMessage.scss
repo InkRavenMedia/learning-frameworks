@@ -1,0 +1,139 @@
+.chat-message {
+  padding: 22px 0;
+
+  border-bottom: 1px solid var(--line);
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 11px;
+
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+
+    width: 22px;
+    height: 22px;
+
+    background: var(--mint);
+  }
+
+  &__avatar-icon {
+    width: 13px;
+    height: 13px;
+
+    stroke-width: 1.75;
+  }
+
+  &__mode {
+    margin-left: auto;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    text-transform: uppercase;
+  }
+
+  &__content {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 5px 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+  }
+
+  &__status-dot {
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: var(--status);
+  }
+
+  &__sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin-top: 18px;
+    padding: 0;
+
+    list-style: none;
+  }
+
+  &__source {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    max-width: 100%;
+    padding: 6px 8px;
+
+    border: 1px solid var(--line);
+
+    background: var(--source-bg);
+
+    font-size: 12px;
+
+    cursor: pointer;
+    touch-action: manipulation;
+
+    &:hover {
+      border-color: var(--line-strong);
+      background: var(--selected);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--mint-dark);
+      outline-offset: 2px;
+    }
+  }
+
+  &--user {
+    .chat-message__avatar {
+      background: var(--avatar-bg);
+    }
+
+    .chat-message__content {
+      font-size: 16px;
+      line-height: 1.6;
+    }
+  }
+
+  &--failed {
+    .chat-message__content {
+      color: var(--danger);
+    }
+  }
+
+  &--failed,
+  &--rejected {
+    .chat-message__status-dot {
+      background: var(--danger);
+    }
+  }
+
+  &--cancelled {
+    .chat-message__status-dot {
+      background: var(--muted);
+    }
+  }
+}

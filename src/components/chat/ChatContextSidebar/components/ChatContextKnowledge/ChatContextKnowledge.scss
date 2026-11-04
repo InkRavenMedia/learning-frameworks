@@ -1,0 +1,49 @@
+.chat-context-sidebar {
+  &__library {
+    padding-top: 19px;
+
+    border-top: 1px solid var(--line);
+  }
+
+  &__muted {
+    color: var(--muted);
+
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  &__stat {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 11px;
+
+    font-size: 11px;
+
+    span:last-child {
+      font-family: var(--mono);
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    margin-top: 14px;
+    padding: 5px 0;
+
+    color: var(--muted);
+    font-size: 11px;
+  }
+
+  &__link-icon {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+
+    stroke-width: 1.75;
+  }
+}

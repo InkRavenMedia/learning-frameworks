@@ -1,0 +1,162 @@
+import { defineStore } from 'pinia'
+import { computed, onScopeDispose, ref, shallowRef, triggerRef } from 'vue'
+import type { InjectionKey } from 'vue'
+
+import { createWorkspaceEngine } from '@/features/workspace/prototype-services'
+import type { FailureTarget, WorkspaceState } from '@/features/workspace/workspace-types'
+import type { ChatMode } from '@/types/chat'
+
+export const useWorkspaceStore = defineStore('workspace', () => {
+  const engine = createWorkspaceEngine()
+  const state = shallowRef(engine.store.get())
+  const storage = ref(engine.store.status())
+  const busyConversationIds = ref<string[]>([])
+  const operations = new Map<string, { controller: AbortController; promise: Promise<void> }>()
+
+  const unsubscribe = engine.store.subscribe((value) => {
+    state.value = value
+    triggerRef(state)
+  })
+  const refreshStorage = () => {
+    storage.value = engine.store.status()
+  }
+  document.addEventListener('ai:storage', refreshStorage)
+
+  const activeConversation = computed(() =>
+    state.value.conversations.find(
+      (conversation) => conversation.id === state.value.settings.activeConversationId,
+    ),
+  )
+
+  function setSimulation(key: 'slow' | 'noResults', value: boolean) {
+    engine.store.update((workspace) => {
+      workspace.settings.simulation[key] = value
+    })
+  }
+
+  function setFailure(value: FailureTarget) {
+    engine.store.update((workspace) => {
+      workspace.settings.simulation.failNext = value
+    })
+  }
+
+  function selectConversation(id: string) {
+    if (!state.value.conversations.some((conversation) => conversation.id === id)) return false
+    engine.store.update((workspace) => {
+      workspace.settings.activeConversationId = id
+    })
+    return true
+  }
+
+  function setDraft(value: string) {
+    engine.store.update(() => {
+      if (activeConversation.value) activeConversation.value.draft = value
+    })
+  }
+
+  function setMode(value: ChatMode) {
+    engine.store.update(() => {
+      if (activeConversation.value) activeConversation.value.mode = value
+    })
+  }
+
+  function newConversation() {
+    const conversation = engine.store.createConversation()
+    engine.store.update((workspace) => {
+      workspace.conversations.push(conversation)
+      workspace.settings.activeConversationId = conversation.id
+    })
+  }
+
+  function sendMessage(conversationId: string, text: string, mode: ChatMode) {
+    if (operations.has(conversationId)) return operations.get(conversationId)!.promise
+    engine.store.update((workspace) => {
+      const conversation = workspace.conversations.find((item) => item.id === conversationId)
+      if (conversation) conversation.mode = mode
+    })
+    const controller = new AbortController()
+    busyConversationIds.value.push(conversationId)
+    const promise = engine.services.chat
+      .sendMessage({
+        conversationId,
+        text,
+        signal: controller.signal,
+        requestApproval: async (request) =>
+          window.confirm(`Allow ${request.name}?\n\n${JSON.stringify(request.arguments, null, 2)}`),
+      })
+      .then(() => undefined)
+      .catch(() => {
+        // The service records errors on the response and its activity run.
+      })
+      .finally(() => {
+        operations.delete(conversationId)
+        busyConversationIds.value = busyConversationIds.value.filter((id) => id !== conversationId)
+      })
+    operations.set(conversationId, { controller, promise })
+    return promise
+  }
+
+  async function stopOperations() {
+    const pending = [...operations.values()]
+    pending.forEach(({ controller }) => controller.abort())
+    await Promise.allSettled(pending.map(({ promise }) => promise))
+  }
+
+  function exportWorkspace() {
+    engine.store.flush()
+    return engine.store.export()
+  }
+
+  async function readBackup(file: File) {
+    if (file.size > 30 * 1048576)
+      throw new Error('A workspace backup must be no larger than 30 MiB.')
+    let input: unknown
+    try {
+      input = JSON.parse(await file.text())
+    } catch {
+      throw new Error('This file is not valid JSON. Your current workspace has not been changed.')
+    }
+    return engine.store.validateState(input)
+  }
+
+  async function restoreWorkspace(input: WorkspaceState) {
+    const validated = engine.store.validateState(input)
+    await stopOperations()
+    engine.store.import(validated)
+    refreshStorage()
+  }
+
+  async function resetWorkspace() {
+    await stopOperations()
+    engine.store.reset()
+    refreshStorage()
+  }
+
+  onScopeDispose(() => {
+    operations.forEach(({ controller }) => controller.abort())
+    unsubscribe()
+    engine.store.dispose()
+    document.removeEventListener('ai:storage', refreshStorage)
+  })
+
+  return {
+    state,
+    storage,
+    activeConversation,
+    busyConversationIds,
+    setSimulation,
+    setFailure,
+    selectConversation,
+    setDraft,
+    setMode,
+    newConversation,
+    sendMessage,
+    exportWorkspace,
+    readBackup,
+    restoreWorkspace,
+    resetWorkspace,
+  }
+})
+
+export type WorkspaceStore = ReturnType<typeof useWorkspaceStore>
+export const workspaceKey: InjectionKey<WorkspaceStore> = Symbol('workspace')

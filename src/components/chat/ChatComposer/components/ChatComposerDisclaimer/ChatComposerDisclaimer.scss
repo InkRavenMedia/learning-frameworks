@@ -1,0 +1,18 @@
+.chat-composer__disclaimer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-top: 9px;
+
+  color: var(--muted);
+
+  font-size: 12px;
+  line-height: 1.4;
+
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

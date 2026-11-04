@@ -1,11 +1,15 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import { provide } from 'vue'
+import { RouterView } from 'vue-router'
+import { useWorkspaceStore, workspaceKey } from '@/stores/workspace'
+
+provide(workspaceKey, useWorkspaceStore())
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div class="app">
+    <main class="app-content">
+      <RouterView />
+    </main>
+  </div>
 </template>
-
-<style scoped></style>

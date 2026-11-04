@@ -1,0 +1,63 @@
+.chat-main {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 29px 36px 18px;
+
+  &__header {
+    flex-shrink: 0;
+    margin-bottom: 8px;
+  }
+
+  &__scroll {
+    flex: 1;
+
+    min-height: 0;
+    padding-right: 3px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+  }
+
+  &__composer {
+    flex-shrink: 0;
+  }
+}
+
+@media (min-width: 1700px) {
+  .chat-main {
+    padding: 35px max(40px, calc((100vw - 1500px) / 2)) 28px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .chat-main {
+    padding-inline: 26px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .chat-main {
+    padding-inline: 35px;
+  }
+}
+
+@media (max-width: 760px) {
+  .chat-main {
+    width: 100%;
+    padding: 20px 25px 15px;
+  }
+}
+
+@media (max-width: 470px) {
+  .chat-main {
+    padding-inline: 20px;
+  }
+}

@@ -1,0 +1,74 @@
+.chat-conversation-sidebar {
+  &__label {
+    color: var(--muted);
+
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    max-height: 340px;
+    margin-top: 13px;
+
+    overflow-y: auto;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    width: 100%;
+    padding: 12px 9px;
+
+    border-left: 2px solid transparent;
+
+    color: var(--muted);
+    font-size: 11px;
+    text-align: left;
+
+    span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &:hover {
+      background: var(--hover);
+    }
+
+    &--active {
+      border-left-color: var(--ink);
+      background: var(--selected);
+      color: var(--ink);
+    }
+  }
+
+  &__item-icon {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+
+    stroke-width: 1.75;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 16px;
+
+    padding: 8px 11px 0;
+
+    button {
+      padding: 5px 0;
+
+      color: var(--muted);
+      font-size: 11px;
+    }
+  }
+}

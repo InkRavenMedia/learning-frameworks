@@ -1,0 +1,39 @@
+.chat-context-sidebar {
+  &__notice {
+    margin: auto -1px 0;
+    padding: 18px;
+
+    background: var(--dark);
+    color: var(--notice-text);
+
+    p {
+      margin-top: 9px;
+
+      color: var(--notice-text);
+
+      font-size: 11px;
+      line-height: 1.75;
+    }
+  }
+
+  &__notice-title {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    color: var(--notice-accent);
+
+    font-family: var(--mono);
+    font-size: 9px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  &__notice-icon {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 auto;
+
+    stroke-width: 1.75;
+  }
+}
