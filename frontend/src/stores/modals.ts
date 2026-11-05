@@ -6,6 +6,10 @@ export const MODAL_NAME = {
   mobileMenu: 'mobileMenu',
 } as const
 
+export const MODAL_EVENTS = {
+  close: 'close',
+} as const
+
 type ModalName = (typeof MODAL_NAME)[keyof typeof MODAL_NAME]
 
 export const useModalStore = defineStore('modals', () => {

@@ -4,14 +4,13 @@ import { ref, watchEffect } from 'vue'
 
 import { useTranslations } from '@/i18n/use-translations'
 import { useWorkspaceControls } from '@/features/workspace/use-workspace-controls'
+import { MODAL_EVENTS } from '@/stores/modals'
 
 const props = defineProps<{
   open: boolean
 }>()
 
-defineEmits<{
-  close: []
-}>()
+defineEmits([MODAL_EVENTS.close])
 
 const dialog = ref<HTMLDialogElement | null>(null)
 const { translate } = useTranslations()
@@ -52,7 +51,7 @@ watchEffect(
       ref="dialog"
       class="workspace-modal"
       aria-labelledby="workspace-dialog-title"
-      @close="$emit('close')"
+      @close="$emit(MODAL_EVENTS.close)"
     >
       <header class="workspace-modal__heading">
         <div>
@@ -68,7 +67,7 @@ watchEffect(
           type="button"
           class="workspace-modal__close"
           :aria-label="translate('header.workspaceDialog.close')"
-          @click="$emit('close')"
+          @click="$emit(MODAL_EVENTS.close)"
         >
           <X aria-hidden="true" />
         </button>
@@ -215,7 +214,7 @@ watchEffect(
 
       <footer class="workspace-modal__footer">
         <span>{{ translate('header.workspaceDialog.footer') }}</span>
-        <button type="button" class="workspace-modal__done" @click="$emit('close')">
+        <button type="button" class="workspace-modal__done" @click="$emit(MODAL_EVENTS.close)">
           {{ translate('header.workspaceDialog.done') }}
           <ArrowRight :size="15" aria-hidden="true" />
         </button>

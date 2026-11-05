@@ -10,12 +10,13 @@ import HeaderWorkspaceTrigger from '@/components/header/HeaderWorkspaceTrigger/H
 import HeaderLocalIndicator from '@/components/header/HeaderLocalIndicator/HeaderLocalIndicator.vue'
 import { HEADER_EVENTS, MOBILE_MENU_ID } from '@/features/header/header-config'
 import { useMobileMenu } from '@/features/header/use-mobile-menu'
+import { MODAL_EVENTS } from '@/stores/modals'
 
 const props = defineProps<{ open: boolean }>()
-const emit = defineEmits<{ close: [] }>()
+const emit = defineEmits([MODAL_EVENTS.close])
 const { dialog, translations, closeMenu, onDialogClose, openWorkspace } = useMobileMenu(
   toRef(props, 'open'),
-  () => emit('close'),
+  () => emit(MODAL_EVENTS.close),
 )
 </script>
 

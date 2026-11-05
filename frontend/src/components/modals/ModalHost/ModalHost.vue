@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import WorkspaceModal from '@/components/modals/WorkspaceModal/WorkspaceModal.vue'
 import MobileMenuModal from '@/components/modals/MobileMenuModal/MobileMenuModal.vue'
-import { MODAL_NAME, useModalStore } from '@/stores/modals'
+import { MODAL_EVENTS, MODAL_NAME, useModalStore } from '@/stores/modals'
 
 const modals = useModalStore()
 </script>
@@ -9,7 +9,10 @@ const modals = useModalStore()
 <template>
   <WorkspaceModal
     :open="modals.activeModal === MODAL_NAME.workspace"
-    @close="modals.close(MODAL_NAME.workspace)"
+    @[MODAL_EVENTS.close]="modals.close(MODAL_NAME.workspace)"
   />
-  <MobileMenuModal :open="modals.isMobileMenuOpen" @close="modals.close(MODAL_NAME.mobileMenu)" />
+  <MobileMenuModal
+    :open="modals.isMobileMenuOpen"
+    @[MODAL_EVENTS.close]="modals.close(MODAL_NAME.mobileMenu)"
+  />
 </template>

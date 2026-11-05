@@ -10,6 +10,7 @@ import App from '../App.vue'
 import ChatView from '@/views/ChatView/ChatView.vue'
 import KnowledgeView from '@/views/KnowledgeView/KnowledgeView.vue'
 import en from '@/i18n/messages/en'
+import { MODAL_EVENTS } from '@/stores/modals'
 import { useWorkspaceStore } from '@/stores/workspace'
 import WorkspaceModal from '@/components/modals/WorkspaceModal/WorkspaceModal.vue'
 import MobileMenuModal from '@/components/modals/MobileMenuModal/MobileMenuModal.vue'
@@ -57,7 +58,7 @@ describe('App', () => {
       expect(wrapper.get('[aria-label="Open navigation menu"]').attributes('aria-expanded')).toBe(
         'true',
       )
-      mobileMenu.vm.$emit('close')
+      mobileMenu.vm.$emit(MODAL_EVENTS.close)
       await nextTick()
       expect(mobileMenu.props('open')).toBe(false)
       const themeSwitch = wrapper.get('[role="switch"]')
@@ -69,7 +70,7 @@ describe('App', () => {
       expect(modal.props('open')).toBe(false)
       await wrapper.get('[aria-label="Open workspace settings"]').trigger('click')
       expect(modal.props('open')).toBe(true)
-      modal.vm.$emit('close')
+      modal.vm.$emit(MODAL_EVENTS.close)
       await nextTick()
       expect(modal.props('open')).toBe(false)
 
