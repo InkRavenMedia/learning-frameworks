@@ -26,7 +26,7 @@ const modals = useModalStore()
     </div>
     <div class="header__mobile-trigger">
       <HeaderMobileMenuTrigger
-        :expanded="modals.activeModal === MODAL_NAME.mobileMenu"
+        :expanded="modals.isMobileMenuOpen"
         :controls="MOBILE_MENU_ID"
         @open="modals.open(MODAL_NAME.mobileMenu)"
       />

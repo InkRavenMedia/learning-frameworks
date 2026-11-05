@@ -11,8 +11,5 @@ const modals = useModalStore()
     :open="modals.activeModal === MODAL_NAME.workspace"
     @close="modals.close(MODAL_NAME.workspace)"
   />
-  <MobileMenuModal
-    :open="modals.activeModal === MODAL_NAME.mobileMenu"
-    @close="modals.close(MODAL_NAME.mobileMenu)"
-  />
+  <MobileMenuModal :open="modals.isMobileMenuOpen" @close="modals.close(MODAL_NAME.mobileMenu)" />
 </template>

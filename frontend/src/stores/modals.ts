@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 
 export const MODAL_NAME = {
   workspace: 'workspace',
@@ -10,6 +10,7 @@ type ModalName = (typeof MODAL_NAME)[keyof typeof MODAL_NAME]
 
 export const useModalStore = defineStore('modals', () => {
   const activeModal = ref<ModalName | null>(null)
+  const isMobileMenuOpen = computed(() => activeModal.value === MODAL_NAME.mobileMenu)
 
   function open(name: ModalName) {
     activeModal.value = name
@@ -19,5 +20,5 @@ export const useModalStore = defineStore('modals', () => {
     if (activeModal.value === name) activeModal.value = null
   }
 
-  return { activeModal, open, close }
+  return { activeModal, isMobileMenuOpen, open, close }
 })
