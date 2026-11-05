@@ -55,6 +55,13 @@ const { dialog, translations, closeMenu, onDialogClose, openWorkspace } = useMob
 
         <section class="mobile-menu-modal__settings" :aria-label="translations.preferences">
           <h2 class="mobile-menu-modal__label">{{ translations.preferences }}</h2>
+          <div class="mobile-menu-modal__status">
+            <HeaderLocalIndicator />
+          </div>
+          <div class="mobile-menu-modal__setting">
+            <span>{{ translations.workspace }}</span>
+            <HeaderWorkspaceTrigger @[HEADER_EVENTS.openWorkspaceSettings]="openWorkspace" />
+          </div>
           <div class="mobile-menu-modal__setting">
             <span>{{ translations.language }}</span>
             <HeaderLanguageSelector />
@@ -62,13 +69,6 @@ const { dialog, translations, closeMenu, onDialogClose, openWorkspace } = useMob
           <div class="mobile-menu-modal__setting">
             <span>{{ translations.darkMode }}</span>
             <HeaderThemeToggle />
-          </div>
-          <div class="mobile-menu-modal__setting">
-            <span>{{ translations.workspace }}</span>
-            <HeaderWorkspaceTrigger @[HEADER_EVENTS.openWorkspaceSettings]="openWorkspace" />
-          </div>
-          <div class="mobile-menu-modal__status">
-            <HeaderLocalIndicator />
           </div>
         </section>
       </div>

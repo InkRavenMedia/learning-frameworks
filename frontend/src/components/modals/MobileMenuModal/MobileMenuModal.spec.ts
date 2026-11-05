@@ -95,6 +95,13 @@ describe('MobileMenuModal', () => {
     expect(dialog.querySelector('nav')?.classList.contains('header-navigation--vertical')).toBe(
       true,
     )
+    const preferences = dialog.querySelector('section[aria-label="Preferences"]')!
+    const controls = preferences.querySelectorAll(
+      '.header-local-indicator, [aria-label="Open workspace settings"], [role="combobox"], [role="switch"]',
+    )
+    expect(
+      Array.from(controls, (control) => control.getAttribute('aria-label') ?? control.textContent),
+    ).toEqual(['LOCAL ONLY', 'Open workspace settings', 'Language', 'Dark mode'])
 
     const cancel = new Event('cancel', { cancelable: true })
     dialog.dispatchEvent(cancel)
