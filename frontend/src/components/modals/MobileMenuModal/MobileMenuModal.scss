@@ -80,32 +80,4 @@
   &__settings {
     margin-top: auto;
   }
-
-  &__label {
-    margin-bottom: 14px;
-    color: var(--muted);
-    font: 10px var(--mono);
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-  }
-
-  &__setting {
-    min-height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding-block: 10px;
-    border-bottom: 1px solid var(--line);
-    font-size: 13px;
-
-    > span {
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
-  }
-
-  &__status {
-    margin-bottom: 14px;
-  }
 }

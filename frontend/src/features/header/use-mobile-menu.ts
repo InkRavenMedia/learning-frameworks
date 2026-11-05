@@ -16,10 +16,6 @@ export function useMobileMenu(isOpen: Readonly<Ref<boolean>>, onClose: () => voi
   const translations = computed(() => ({
     title: translate(HEADER_TRANSLATION.mobileMenu),
     close: translate(HEADER_TRANSLATION.closeMenu),
-    preferences: translate(HEADER_TRANSLATION.preferences),
-    language: translate(HEADER_TRANSLATION.language),
-    darkMode: translate(HEADER_TRANSLATION.darkMode),
-    workspace: translate(HEADER_TRANSLATION.workspace),
   }))
 
   function unlockScroll() {

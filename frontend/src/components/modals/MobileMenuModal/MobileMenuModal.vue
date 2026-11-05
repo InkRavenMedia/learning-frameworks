@@ -4,10 +4,7 @@ import { toRef } from 'vue'
 
 import HeaderLogo from '@/components/header/HeaderLogo/HeaderLogo.vue'
 import HeaderNavigation from '@/components/header/HeaderNavigation/HeaderNavigation.vue'
-import HeaderLanguageSelector from '@/components/header/HeaderLanguageSelector/HeaderLanguageSelector.vue'
-import HeaderThemeToggle from '@/components/header/HeaderThemeToggle/HeaderThemeToggle.vue'
-import HeaderWorkspaceTrigger from '@/components/header/HeaderWorkspaceTrigger/HeaderWorkspaceTrigger.vue'
-import HeaderLocalIndicator from '@/components/header/HeaderLocalIndicator/HeaderLocalIndicator.vue'
+import HeaderSettings from '@/components/header/HeaderSettings/HeaderSettings.vue'
 import {
   HEADER_EVENTS,
   MOBILE_MENU_ID,
@@ -53,24 +50,11 @@ const { dialog, translations, closeMenu, onDialogClose, openWorkspace } = useMob
           @[HEADER_EVENTS.navigate]="closeMenu"
         />
 
-        <section class="mobile-menu-modal__settings" :aria-label="translations.preferences">
-          <h2 class="mobile-menu-modal__label">{{ translations.preferences }}</h2>
-          <div class="mobile-menu-modal__status">
-            <HeaderLocalIndicator />
-          </div>
-          <div class="mobile-menu-modal__setting">
-            <span>{{ translations.workspace }}</span>
-            <HeaderWorkspaceTrigger @[HEADER_EVENTS.openWorkspaceSettings]="openWorkspace" />
-          </div>
-          <div class="mobile-menu-modal__setting">
-            <span>{{ translations.language }}</span>
-            <HeaderLanguageSelector />
-          </div>
-          <div class="mobile-menu-modal__setting">
-            <span>{{ translations.darkMode }}</span>
-            <HeaderThemeToggle />
-          </div>
-        </section>
+        <HeaderSettings
+          class="mobile-menu-modal__settings"
+          stacked
+          @[HEADER_EVENTS.openWorkspaceSettings]="openWorkspace"
+        />
       </div>
     </dialog>
   </Teleport>

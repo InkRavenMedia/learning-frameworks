@@ -25,11 +25,8 @@
   }
 
   &__tools {
-    display: flex;
-    align-items: center;
     align-self: center;
     justify-self: end;
-    gap: 18px;
   }
 
   @media (max-width: 1280px) {

@@ -1,10 +1,7 @@
 <script setup lang="ts">
 import HeaderNavigation from '@/components/header/HeaderNavigation/HeaderNavigation.vue'
 import HeaderLogo from '@/components/header/HeaderLogo/HeaderLogo.vue'
-import HeaderLocalIndicator from '@/components/header/HeaderLocalIndicator/HeaderLocalIndicator.vue'
-import HeaderWorkspaceTrigger from '@/components/header/HeaderWorkspaceTrigger/HeaderWorkspaceTrigger.vue'
-import HeaderLanguageSelector from '@/components/header/HeaderLanguageSelector/HeaderLanguageSelector.vue'
-import HeaderThemeToggle from '@/components/header/HeaderThemeToggle/HeaderThemeToggle.vue'
+import HeaderSettings from '@/components/header/HeaderSettings/HeaderSettings.vue'
 import HeaderMobileMenuTrigger from '@/components/header/HeaderMobileMenuTrigger/HeaderMobileMenuTrigger.vue'
 import { MODAL_NAME, useModalStore } from '@/stores/modals'
 import { HEADER_EVENTS } from '@/features/header/header-config'
@@ -17,14 +14,10 @@ const modals = useModalStore()
     <HeaderLogo />
     <div class="header__desktop">
       <HeaderNavigation />
-      <div class="header__tools">
-        <HeaderLocalIndicator />
-        <HeaderWorkspaceTrigger
-          @[HEADER_EVENTS.openWorkspaceSettings]="modals.open(MODAL_NAME.workspace)"
-        />
-        <HeaderLanguageSelector />
-        <HeaderThemeToggle />
-      </div>
+      <HeaderSettings
+        class="header__tools"
+        @[HEADER_EVENTS.openWorkspaceSettings]="modals.open(MODAL_NAME.workspace)"
+      />
     </div>
     <div class="header__mobile-trigger">
       <HeaderMobileMenuTrigger
