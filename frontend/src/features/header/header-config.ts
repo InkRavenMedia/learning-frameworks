@@ -2,6 +2,14 @@ import type { SupportedLocale } from '@/i18n/locale'
 
 export const MOBILE_MENU_ID = 'mobile-menu'
 
+export const NAVIGATION_ORIENTATION = {
+  horizontal: 'horizontal',
+  vertical: 'vertical',
+} as const
+
+export type NavigationOrientation =
+  (typeof NAVIGATION_ORIENTATION)[keyof typeof NAVIGATION_ORIENTATION]
+
 export const HEADER_EVENTS = {
   navigate: 'navigate',
   openMobileMenu: 'open-mobile-menu',

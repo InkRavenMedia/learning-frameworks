@@ -3,19 +3,25 @@ import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { getNavigationItemsForRoute } from '@/features/header/get-navigation-items-for-route'
-import { HEADER_EVENTS, HEADER_TRANSLATION } from '@/features/header/header-config'
+import {
+  HEADER_EVENTS,
+  HEADER_TRANSLATION,
+  NAVIGATION_ORIENTATION,
+  type NavigationOrientation,
+} from '@/features/header/header-config'
 import { useTranslations } from '@/i18n/use-translations'
 
 import HeaderNavigationItem from './components/HeaderNavigationItem/HeaderNavigationItem.vue'
 import type { NavigationItemData } from '@/types/navigation'
 
-withDefaults(defineProps<{ orientation?: 'horizontal' | 'vertical' }>(), {
-  orientation: 'horizontal',
+const props = withDefaults(defineProps<{ orientation?: NavigationOrientation }>(), {
+  orientation: NAVIGATION_ORIENTATION.horizontal,
 })
 defineEmits([HEADER_EVENTS.navigate])
 
 const router = useRouter()
 const { translate } = useTranslations()
+const isVertical = computed(() => props.orientation === NAVIGATION_ORIENTATION.vertical)
 
 const navigationItems = computed<NavigationItemData[]>(() =>
   router
@@ -28,14 +34,14 @@ const navigationItems = computed<NavigationItemData[]>(() =>
 <template>
   <nav
     class="header-navigation"
-    :class="{ 'header-navigation--vertical': orientation === 'vertical' }"
+    :class="{ 'header-navigation--vertical': isVertical }"
     :aria-label="translate(HEADER_TRANSLATION.mainNavigation)"
   >
     <HeaderNavigationItem
       v-for="item in navigationItems"
       :key="item.name"
       :item="item"
-      :vertical="orientation === 'vertical'"
+      :vertical="isVertical"
       @[HEADER_EVENTS.navigate]="$emit(HEADER_EVENTS.navigate)"
     />
   </nav>
