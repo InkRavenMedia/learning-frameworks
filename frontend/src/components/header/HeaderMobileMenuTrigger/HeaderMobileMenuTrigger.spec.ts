@@ -6,7 +6,7 @@ import { createI18n } from 'vue-i18n'
 import en from '@/i18n/messages/en'
 import de from '@/i18n/messages/de'
 
-import { HEADER_EVENTS } from '@/features/header/header-config'
+import { HEADER_EVENTS, MOBILE_MENU_ID } from '@/features/header/header-config'
 import HeaderMobileMenuTrigger from './HeaderMobileMenuTrigger.vue'
 
 describe('HeaderMobileMenuTrigger', () => {
@@ -26,17 +26,16 @@ describe('HeaderMobileMenuTrigger', () => {
     wrapper.unmount()
   })
 
-  it('reflects the parent-provided menu state and controlled element', async () => {
+  it('points at the mobile menu and reflects its expanded state', async () => {
     const i18n = createI18n({ legacy: false, locale: 'en', messages: { en } })
     const wrapper = mount(HeaderMobileMenuTrigger, { global: { plugins: [i18n] } })
     const button = wrapper.get('button')
 
     expect(button.attributes('aria-expanded')).toBe('false')
-    expect(button.attributes('aria-controls')).toBeUndefined()
+    expect(button.attributes('aria-controls')).toBe(MOBILE_MENU_ID)
 
-    await wrapper.setProps({ expanded: true, controls: 'mobile-menu' })
+    await wrapper.setProps({ expanded: true })
     expect(button.attributes('aria-expanded')).toBe('true')
-    expect(button.attributes('aria-controls')).toBe('mobile-menu')
     wrapper.unmount()
   })
 })

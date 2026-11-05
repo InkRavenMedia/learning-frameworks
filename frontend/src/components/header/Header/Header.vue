@@ -7,7 +7,7 @@ import HeaderLanguageSelector from '@/components/header/HeaderLanguageSelector/H
 import HeaderThemeToggle from '@/components/header/HeaderThemeToggle/HeaderThemeToggle.vue'
 import HeaderMobileMenuTrigger from '@/components/header/HeaderMobileMenuTrigger/HeaderMobileMenuTrigger.vue'
 import { MODAL_NAME, useModalStore } from '@/stores/modals'
-import { HEADER_EVENTS, MOBILE_MENU_ID } from '@/features/header/header-config'
+import { HEADER_EVENTS } from '@/features/header/header-config'
 
 const modals = useModalStore()
 </script>
@@ -29,7 +29,6 @@ const modals = useModalStore()
     <div class="header__mobile-trigger">
       <HeaderMobileMenuTrigger
         :expanded="modals.isMobileMenuOpen"
-        :controls="MOBILE_MENU_ID"
         @[HEADER_EVENTS.openMobileMenu]="modals.open(MODAL_NAME.mobileMenu)"
       />
     </div>
