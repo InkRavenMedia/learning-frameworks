@@ -2,6 +2,12 @@ import type { SupportedLocale } from '@/i18n/locale'
 
 export const MOBILE_MENU_ID = 'mobile-menu'
 
+export const HEADER_EVENTS = {
+  navigate: 'navigate',
+  openMobileMenu: 'open-mobile-menu',
+  openWorkspaceSettings: 'open-workspace-settings',
+} as const
+
 export const HEADER_TRANSLATION = {
   home: 'header.home',
   localOnly: 'header.localOnly',

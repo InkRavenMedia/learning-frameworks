@@ -8,7 +8,7 @@ import HeaderLanguageSelector from '@/components/header/HeaderLanguageSelector/H
 import HeaderThemeToggle from '@/components/header/HeaderThemeToggle/HeaderThemeToggle.vue'
 import HeaderWorkspaceTrigger from '@/components/header/HeaderWorkspaceTrigger/HeaderWorkspaceTrigger.vue'
 import HeaderLocalIndicator from '@/components/header/HeaderLocalIndicator/HeaderLocalIndicator.vue'
-import { MOBILE_MENU_ID } from '@/features/header/header-config'
+import { HEADER_EVENTS, MOBILE_MENU_ID } from '@/features/header/header-config'
 import { useMobileMenu } from '@/features/header/use-mobile-menu'
 
 const props = defineProps<{ open: boolean }>()
@@ -43,7 +43,7 @@ const { dialog, translations, closeMenu, onDialogClose, openWorkspace } = useMob
       </div>
 
       <div class="mobile-menu-modal__body">
-        <HeaderNavigation orientation="vertical" @navigate="closeMenu" />
+        <HeaderNavigation orientation="vertical" @[HEADER_EVENTS.navigate]="closeMenu" />
 
         <section class="mobile-menu-modal__settings" :aria-label="translations.preferences">
           <h2 class="mobile-menu-modal__label">{{ translations.preferences }}</h2>
@@ -57,7 +57,7 @@ const { dialog, translations, closeMenu, onDialogClose, openWorkspace } = useMob
           </div>
           <div class="mobile-menu-modal__setting">
             <span>{{ translations.workspace }}</span>
-            <HeaderWorkspaceTrigger @open="openWorkspace" />
+            <HeaderWorkspaceTrigger @[HEADER_EVENTS.openWorkspaceSettings]="openWorkspace" />
           </div>
           <div class="mobile-menu-modal__status">
             <HeaderLocalIndicator />

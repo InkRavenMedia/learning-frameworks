@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Menu } from '@lucide/vue'
 
-import { HEADER_TRANSLATION } from '@/features/header/header-config'
+import { HEADER_EVENTS, HEADER_TRANSLATION } from '@/features/header/header-config'
 import { useTranslations } from '@/i18n/use-translations'
 
 withDefaults(
@@ -12,9 +12,7 @@ withDefaults(
   { expanded: false },
 )
 
-defineEmits<{
-  open: []
-}>()
+defineEmits([HEADER_EVENTS.openMobileMenu])
 
 const { translate } = useTranslations()
 </script>
@@ -28,7 +26,7 @@ const { translate } = useTranslations()
     aria-haspopup="dialog"
     :aria-expanded="expanded"
     :aria-controls="controls"
-    @click="$emit('open')"
+    @click="$emit(HEADER_EVENTS.openMobileMenu)"
   >
     <Menu class="header-mobile-menu-trigger__icon" aria-hidden="true" />
   </button>

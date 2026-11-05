@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 
+import { HEADER_EVENTS } from '@/features/header/header-config'
 import type { NavigationItemData } from '@/types/navigation'
 
 const props = defineProps<{
@@ -8,7 +9,7 @@ const props = defineProps<{
   vertical?: boolean
 }>()
 
-defineEmits<{ navigate: [] }>()
+defineEmits([HEADER_EVENTS.navigate])
 
 const number = computed(() => String(props.item.order).padStart(2, '0'))
 </script>
@@ -18,7 +19,7 @@ const number = computed(() => String(props.item.order).padStart(2, '0'))
     :to="{ name: item.name }"
     class="header-navigation-item"
     :class="{ 'header-navigation-item--vertical': vertical }"
-    @click="$emit('navigate')"
+    @click="$emit(HEADER_EVENTS.navigate)"
   >
     <span class="header-navigation-number">
       {{ number }}

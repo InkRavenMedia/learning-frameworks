@@ -1,12 +1,10 @@
 <script setup lang="ts">
 import { SlidersHorizontal } from '@lucide/vue'
 
-import { HEADER_TRANSLATION } from '@/features/header/header-config'
+import { HEADER_EVENTS, HEADER_TRANSLATION } from '@/features/header/header-config'
 import { useTranslations } from '@/i18n/use-translations'
 
-defineEmits<{
-  open: []
-}>()
+defineEmits([HEADER_EVENTS.openWorkspaceSettings])
 
 const { translate } = useTranslations()
 </script>
@@ -17,7 +15,7 @@ const { translate } = useTranslations()
     class="header-workspace-trigger"
     :aria-label="translate(HEADER_TRANSLATION.workspaceSettings)"
     :title="translate(HEADER_TRANSLATION.workspaceSettings)"
-    @click="$emit('open')"
+    @click="$emit(HEADER_EVENTS.openWorkspaceSettings)"
   >
     <SlidersHorizontal class="header-workspace-trigger__icon" aria-hidden="true" />
   </button>
