@@ -6,7 +6,7 @@ import { getNavigationItemsForRoute } from '@/features/header/get-navigation-ite
 import { HEADER_TRANSLATION } from '@/features/header/header-config'
 import { useTranslations } from '@/i18n/use-translations'
 
-import HeaderNavigationItem from '../HeaderNavigationItem/HeaderNavigationItem.vue'
+import HeaderNavigationItem from './components/HeaderNavigationItem/HeaderNavigationItem.vue'
 import type { NavigationItemData } from '@/types/navigation'
 
 withDefaults(defineProps<{ orientation?: 'horizontal' | 'vertical' }>(), {
