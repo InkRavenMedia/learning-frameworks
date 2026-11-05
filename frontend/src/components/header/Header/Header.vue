@@ -6,7 +6,7 @@ import HeaderWorkspaceTrigger from '@/components/header/HeaderWorkspaceTrigger/H
 import HeaderLanguageSelector from '@/components/header/HeaderLanguageSelector/HeaderLanguageSelector.vue'
 import HeaderThemeToggle from '@/components/header/HeaderThemeToggle/HeaderThemeToggle.vue'
 import HeaderMobileMenuTrigger from '@/components/header/HeaderMobileMenuTrigger/HeaderMobileMenuTrigger.vue'
-import { useModalStore } from '@/stores/modals'
+import { MODAL_NAME, useModalStore } from '@/stores/modals'
 import { MOBILE_MENU_ID } from '@/features/header/header-config'
 
 const modals = useModalStore()
@@ -19,16 +19,16 @@ const modals = useModalStore()
       <HeaderNavigation />
       <div class="header__tools">
         <HeaderLocalIndicator />
-        <HeaderWorkspaceTrigger @open="modals.open('workspace')" />
+        <HeaderWorkspaceTrigger @open="modals.open(MODAL_NAME.workspace)" />
         <HeaderLanguageSelector />
         <HeaderThemeToggle />
       </div>
     </div>
     <div class="header__mobile-trigger">
       <HeaderMobileMenuTrigger
-        :expanded="modals.activeModal === 'mobileMenu'"
+        :expanded="modals.activeModal === MODAL_NAME.mobileMenu"
         :controls="MOBILE_MENU_ID"
-        @open="modals.open('mobileMenu')"
+        @open="modals.open(MODAL_NAME.mobileMenu)"
       />
     </div>
   </header>

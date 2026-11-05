@@ -11,7 +11,7 @@ import { HEADER_TRANSLATION, MOBILE_MENU_ID } from '@/features/header/header-con
 import { initializeTheme } from '@/features/theme/use-theme'
 import en from '@/i18n/messages/en'
 import de from '@/i18n/messages/de'
-import { useModalStore } from '@/stores/modals'
+import { MODAL_NAME, useModalStore } from '@/stores/modals'
 
 const originalShowModal = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'showModal')
 const originalClose = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'close')
@@ -80,7 +80,7 @@ async function openMenu() {
   })
   mounted.push(wrapper)
   const modals = useModalStore(pinia)
-  modals.open('mobileMenu')
+  modals.open(MODAL_NAME.mobileMenu)
   await nextTick()
   const dialog = document.querySelector<HTMLDialogElement>(`#${MOBILE_MENU_ID}`)!
   return { wrapper, modals, router, i18n, dialog }
@@ -134,7 +134,7 @@ describe('MobileMenuModal', () => {
     dialog.querySelector<HTMLButtonElement>('[role="switch"]')!.click()
     await nextTick()
     expect(document.documentElement.dataset.theme).toBe('light')
-    expect(modals.activeModal).toBe('mobileMenu')
+    expect(modals.activeModal).toBe(MODAL_NAME.mobileMenu)
     expect(dialog.open).toBe(true)
   })
 
@@ -145,7 +145,7 @@ describe('MobileMenuModal', () => {
 
     expect(dialog.open).toBe(false)
     expect(document.body.style.overflow).toBe('auto')
-    expect(modals.activeModal).toBe('workspace')
+    expect(modals.activeModal).toBe(MODAL_NAME.workspace)
     expect(wrapper.getComponent(WorkspaceModal).props('open')).toBe(true)
   })
 

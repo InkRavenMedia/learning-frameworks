@@ -1,7 +1,12 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 
-type ModalName = 'workspace' | 'mobileMenu'
+export const MODAL_NAME = {
+  workspace: 'workspace',
+  mobileMenu: 'mobileMenu',
+} as const
+
+type ModalName = (typeof MODAL_NAME)[keyof typeof MODAL_NAME]
 
 export const useModalStore = defineStore('modals', () => {
   const activeModal = ref<ModalName | null>(null)

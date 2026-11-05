@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router'
 
 import { HEADER_TRANSLATION, MOBILE_MENU_ID } from './header-config'
 import { useTranslations } from '@/i18n/use-translations'
-import { useModalStore } from '@/stores/modals'
+import { MODAL_NAME, useModalStore } from '@/stores/modals'
 
 export function useMobileMenu(isOpen: Readonly<Ref<boolean>>, onClose: () => void) {
   const dialog = ref<HTMLDialogElement | null>(null)
@@ -39,7 +39,7 @@ export function useMobileMenu(isOpen: Readonly<Ref<boolean>>, onClose: () => voi
   async function openWorkspace() {
     closeMenu()
     await nextTick()
-    modals.open('workspace')
+    modals.open(MODAL_NAME.workspace)
   }
 
   function onResize() {
