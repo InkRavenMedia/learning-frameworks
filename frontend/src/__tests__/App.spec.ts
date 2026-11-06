@@ -6,6 +6,7 @@ import { createI18n } from 'vue-i18n'
 import { nextTick } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
+import { version as appVersion } from '../../package.json'
 import App from '../App.vue'
 import ChatView from '@/views/ChatView/ChatView.vue'
 import KnowledgeView from '@/views/KnowledgeView/KnowledgeView.vue'
@@ -52,6 +53,9 @@ describe('App', () => {
       expect(wrapper.find('.header-local-indicator').text()).toBe('LOCAL ONLY')
       expect(wrapper.find('[aria-label="Open workspace settings"]').exists()).toBe(true)
       expect(wrapper.find('[aria-label="Open navigation menu"]').exists()).toBe(true)
+      const footer = wrapper.get('main.app-content + footer')
+      expect(footer.get('[role="status"]').text()).toBe('Saved locally')
+      expect(footer.text()).toContain(`AI LAB / V${appVersion}`)
       const mobileMenu = wrapper.getComponent(MobileMenuModal)
       await wrapper.get('[aria-label="Open navigation menu"]').trigger('click')
       expect(mobileMenu.props('open')).toBe(true)
@@ -77,11 +81,16 @@ describe('App', () => {
       await wrapper.get('textarea').setValue('A draft to keep')
       await router.push('/knowledge')
       await flushPromises()
+      expect(wrapper.get('main.app-content + footer').element).toBe(footer.element)
       await router.push('/chat')
       await flushPromises()
       expect(wrapper.get<HTMLTextAreaElement>('textarea').element.value).toBe('A draft to keep')
       expect(themeSwitch.attributes('aria-checked')).toBe('false')
       expect(document.documentElement.dataset.theme).toBe('light')
+
+      useWorkspaceStore(pinia).storage = { status: 'session', warning: 'Storage unavailable' }
+      await nextTick()
+      expect(footer.get('[role="status"]').text()).toBe('Session only')
     } finally {
       wrapper.unmount()
       useWorkspaceStore(pinia).$dispose()
