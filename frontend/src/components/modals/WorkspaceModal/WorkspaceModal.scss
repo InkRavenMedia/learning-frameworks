@@ -54,26 +54,6 @@
   text-transform: uppercase;
 }
 
-.workspace-modal__close {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-
-  display: grid;
-  place-items: center;
-  padding: 0;
-  transition: background var(--motion);
-
-  svg {
-    width: 22px;
-    height: 22px;
-  }
-
-  &:hover:not(:disabled) {
-    background: var(--hover);
-  }
-}
-
 .workspace-modal__body {
   padding: 24px 27px 28px;
 
@@ -118,16 +98,6 @@
   }
 }
 
-.workspace-modal__done {
-  background: var(--primary-bg);
-  color: var(--primary-text);
-
-  &:hover:not(:disabled) {
-    background: var(--primary-hover);
-    border-color: var(--primary-hover);
-  }
-}
-
 .workspace-modal__section + .workspace-modal__section {
   margin-top: 25px;
   padding-top: 24px;
@@ -139,54 +109,6 @@
   flex-wrap: wrap;
   gap: 9px;
   margin-top: 15px;
-}
-
-.workspace-modal__done,
-.workspace-modal__secondary,
-.workspace-modal__danger {
-  min-height: 42px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 11px;
-  padding: 10px 17px;
-  border: 1px solid var(--line-strong);
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-  transition:
-    background var(--motion),
-    color var(--motion),
-    border-color var(--motion);
-
-  svg {
-    flex-shrink: 0;
-  }
-}
-
-.workspace-modal__done {
-  border-color: var(--primary-bg);
-}
-
-.workspace-modal__secondary {
-  border-color: var(--line);
-  background: transparent;
-
-  &:hover:not(:disabled) {
-    background: var(--panel);
-    border-color: var(--ink);
-  }
-}
-
-.workspace-modal__danger {
-  border-color: var(--danger);
-  background: var(--danger-button-bg);
-  color: var(--danger-button-text);
-
-  &:hover:not(:disabled) {
-    color: var(--danger);
-    background: var(--danger-bg);
-  }
 }
 
 .workspace-modal__controls {
@@ -279,10 +201,6 @@
   color: var(--danger);
 }
 
-.workspace-modal button:disabled {
-  opacity: 0.5;
-}
-
 @media (max-width: 470px) {
   .workspace-modal {
     width: calc(100% - 18px);
@@ -305,7 +223,7 @@
       display: none;
     }
 
-    .workspace-modal__done {
+    .workspace-modal__footer-button {
       font-size: 11px;
       padding: 9px 12px;
     }

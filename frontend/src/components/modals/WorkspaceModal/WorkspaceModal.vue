@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { ArrowRight, Download, RefreshCw, Upload, X } from '@lucide/vue'
-import { ref, watchEffect } from 'vue'
+import { ref, watch, watchEffect } from 'vue'
 
+import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
+import { ButtonVariant } from '@/features/generic/button-config'
+import { useWorkspaceControls } from '@/features/workspace/use-workspace-controls'
 import { WORKSPACE_TRANSLATION } from '@/features/workspace/workspace-config'
 import { useTranslations } from '@/i18n/use-translations'
-import { useWorkspaceControls } from '@/features/workspace/use-workspace-controls'
 import { MODAL_EVENTS } from '@/stores/modals'
 
 const props = defineProps<{
@@ -17,8 +19,6 @@ const dialog = ref<HTMLDialogElement | null>(null)
 const { translate } = useTranslations()
 const {
   workspace,
-  importInput,
-  confirmationButton,
   confirmation,
   busy,
   error,
@@ -32,6 +32,11 @@ const {
   cancelReplacement,
   confirmReplacement,
 } = useWorkspaceControls()
+
+const importInput = ref<HTMLInputElement | null>(null)
+const confirmationButton = ref<InstanceType<typeof BaseButton> | null>(null)
+
+watch(confirmationButton, (button) => button?.focus(), { flush: 'post' })
 
 watchEffect(
   () => {
@@ -64,14 +69,13 @@ watchEffect(
           </h2>
         </div>
 
-        <button
-          type="button"
-          class="workspace-modal__close"
+        <BaseButton
+          :variant="ButtonVariant.Icon"
           :aria-label="translate(WORKSPACE_TRANSLATION.close)"
-          @click="$emit(MODAL_EVENTS.close)"
+          :action="() => $emit(MODAL_EVENTS.close)"
         >
           <X aria-hidden="true" />
-        </button>
+        </BaseButton>
       </header>
 
       <div class="workspace-modal__body">
@@ -90,24 +94,22 @@ watchEffect(
             {{ workspace.storage.warning }}
           </p>
           <div class="workspace-modal__actions">
-            <button
-              type="button"
-              class="workspace-modal__done"
+            <BaseButton
+              :variant="ButtonVariant.Primary"
               :disabled="busy || !!confirmation"
-              @click="exportWorkspace"
+              :action="exportWorkspace"
             >
               <Download :size="15" aria-hidden="true" />
               {{ translate(WORKSPACE_TRANSLATION.export) }}
-            </button>
-            <button
-              type="button"
-              class="workspace-modal__secondary"
+            </BaseButton>
+            <BaseButton
+              :variant="ButtonVariant.Secondary"
               :disabled="busy || !!confirmation"
-              @click="importInput?.click()"
+              :action="() => importInput?.click()"
             >
               <Upload :size="15" aria-hidden="true" />
               {{ translate(WORKSPACE_TRANSLATION.import) }}
-            </button>
+            </BaseButton>
             <input
               ref="importInput"
               type="file"
@@ -158,15 +160,14 @@ watchEffect(
           <h3>{{ translate(WORKSPACE_TRANSLATION.resetHeading) }}</h3>
           <p>{{ translate(WORKSPACE_TRANSLATION.resetDescription) }}</p>
           <div class="workspace-modal__actions">
-            <button
-              type="button"
-              class="workspace-modal__secondary"
+            <BaseButton
+              :variant="ButtonVariant.Secondary"
               :disabled="busy || !!confirmation"
-              @click="requestReset"
+              :action="requestReset"
             >
               <RefreshCw :size="15" aria-hidden="true" />
               {{ translate(WORKSPACE_TRANSLATION.reset) }}
-            </button>
+            </BaseButton>
           </div>
         </section>
 
@@ -182,12 +183,11 @@ watchEffect(
           </h3>
           <p>{{ translate(WORKSPACE_TRANSLATION.replaceWarning) }}</p>
           <div class="workspace-modal__actions">
-            <button
+            <BaseButton
               ref="confirmationButton"
-              type="button"
-              class="workspace-modal__danger"
+              :variant="ButtonVariant.Danger"
               :disabled="busy"
-              @click="confirmReplacement"
+              :action="confirmReplacement"
             >
               {{
                 translate(
@@ -196,15 +196,14 @@ watchEffect(
                     : WORKSPACE_TRANSLATION.reset,
                 )
               }}
-            </button>
-            <button
-              type="button"
-              class="workspace-modal__secondary"
+            </BaseButton>
+            <BaseButton
+              :variant="ButtonVariant.Secondary"
               :disabled="busy"
-              @click="cancelReplacement"
+              :action="cancelReplacement"
             >
               {{ translate(WORKSPACE_TRANSLATION.cancel) }}
-            </button>
+            </BaseButton>
           </div>
         </section>
         <p v-if="error" class="workspace-modal__error" role="alert">{{ error }}</p>
@@ -213,10 +212,14 @@ watchEffect(
 
       <footer class="workspace-modal__footer">
         <span>{{ translate(WORKSPACE_TRANSLATION.footer) }}</span>
-        <button type="button" class="workspace-modal__done" @click="$emit(MODAL_EVENTS.close)">
+        <BaseButton
+          class="workspace-modal__footer-button"
+          :variant="ButtonVariant.Primary"
+          :action="() => $emit(MODAL_EVENTS.close)"
+        >
           {{ translate(WORKSPACE_TRANSLATION.done) }}
           <ArrowRight :size="15" aria-hidden="true" />
-        </button>
+        </BaseButton>
       </footer>
     </dialog>
   </Teleport>

@@ -1,4 +1,4 @@
-import { computed, nextTick, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { WORKSPACE_TRANSLATION } from './workspace-config'
@@ -10,8 +10,6 @@ export function useWorkspaceControls() {
   const workspace = useWorkspaceStore()
   const router = useRouter()
   const { translate } = useTranslations()
-  const importInput = ref<HTMLInputElement | null>(null)
-  const confirmationButton = ref<HTMLButtonElement | null>(null)
   const confirmation = ref<'restore' | 'reset' | null>(null)
   const pendingImport = ref<WorkspaceState | null>(null)
   const busy = ref(false)
@@ -62,9 +60,6 @@ export function useWorkspaceControls() {
     try {
       pendingImport.value = await workspace.readBackup(file)
       confirmation.value = 'restore'
-      busy.value = false
-      await nextTick()
-      confirmationButton.value?.focus()
     } catch (cause) {
       error.value =
         cause instanceof Error ? cause.message : translate(WORKSPACE_TRANSLATION.operationFailed)
@@ -73,12 +68,10 @@ export function useWorkspaceControls() {
     }
   }
 
-  async function requestReset() {
+  function requestReset() {
     error.value = ''
     feedback.value = ''
     confirmation.value = 'reset'
-    await nextTick()
-    confirmationButton.value?.focus()
   }
 
   function cancelReplacement() {
@@ -112,8 +105,6 @@ export function useWorkspaceControls() {
 
   return {
     workspace,
-    importInput,
-    confirmationButton,
     confirmation,
     busy,
     error,
