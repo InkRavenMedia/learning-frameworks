@@ -20,10 +20,7 @@ const modals = useModalStore()
       />
     </div>
     <div class="header__mobile-trigger">
-      <HeaderMobileMenuTrigger
-        :expanded="modals.isMobileMenuOpen"
-        @[HEADER_EVENTS.openMobileMenu]="modals.open(MODAL_NAME.mobileMenu)"
-      />
+      <HeaderMobileMenuTrigger />
     </div>
   </header>
 </template>

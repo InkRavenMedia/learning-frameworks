@@ -1,4 +1,5 @@
 import { mount } from '@vue/test-utils'
+import { createPinia } from 'pinia'
 import { nextTick } from 'vue'
 import { describe, expect, it } from 'vitest'
 import { createI18n } from 'vue-i18n'
@@ -6,19 +7,18 @@ import { createI18n } from 'vue-i18n'
 import en from '@/i18n/messages/en'
 import de from '@/i18n/messages/de'
 
-import { HEADER_EVENTS, MOBILE_MENU_ID } from '@/features/header/header-config'
+import { MOBILE_MENU_ID } from '@/features/header/header-config'
+import { MODAL_NAME, useModalStore } from '@/stores/modals'
 import HeaderMobileMenuTrigger from './HeaderMobileMenuTrigger.vue'
 
 describe('HeaderMobileMenuTrigger', () => {
-  it('requests the mobile menu and translates its accessible label', async () => {
+  it('translates its accessible label', async () => {
     const i18n = createI18n({ legacy: false, locale: 'en', messages: { en, de } })
-    const wrapper = mount(HeaderMobileMenuTrigger, { global: { plugins: [i18n] } })
+    const wrapper = mount(HeaderMobileMenuTrigger, { global: { plugins: [createPinia(), i18n] } })
     const button = wrapper.get('button')
 
     expect(button.attributes('aria-label')).toBe('Open navigation menu')
     expect(button.attributes('aria-haspopup')).toBe('dialog')
-    await button.trigger('click')
-    expect(wrapper.emitted(HEADER_EVENTS.openMobileMenu)).toEqual([[]])
 
     i18n.global.locale.value = 'de'
     await nextTick()
@@ -26,16 +26,23 @@ describe('HeaderMobileMenuTrigger', () => {
     wrapper.unmount()
   })
 
-  it('points at the mobile menu and reflects its expanded state', async () => {
+  it('opens the mobile menu through the shared store and reflects its expanded state', async () => {
     const i18n = createI18n({ legacy: false, locale: 'en', messages: { en } })
-    const wrapper = mount(HeaderMobileMenuTrigger, { global: { plugins: [i18n] } })
+    const pinia = createPinia()
+    const wrapper = mount(HeaderMobileMenuTrigger, { global: { plugins: [pinia, i18n] } })
+    const modals = useModalStore(pinia)
     const button = wrapper.get('button')
 
     expect(button.attributes('aria-expanded')).toBe('false')
     expect(button.attributes('aria-controls')).toBe(MOBILE_MENU_ID)
 
-    await wrapper.setProps({ expanded: true })
+    await button.trigger('click')
+    expect(modals.activeModal).toBe(MODAL_NAME.mobileMenu)
     expect(button.attributes('aria-expanded')).toBe('true')
+
+    modals.close(MODAL_NAME.mobileMenu)
+    await nextTick()
+    expect(button.attributes('aria-expanded')).toBe('false')
     wrapper.unmount()
   })
 })

@@ -12,7 +12,6 @@ export type NavigationOrientation =
 
 export const HEADER_EVENTS = {
   navigate: 'navigate',
-  openMobileMenu: 'open-mobile-menu',
   openWorkspaceSettings: 'open-workspace-settings',
 } as const
 
