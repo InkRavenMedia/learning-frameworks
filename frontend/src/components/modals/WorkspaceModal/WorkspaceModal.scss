@@ -18,61 +18,61 @@
     outline: 2px solid var(--mint-dark);
     outline-offset: 4px;
   }
-}
 
-.workspace-modal__heading {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: var(--paper);
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 24px 27px 22px;
+  &__heading {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--paper);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 24px 27px 22px;
 
-  border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
 
-  h2 {
-    margin-top: 11px;
+    h2 {
+      margin-top: 11px;
 
-    font-size: 28px;
-    font-weight: 500;
-    line-height: 1.15;
-    letter-spacing: -0.8px;
-    overflow-wrap: anywhere;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.8px;
+      overflow-wrap: anywhere;
+    }
   }
-}
 
-.workspace-modal__eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--muted);
-  font: 9px/1.5 var(--mono);
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
-.workspace-modal__footer {
-  position: sticky;
-  bottom: 0;
-  z-index: 1;
-  background: var(--paper);
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 9px;
-  padding: 16px 27px;
-
-  border-top: 1px solid var(--line);
-
-  span {
-    margin-right: auto;
-    max-width: 210px;
+  &__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     color: var(--muted);
-    font-size: 12px;
+    font: 9px/1.5 var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+
+  &__footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 16px 27px;
+
+    border-top: 1px solid var(--line);
+
+    span {
+      margin-right: auto;
+      max-width: 210px;
+      color: var(--muted);
+      font-size: 12px;
+    }
   }
 }
 
@@ -80,26 +80,26 @@
   .workspace-modal {
     width: calc(100% - 18px);
     max-height: calc(100dvh - 20px);
-  }
 
-  .workspace-modal__heading {
-    padding: 20px;
-  }
-
-  .workspace-modal__heading h2 {
-    font-size: 24px;
-  }
-
-  .workspace-modal__footer {
-    padding: 14px 20px;
-
-    span {
-      display: none;
+    &__heading {
+      padding: 20px;
     }
 
-    .workspace-modal__footer-button {
-      font-size: 11px;
-      padding: 9px 12px;
+    &__heading h2 {
+      font-size: 24px;
+    }
+
+    &__footer {
+      padding: 14px 20px;
+
+      span {
+        display: none;
+      }
+
+      .workspace-modal__footer-button {
+        font-size: 11px;
+        padding: 9px 12px;
+      }
     }
   }
 }
