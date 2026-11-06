@@ -12,7 +12,7 @@ export const MODAL_EVENTS = {
 
 type ModalName = (typeof MODAL_NAME)[keyof typeof MODAL_NAME]
 
-export const useModalStore = defineStore('modals', () => {
+export const useModalStore = defineStore('modalVisibility', () => {
   const activeModal = ref<ModalName | null>(null)
   const isMobileMenuOpen = computed(() => activeModal.value === MODAL_NAME.mobileMenu)
 
