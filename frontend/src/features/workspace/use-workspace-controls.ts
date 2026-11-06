@@ -1,6 +1,7 @@
 import { computed, nextTick, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
+import { WORKSPACE_TRANSLATION } from './workspace-config'
 import { useTranslations } from '@/i18n/use-translations'
 import { useWorkspaceStore } from '@/stores/workspace'
 import type { FailureTarget, WorkspaceState } from './workspace-types'
@@ -41,10 +42,10 @@ export function useWorkspaceControls() {
       link.download = 'ai-lab-workspace.json'
       link.click()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
-      feedback.value = translate('header.workspaceDialog.exported')
+      feedback.value = translate(WORKSPACE_TRANSLATION.exported)
     } catch (cause) {
       error.value =
-        cause instanceof Error ? cause.message : translate('header.workspaceDialog.operationFailed')
+        cause instanceof Error ? cause.message : translate(WORKSPACE_TRANSLATION.operationFailed)
     }
   }
 
@@ -66,7 +67,7 @@ export function useWorkspaceControls() {
       confirmationButton.value?.focus()
     } catch (cause) {
       error.value =
-        cause instanceof Error ? cause.message : translate('header.workspaceDialog.operationFailed')
+        cause instanceof Error ? cause.message : translate(WORKSPACE_TRANSLATION.operationFailed)
     } finally {
       busy.value = false
     }
@@ -98,14 +99,12 @@ export function useWorkspaceControls() {
 
       cancelReplacement()
       feedback.value = translate(
-        action === 'restore'
-          ? 'header.workspaceDialog.restored'
-          : 'header.workspaceDialog.resetDone',
+        action === 'restore' ? WORKSPACE_TRANSLATION.restored : WORKSPACE_TRANSLATION.resetDone,
       )
       await router.push({ name: 'chat' })
     } catch (cause) {
       error.value =
-        cause instanceof Error ? cause.message : translate('header.workspaceDialog.operationFailed')
+        cause instanceof Error ? cause.message : translate(WORKSPACE_TRANSLATION.operationFailed)
     } finally {
       busy.value = false
     }

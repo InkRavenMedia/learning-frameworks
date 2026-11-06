@@ -2,6 +2,7 @@
 import { ArrowRight, Download, RefreshCw, Upload, X } from '@lucide/vue'
 import { ref, watchEffect } from 'vue'
 
+import { WORKSPACE_TRANSLATION } from '@/features/workspace/workspace-config'
 import { useTranslations } from '@/i18n/use-translations'
 import { useWorkspaceControls } from '@/features/workspace/use-workspace-controls'
 import { MODAL_EVENTS } from '@/stores/modals'
@@ -56,17 +57,17 @@ watchEffect(
       <header class="workspace-modal__heading">
         <div>
           <p class="workspace-modal__eyebrow">
-            {{ translate('header.workspaceDialog.eyebrow') }}
+            {{ translate(WORKSPACE_TRANSLATION.eyebrow) }}
           </p>
           <h2 id="workspace-dialog-title">
-            {{ translate('header.workspaceDialog.title') }}
+            {{ translate(WORKSPACE_TRANSLATION.title) }}
           </h2>
         </div>
 
         <button
           type="button"
           class="workspace-modal__close"
-          :aria-label="translate('header.workspaceDialog.close')"
+          :aria-label="translate(WORKSPACE_TRANSLATION.close)"
           @click="$emit(MODAL_EVENTS.close)"
         >
           <X aria-hidden="true" />
@@ -79,12 +80,12 @@ watchEffect(
             {{
               translate(
                 workspace.storage.status === 'saved'
-                  ? 'header.workspaceDialog.savedHeading'
-                  : 'header.workspaceDialog.sessionHeading',
+                  ? WORKSPACE_TRANSLATION.savedHeading
+                  : WORKSPACE_TRANSLATION.sessionHeading,
               )
             }}
           </h3>
-          <p>{{ translate('header.workspaceDialog.description') }}</p>
+          <p>{{ translate(WORKSPACE_TRANSLATION.description) }}</p>
           <p v-if="workspace.storage.warning" class="workspace-modal__notice" role="status">
             {{ workspace.storage.warning }}
           </p>
@@ -96,7 +97,7 @@ watchEffect(
               @click="exportWorkspace"
             >
               <Download :size="15" aria-hidden="true" />
-              {{ translate('header.workspaceDialog.export') }}
+              {{ translate(WORKSPACE_TRANSLATION.export) }}
             </button>
             <button
               type="button"
@@ -105,7 +106,7 @@ watchEffect(
               @click="importInput?.click()"
             >
               <Upload :size="15" aria-hidden="true" />
-              {{ translate('header.workspaceDialog.import') }}
+              {{ translate(WORKSPACE_TRANSLATION.import) }}
             </button>
             <input
               ref="importInput"
@@ -116,48 +117,46 @@ watchEffect(
             />
           </div>
           <p class="workspace-modal__storage-notice">
-            {{ translate('header.workspaceDialog.backupNotice') }}
+            {{ translate(WORKSPACE_TRANSLATION.backupNotice) }}
           </p>
         </section>
 
         <section class="workspace-modal__section">
-          <h3>{{ translate('header.workspaceDialog.demoHeading') }}</h3>
-          <p>{{ translate('header.workspaceDialog.demoDescription') }}</p>
+          <h3>{{ translate(WORKSPACE_TRANSLATION.demoHeading) }}</h3>
+          <p>{{ translate(WORKSPACE_TRANSLATION.demoDescription) }}</p>
           <div class="workspace-modal__controls">
             <label class="workspace-modal__toggle">
               <input v-model="slow" type="checkbox" />
-              <span>{{ translate('header.workspaceDialog.slow') }}</span>
+              <span>{{ translate(WORKSPACE_TRANSLATION.slow) }}</span>
             </label>
             <label class="workspace-modal__toggle">
               <input v-model="noResults" type="checkbox" />
-              <span>{{ translate('header.workspaceDialog.noResults') }}</span>
+              <span>{{ translate(WORKSPACE_TRANSLATION.noResults) }}</span>
             </label>
             <div class="workspace-modal__field">
-              <label for="workspace-failure">{{
-                translate('header.workspaceDialog.failNext')
-              }}</label>
+              <label for="workspace-failure">{{ translate(WORKSPACE_TRANSLATION.failNext) }}</label>
               <select id="workspace-failure" v-model="failNext">
-                <option value="">{{ translate('header.workspaceDialog.failureNone') }}</option>
+                <option value="">{{ translate(WORKSPACE_TRANSLATION.failureNone) }}</option>
                 <option value="ingestion">
-                  {{ translate('header.workspaceDialog.failureIngestion') }}
+                  {{ translate(WORKSPACE_TRANSLATION.failureIngestion) }}
                 </option>
                 <option value="chat">
-                  {{ translate('header.workspaceDialog.failureChat') }}
+                  {{ translate(WORKSPACE_TRANSLATION.failureChat) }}
                 </option>
                 <option value="tool">
-                  {{ translate('header.workspaceDialog.failureTool') }}
+                  {{ translate(WORKSPACE_TRANSLATION.failureTool) }}
                 </option>
               </select>
               <span class="workspace-modal__field-help">{{
-                translate('header.workspaceDialog.failureHelp')
+                translate(WORKSPACE_TRANSLATION.failureHelp)
               }}</span>
             </div>
           </div>
         </section>
 
         <section class="workspace-modal__section">
-          <h3>{{ translate('header.workspaceDialog.resetHeading') }}</h3>
-          <p>{{ translate('header.workspaceDialog.resetDescription') }}</p>
+          <h3>{{ translate(WORKSPACE_TRANSLATION.resetHeading) }}</h3>
+          <p>{{ translate(WORKSPACE_TRANSLATION.resetDescription) }}</p>
           <div class="workspace-modal__actions">
             <button
               type="button"
@@ -166,7 +165,7 @@ watchEffect(
               @click="requestReset"
             >
               <RefreshCw :size="15" aria-hidden="true" />
-              {{ translate('header.workspaceDialog.reset') }}
+              {{ translate(WORKSPACE_TRANSLATION.reset) }}
             </button>
           </div>
         </section>
@@ -176,12 +175,12 @@ watchEffect(
             {{
               translate(
                 confirmation === 'restore'
-                  ? 'header.workspaceDialog.restoreHeading'
-                  : 'header.workspaceDialog.resetConfirmHeading',
+                  ? WORKSPACE_TRANSLATION.restoreHeading
+                  : WORKSPACE_TRANSLATION.resetConfirmHeading,
               )
             }}
           </h3>
-          <p>{{ translate('header.workspaceDialog.replaceWarning') }}</p>
+          <p>{{ translate(WORKSPACE_TRANSLATION.replaceWarning) }}</p>
           <div class="workspace-modal__actions">
             <button
               ref="confirmationButton"
@@ -193,8 +192,8 @@ watchEffect(
               {{
                 translate(
                   confirmation === 'restore'
-                    ? 'header.workspaceDialog.restore'
-                    : 'header.workspaceDialog.reset',
+                    ? WORKSPACE_TRANSLATION.restore
+                    : WORKSPACE_TRANSLATION.reset,
                 )
               }}
             </button>
@@ -204,7 +203,7 @@ watchEffect(
               :disabled="busy"
               @click="cancelReplacement"
             >
-              {{ translate('header.workspaceDialog.cancel') }}
+              {{ translate(WORKSPACE_TRANSLATION.cancel) }}
             </button>
           </div>
         </section>
@@ -213,9 +212,9 @@ watchEffect(
       </div>
 
       <footer class="workspace-modal__footer">
-        <span>{{ translate('header.workspaceDialog.footer') }}</span>
+        <span>{{ translate(WORKSPACE_TRANSLATION.footer) }}</span>
         <button type="button" class="workspace-modal__done" @click="$emit(MODAL_EVENTS.close)">
-          {{ translate('header.workspaceDialog.done') }}
+          {{ translate(WORKSPACE_TRANSLATION.done) }}
           <ArrowRight :size="15" aria-hidden="true" />
         </button>
       </footer>
