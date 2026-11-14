@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ArrowUpRight } from '@lucide/vue'
 
+import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
+
 defineProps<{
   disabled: boolean
   keyboardHint: string
@@ -14,10 +16,10 @@ defineProps<{
       {{ keyboardHint }}
     </span>
 
-    <button type="submit" class="chat-composer__send" :disabled="disabled">
+    <BaseButton type="submit" class="chat-composer__send" :disabled="disabled">
       {{ sendButtonLabel }}
       <ArrowUpRight class="chat-composer__send-icon" aria-hidden="true" />
-    </button>
+    </BaseButton>
   </div>
 </template>
 

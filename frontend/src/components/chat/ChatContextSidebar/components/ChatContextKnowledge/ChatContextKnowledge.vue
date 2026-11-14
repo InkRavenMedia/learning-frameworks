@@ -37,10 +37,10 @@ const translations = useChatContextKnowledgeTranslations()
       </span>
     </div>
 
-    <button type="button" class="chat-context-sidebar__link">
+    <RouterLink class="chat-context-sidebar__link" :to="{ name: 'knowledge' }">
       {{ translations.exploreLibrary }}
       <ArrowUpRight class="chat-context-sidebar__link-icon" aria-hidden="true" />
-    </button>
+    </RouterLink>
   </div>
 </template>
 

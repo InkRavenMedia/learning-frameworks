@@ -16,7 +16,7 @@ const translations = useChatHeaderTranslations(toRef(props, 'modelLabel'))
     <div class="chat-header__eyebrow">
       <Plus class="chat-header__cross" aria-hidden="true" />
 
-      <span>{{ translations.conversationLabel }}</span>
+      <h1>{{ translations.conversationLabel }}</h1>
     </div>
 
     <div class="chat-header__model">

@@ -1,54 +1,40 @@
-import type { Ref } from 'vue'
+import { computed, shallowRef, type Ref } from 'vue'
 
-import type { ChatMessageData, ChatMode } from '@/types/chat'
+import type { WorkspaceStore } from '@/stores/workspace'
+import type { ChatMode } from '@/types/chat'
+import type { ChatSendRejection } from '@/features/workspace/workspace-types'
 
 interface ChatViewActionsInputs {
   draft: Ref<string>
   mode: Readonly<Ref<ChatMode>>
-  appendMessage?: (conversationId: string, message: ChatMessageData) => boolean
   activeConversationId: Readonly<Ref<string>>
-  sendMessage?: (conversationId: string, text: string, mode: ChatMode) => Promise<void>
+  sendMessage: WorkspaceStore['sendMessage']
 }
 
 export function useChatViewActions({
   draft,
   mode,
-  appendMessage,
   activeConversationId,
   sendMessage,
 }: ChatViewActionsInputs) {
-  function submitMessage() {
+  const rejection = shallowRef<{ id: string; reason: ChatSendRejection }>()
+  const sendRejection = computed(() =>
+    rejection.value?.id === activeConversationId.value ? rejection.value.reason : undefined,
+  )
+
+  async function submitMessage() {
     const content = draft.value.trim()
+    if (!content) return
 
-    if (!content) {
-      return
-    }
-
-    if (sendMessage) {
-      const operation = sendMessage(activeConversationId.value, content, mode.value)
-      draft.value = ''
-      return operation
-    }
-
-    const message: ChatMessageData = {
-      id: crypto.randomUUID(),
-      role: 'user',
-      content,
-      mode: mode.value,
-      status: 'complete',
-      sources: [],
-    }
-
-    const messageWasAppended = appendMessage?.(activeConversationId.value, message)
-
-    if (messageWasAppended) {
-      draft.value = ''
-    }
+    const id = activeConversationId.value
+    rejection.value = undefined
+    const reason = await sendMessage(id, content, mode.value)
+    if (reason) rejection.value = { id, reason }
   }
 
   function selectSuggestion(question: string) {
     draft.value = question
   }
 
-  return { submitMessage, selectSuggestion }
+  return { submitMessage, selectSuggestion, sendRejection }
 }

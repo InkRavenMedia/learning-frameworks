@@ -1,5 +1,11 @@
 // Local data and demo services migrated from ai-lab.html.
 // Rendering and application-bootstrap code are intentionally excluded.
+import {
+  DEFAULT_CONVERSATION_TITLE,
+  MAX_CONVERSATION_MESSAGES,
+  MAX_CONVERSATION_TITLE_LENGTH,
+} from './workspace-config'
+
 export function createWorkspaceEngine() {
   const AI = {}
   // js/core/utils.js
@@ -203,7 +209,7 @@ export function createWorkspaceEngine() {
     function createConversation() {
       return {
         id: uid('conversation'),
-        title: 'New exploration',
+        title: DEFAULT_CONVERSATION_TITLE,
         createdAt: now(),
         updatedAt: now(),
         mode: 'documents',
@@ -271,10 +277,10 @@ export function createWorkspaceEngine() {
       if (!isObject(input) || input.schemaVersion !== 1) invalid()
       const { documents, chunks, conversations, runs, settings } = input
       if (![documents, chunks, conversations, runs].every(Array.isArray)) invalid()
+      // Older builds could save more conversations than the UI now allows creating.
       if (
         documents.length > 200 ||
         chunks.length > 30000 ||
-        conversations.length > 200 ||
         runs.length > 100
       )
         invalid()
@@ -377,7 +383,8 @@ export function createWorkspaceEngine() {
         if (
           !isObject(conversation) ||
           !validId(conversation.id) ||
-          !validString(conversation.title, 200) ||
+          !validString(conversation.title, MAX_CONVERSATION_TITLE_LENGTH) ||
+          (conversation.titleEdited !== undefined && typeof conversation.titleEdited !== 'boolean') ||
           !validString(conversation.draft, 20000)
         )
           invalid()
@@ -396,7 +403,7 @@ export function createWorkspaceEngine() {
           invalid()
         if (
           !Array.isArray(conversation.messages) ||
-          conversation.messages.length > 1000 ||
+          conversation.messages.length > MAX_CONVERSATION_MESSAGES ||
           !unique(conversation.messages)
         )
           invalid()
@@ -1209,6 +1216,24 @@ export function createWorkspaceEngine() {
       }
       return { name: 'search_documents', arguments: { query: text, documentIds, limit: 4 } }
     }
+    const sendRejections = {
+      NOT_FOUND: 'This conversation no longer exists.',
+      BUSY: 'A response is already running in this conversation.',
+      INVALID_MESSAGE: 'Enter a message of 1–20,000 characters.',
+      CONVERSATION_FULL: 'Start a new conversation. This conversation has no room for a reply.',
+    }
+
+    function getSendRejection(conversationId, text) {
+      const conversation = store.get().conversations.find((item) => item.id === conversationId)
+      if (!conversation) return 'NOT_FOUND'
+      if (busyConversations.has(conversationId)) return 'BUSY'
+      if (typeof text !== 'string' || !text.trim() || text.length > 20000)
+        return 'INVALID_MESSAGE'
+      // A submission adds both the question and the answer.
+      if (conversation.messages.length + 2 > MAX_CONVERSATION_MESSAGES)
+        return 'CONVERSATION_FULL'
+    }
+
     async function sendMessage({
       conversationId,
       text,
@@ -1216,17 +1241,9 @@ export function createWorkspaceEngine() {
       onStatus = () => {},
       requestApproval,
     }) {
+      const rejection = getSendRejection(conversationId, text)
+      if (rejection) throw new AppError(rejection, sendRejections[rejection])
       const conversation = store.get().conversations.find((item) => item.id === conversationId)
-      if (!conversation) throw new AppError('NOT_FOUND', 'This conversation no longer exists.')
-      if (busyConversations.has(conversationId))
-        throw new AppError('BUSY', 'A response is already running in this conversation.')
-      if (typeof text !== 'string' || !text.trim() || text.length > 20000)
-        throw new AppError('INVALID_MESSAGE', 'Enter a message of 1–20,000 characters.')
-      if (conversation.messages.length >= 998)
-        throw new AppError(
-          'CONVERSATION_FULL',
-          'Start a new conversation. This prototype limits each conversation to 1,000 messages.',
-        )
       const mode = conversation.mode
       const documentIds = clone(conversation.documentIds)
       const answerId = uid('message')
@@ -1243,7 +1260,12 @@ export function createWorkspaceEngine() {
       const stamp = now()
       store.update((state) => {
         const current = state.conversations.find((item) => item.id === conversationId)
-        if (!current.messages.length) current.title = text.trim().slice(0, 60)
+        if (
+          !current.messages.length &&
+          !current.titleEdited &&
+          current.title === DEFAULT_CONVERSATION_TITLE
+        )
+          current.title = text.trim().slice(0, 60)
         current.draft = ''
         current.updatedAt = stamp
         current.messages.push({
@@ -1396,7 +1418,7 @@ export function createWorkspaceEngine() {
         onStatus('')
       }
     }
-    AI.services.chat = { sendMessage, isBusy: (id) => busyConversations.has(id) }
+    AI.services.chat = { sendMessage, getSendRejection, isBusy: (id) => busyConversations.has(id) }
   })(AI)
   return AI
 }

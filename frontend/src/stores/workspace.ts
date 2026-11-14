@@ -3,6 +3,7 @@ import { computed, onScopeDispose, ref, shallowRef, triggerRef } from 'vue'
 import type { InjectionKey } from 'vue'
 
 import { createWorkspaceEngine } from '@/features/workspace/prototype-services'
+import { MAX_CONVERSATIONS, MAX_CONVERSATION_TITLE_LENGTH } from '@/features/workspace/workspace-config'
 import type { FailureTarget, WorkspaceState } from '@/features/workspace/workspace-types'
 import type { ChatMode } from '@/types/chat'
 
@@ -67,15 +68,46 @@ export const useWorkspaceStore = defineStore('workspace', () => {
   }
 
   function newConversation() {
+    if (state.value.conversations.length >= MAX_CONVERSATIONS) return false
     const conversation = engine.store.createConversation()
     engine.store.update((workspace) => {
       workspace.conversations.push(conversation)
       workspace.settings.activeConversationId = conversation.id
     })
+    return true
   }
 
-  function sendMessage(conversationId: string, text: string, mode: ChatMode) {
-    if (operations.has(conversationId)) return operations.get(conversationId)!.promise
+  function renameConversation(id: string, title: string) {
+    const name = title.trim()
+    const conversation = state.value.conversations.find((item) => item.id === id)
+    if (!conversation || !name || name.length > MAX_CONVERSATION_TITLE_LENGTH) return false
+    engine.store.update(() => {
+      conversation.title = name
+      conversation.titleEdited = true
+      conversation.updatedAt = new Date().toISOString()
+    })
+    return true
+  }
+
+  function deleteConversation(id: string) {
+    const index = state.value.conversations.findIndex((item) => item.id === id)
+    if (index === -1) return
+    operations.get(id)?.controller.abort()
+    engine.store.update((workspace) => {
+      workspace.conversations.splice(index, 1)
+      if (!workspace.conversations.length) {
+        workspace.conversations.push(engine.store.createConversation())
+      }
+      if (workspace.settings.activeConversationId === id) {
+        const next = workspace.conversations[index] ?? workspace.conversations[index - 1]!
+        workspace.settings.activeConversationId = next.id
+      }
+    })
+  }
+
+  async function sendMessage(conversationId: string, text: string, mode: ChatMode) {
+    const rejection = engine.services.chat.getSendRejection(conversationId, text)
+    if (rejection) return rejection
     engine.store.update((workspace) => {
       const conversation = workspace.conversations.find((item) => item.id === conversationId)
       if (conversation) conversation.mode = mode
@@ -99,7 +131,7 @@ export const useWorkspaceStore = defineStore('workspace', () => {
         busyConversationIds.value = busyConversationIds.value.filter((id) => id !== conversationId)
       })
     operations.set(conversationId, { controller, promise })
-    return promise
+    await promise
   }
 
   async function stopOperations() {
@@ -156,6 +188,8 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     setDraft,
     setMode,
     newConversation,
+    renameConversation,
+    deleteConversation,
     sendMessage,
     exportWorkspace,
     readBackup,

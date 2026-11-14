@@ -130,6 +130,8 @@ describe('ChatMessage', () => {
       id: 'source-1',
       name: 'A document with a very long source name that must remain readable',
       order: 3,
+      text: 'A saved excerpt',
+      revision: 1,
     }
     const message: ChatMessageData = {
       id: 'message-with-source',

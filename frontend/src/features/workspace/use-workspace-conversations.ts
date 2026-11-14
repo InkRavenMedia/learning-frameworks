@@ -4,6 +4,8 @@ import type { Ref } from 'vue'
 import type { WorkspaceStore } from '@/stores/workspace'
 import type { ChatMessageData } from '@/types/chat'
 
+import { DEFAULT_CONVERSATION_TITLE } from './workspace-config'
+
 export function useWorkspaceConversations(
   workspace: WorkspaceStore,
   defaultTitle: Readonly<Ref<string>>,
@@ -12,7 +14,9 @@ export function useWorkspaceConversations(
     workspace.state.conversations.map((conversation) => ({
       id: conversation.id,
       title:
-        conversation.title === 'New exploration' && !conversation.messages.length
+        !conversation.titleEdited &&
+        conversation.title === DEFAULT_CONVERSATION_TITLE &&
+        !conversation.messages.length
           ? defaultTitle.value
           : conversation.title,
     })),
@@ -25,6 +29,8 @@ export function useWorkspaceConversations(
         id: source.chunkId,
         name: source.name,
         order: source.order,
+        text: source.text,
+        revision: source.revision,
       })),
     })),
   )

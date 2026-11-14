@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useWorkspaceStore } from '@/stores/workspace'
 import { createWorkspaceEngine } from '../prototype-services'
+import { MAX_CONVERSATIONS } from '../workspace-config'
 import type { WorkspaceEngine } from '../workspace-types'
 
 describe('local workspace', () => {
@@ -62,6 +63,63 @@ describe('local workspace', () => {
       expect(reloaded.store.export()).toBe(expected)
     } finally {
       reloaded.store.dispose()
+    }
+  })
+
+  it.each([MAX_CONVERSATIONS - 1, MAX_CONVERSATIONS + 1])(
+    'preserves all saved conversations and prevents overflow with %i existing conversations',
+    (count) => {
+      engine.store.update((state) => {
+        while (state.conversations.length < count) {
+          state.conversations.push(engine.store.createConversation())
+        }
+      })
+      engine.store.flush()
+      const workspace = useWorkspaceStore(createPinia())
+      try {
+        expect(workspace.state.conversations).toHaveLength(count)
+        expect(workspace.newConversation()).toBe(count < MAX_CONVERSATIONS)
+        const before = workspace.exportWorkspace()
+        expect(workspace.newConversation()).toBe(false)
+        expect(workspace.exportWorkspace()).toBe(before)
+
+        const reloaded = createWorkspaceEngine()
+        try {
+          expect(reloaded.store.export()).toBe(before)
+        } finally {
+          reloaded.store.dispose()
+        }
+      } finally {
+        workspace.$dispose()
+      }
+    },
+  )
+
+  it('keeps an edited title and cancels only the deleted conversation’s response', async () => {
+    const workspace = useWorkspaceStore(createPinia())
+    try {
+      const first = workspace.state.settings.activeConversationId
+      expect(workspace.renameConversation(first, '  My title  ')).toBe(true)
+      const retained = workspace.sendMessage(first, 'First question', 'plain')
+      workspace.newConversation()
+      const second = workspace.state.settings.activeConversationId
+      const removed = workspace.sendMessage(second, 'Second question', 'plain')
+      workspace.deleteConversation(second)
+
+      expect(workspace.activeConversation?.id).toBe(first)
+      expect(workspace.activeConversation?.title).toBe('My title')
+      await vi.runAllTimersAsync()
+      await Promise.all([retained, removed])
+
+      expect(workspace.state.conversations.map(({ id }) => id)).toEqual([first])
+      expect(workspace.activeConversation?.messages[1]?.status).toBe('complete')
+      expect(workspace.busyConversationIds).toEqual([])
+      expect(workspace.state.runs.map(({ status }) => status)).toEqual(['cancelled', 'success'])
+      expect(() =>
+        engine.store.validateState(JSON.parse(workspace.exportWorkspace())),
+      ).not.toThrow()
+    } finally {
+      workspace.$dispose()
     }
   })
 

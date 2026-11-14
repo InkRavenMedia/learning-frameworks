@@ -95,6 +95,7 @@ describe('ChatComposer', () => {
   it('updates both models and emits submit for a non-empty draft', async () => {
     const i18n = createTestI18n()
     const wrapper = mount(ChatComposer, {
+      attachTo: document.body,
       props: {
         modelValue: '',
         mode: 'plain',
@@ -109,11 +110,12 @@ describe('ChatComposer', () => {
     expect(sendButton.attributes('type')).toBe('submit')
     expect(sendButton.element.form).toBe(wrapper.get('form').element)
 
-    await wrapper.get('form').trigger('submit')
+    await sendButton.trigger('click')
 
     expect(wrapper.emitted('update:modelValue')).toEqual([['Explain Vue models']])
     expect(wrapper.emitted('update:mode')).toEqual([['documents']])
     expect(wrapper.emitted('submit')).toHaveLength(1)
+    wrapper.unmount()
   })
 
   it('disables every control and prevents submission when disabled', async () => {

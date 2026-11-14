@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { MessageSquare } from '@lucide/vue'
 
+import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import { useChatConversationListTranslations } from '@/features/chat/composables/translations/use-chat-conversation-list-translations'
 import { EVENTS } from '@/features/chat/conversation-sidebar-config'
 
@@ -33,27 +34,26 @@ const getActiveClass = function (conversation: ChatConversation): string | undef
     <div class="chat-conversation-sidebar__label">{{ translations.conversationsLabel }}</div>
 
     <div class="chat-conversation-sidebar__list">
-      <button
+      <BaseButton
         v-for="conversation in conversations"
         :key="conversation.id"
-        type="button"
         class="chat-conversation-sidebar__item"
         :class="getActiveClass(conversation)"
         :aria-current="getAriaCurrent(conversation)"
-        @click="$emit(EVENTS.open, conversation.id)"
+        :action="() => $emit(EVENTS.open, conversation.id)"
       >
         <MessageSquare class="chat-conversation-sidebar__item-icon" aria-hidden="true" />
 
         <span>
           {{ conversation.title }}
         </span>
-      </button>
+      </BaseButton>
     </div>
 
     <div class="chat-conversation-sidebar__actions">
-      <button type="button" @click="$emit(EVENTS.rename)">{{ translations.rename }}</button>
+      <BaseButton :action="() => $emit(EVENTS.rename)">{{ translations.rename }}</BaseButton>
 
-      <button type="button" @click="$emit(EVENTS.delete)">{{ translations.delete }}</button>
+      <BaseButton :action="() => $emit(EVENTS.delete)">{{ translations.delete }}</BaseButton>
     </div>
   </div>
 </template>

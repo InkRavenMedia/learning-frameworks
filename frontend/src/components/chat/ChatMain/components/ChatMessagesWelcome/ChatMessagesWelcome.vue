@@ -8,10 +8,10 @@ const translations = useChatMessagesWelcomeTranslations()
 
 <template>
   <div class="chat-messages__welcome">
-    <h1>
+    <h2>
       {{ translations.heading }}<br />
       <span>{{ translations.headingEmphasis }}</span>
-    </h1>
+    </h2>
 
     <div class="chat-messages__art" aria-hidden="true">
       <span class="chat-messages__coordinate">

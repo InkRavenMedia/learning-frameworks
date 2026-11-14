@@ -13,6 +13,8 @@ export interface ChatSource {
   id: string
   name: string
   order: number
+  text: string
+  revision: number
 }
 
 export interface ChatMessageData {
@@ -22,10 +24,4 @@ export interface ChatMessageData {
   mode: ChatMode
   status: ChatMessageStatus
   sources: ChatSource[]
-}
-
-export interface ChatConversationState {
-  id: string
-  title: string | null
-  messages: ChatMessageData[]
 }

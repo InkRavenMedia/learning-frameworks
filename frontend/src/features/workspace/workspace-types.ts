@@ -2,6 +2,8 @@ import type { ChatMode, ChatMessageStatus } from '@/types/chat'
 
 export type FailureTarget = '' | 'ingestion' | 'chat' | 'tool'
 
+export type ChatSendRejection = 'NOT_FOUND' | 'BUSY' | 'INVALID_MESSAGE' | 'CONVERSATION_FULL'
+
 export interface WorkspaceSource {
   chunkId: string
   documentId: string
@@ -28,6 +30,7 @@ export interface WorkspaceMessage {
 export interface WorkspaceConversation {
   id: string
   title: string
+  titleEdited?: boolean
   createdAt: string
   updatedAt: string
   mode: ChatMode
@@ -116,6 +119,7 @@ export interface WorkspaceEngine {
       maybeFail(type: string): void
     }
     chat: {
+      getSendRejection(conversationId: string, text: string): ChatSendRejection | undefined
       sendMessage(options: {
         conversationId: string
         text: string

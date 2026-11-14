@@ -5,6 +5,34 @@
   height: calc(100dvh - var(--header-height, 80px) - var(--footer-height, 38px));
 
   min-height: 655px;
+
+  &__mobile-tools {
+    display: none;
+  }
+
+  &__mobile-history {
+    padding: 16px;
+    border: 1px solid var(--line);
+  }
+
+  &__rename {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+    }
+  }
+
+  &__delete-description {
+    margin-bottom: 16px;
+  }
 }
 
 @media (min-width: 1700px) {
@@ -28,5 +56,26 @@
 @media (max-width: 760px) {
   .chat-view {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+
+    &__desktop-history {
+      display: none;
+    }
+
+    &__mobile-tools {
+      display: flex;
+      padding: 16px 20px 0;
+    }
+
+    &__history-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
   }
 }

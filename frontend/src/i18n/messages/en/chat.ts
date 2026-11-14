@@ -1,4 +1,19 @@
 export default {
+  view: {
+    close: 'Close',
+    conversationLimit: 'Delete a conversation before starting another.',
+    conversationName: 'Conversation name',
+    save: 'Save',
+    cancel: 'Cancel',
+    deleteDescription: 'Delete “{title}” and its messages? Related activity records will remain.',
+    sourceRevision: 'Revision {revision} · excerpt {order}',
+    sendRejection: {
+      notFound: 'This conversation no longer exists.',
+      busy: 'Wait for the current response before sending another message.',
+      invalidMessage: 'Enter a message of 1–20,000 characters.',
+      conversationFull: 'This conversation is full. Start a new one to continue.',
+    },
+  },
   header: {
     conversationLabel: '01 / THE CONVERSATION',
     defaultModelLabel: 'Demo model',

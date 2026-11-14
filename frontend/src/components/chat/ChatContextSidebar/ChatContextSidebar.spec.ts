@@ -39,7 +39,7 @@ describe('ChatContextSidebar', () => {
       const i18n = createTestI18n()
       const wrapper = mount(ChatContextSidebar, {
         props: { mode, readyDocuments: 3, indexedChunks: 11 },
-        global: { plugins: [i18n] },
+        global: { plugins: [i18n], stubs: { RouterLink: { template: '<a><slot /></a>' } } },
       })
 
       expect(wrapper.get('aside').attributes('aria-label')).toBe('How this mode works')
@@ -58,7 +58,10 @@ describe('ChatContextSidebar', () => {
   it('renders the supplied knowledge statistics', () => {
     const wrapper = mount(ChatContextSidebar, {
       props: { mode: 'plain', readyDocuments: 3, indexedChunks: 11 },
-      global: { plugins: [createTestI18n()] },
+      global: {
+        plugins: [createTestI18n()],
+        stubs: { RouterLink: { template: '<a><slot /></a>' } },
+      },
     })
 
     const statistics = wrapper.findAll('.chat-context-sidebar__stat')
@@ -70,7 +73,10 @@ describe('ChatContextSidebar', () => {
   it('reacts when the parent changes the active mode', async () => {
     const wrapper = mount(ChatContextSidebar, {
       props: { mode: 'plain' },
-      global: { plugins: [createTestI18n()] },
+      global: {
+        plugins: [createTestI18n()],
+        stubs: { RouterLink: { template: '<a><slot /></a>' } },
+      },
     })
 
     expect(wrapper.get('h2').text()).toBe('Just theconversation.')
@@ -84,7 +90,10 @@ describe('ChatContextSidebar', () => {
   it('uses decorative icons instead of text symbols', () => {
     const wrapper = mount(ChatContextSidebar, {
       props: { mode: 'plain' },
-      global: { plugins: [createTestI18n()] },
+      global: {
+        plugins: [createTestI18n()],
+        stubs: { RouterLink: { template: '<a><slot /></a>' } },
+      },
     })
 
     const icons = wrapper.findAll('svg')

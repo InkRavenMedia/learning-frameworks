@@ -44,10 +44,9 @@
 
     stroke-width: 1.75;
   }
-}
 
-@media (max-width: 760px) {
-  .chat-conversation-sidebar {
-    display: none;
+  &__limit {
+    margin: 0;
+    font-size: 12px;
   }
 }

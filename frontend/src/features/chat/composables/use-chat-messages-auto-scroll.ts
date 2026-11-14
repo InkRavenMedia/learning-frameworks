@@ -1,59 +1,47 @@
-import { nextTick, onMounted, ref, watch } from 'vue'
-import type { Ref } from 'vue'
+import { computed, nextTick, onMounted, watch, type Ref } from 'vue'
 
 import type { ChatMessageData } from '@/types/chat'
 
-export function useChatMessagesAutoScroll(messages: Readonly<Ref<readonly ChatMessageData[]>>) {
-  const messagesElement = ref<HTMLElement | null>(null)
-  const latestMessageMarker = ref<HTMLElement | null>(null)
+export function useChatMessagesAutoScroll(
+  scrollContainer: Readonly<Ref<HTMLElement | null>>,
+  conversationId: Readonly<Ref<string>>,
+  messages: Readonly<Ref<readonly ChatMessageData[]>>,
+) {
+  const latest = computed(() => messages.value[messages.value.length - 1])
 
-  function isNearLatestMessage() {
-    const scrollContainer = messagesElement.value?.parentElement
-
-    if (!scrollContainer) {
-      return true
-    }
-
-    const distanceFromBottom =
-      scrollContainer.scrollHeight - scrollContainer.scrollTop - scrollContainer.clientHeight
-
-    return distanceFromBottom <= 80
-  }
-
-  function scrollToLatestMessage() {
-    latestMessageMarker.value?.scrollIntoView?.({ block: 'end' })
+  function scrollToLatest() {
+    const container = scrollContainer.value
+    if (container) container.scrollTop = container.scrollHeight
   }
 
   watch(
-    () => {
-      const latestMessage = messages.value[messages.value.length - 1]
+    [
+      conversationId,
+      () => messages.value.length,
+      () => latest.value?.id,
+      () => latest.value?.content,
+      () => latest.value?.status,
+      () => latest.value?.sources.length,
+    ],
+    async ([id, , messageId], [previousId, previousCount], onCleanup) => {
+      const container = scrollContainer.value
+      if (!container) return
 
-      return {
-        count: messages.value.length,
-        content: latestMessage?.content,
-        status: latestMessage?.status,
-        sourceCount: latestMessage?.sources.length,
-      }
-    },
-    async (currentMessages, previousMessages) => {
-      const shouldScroll = previousMessages.count === 0 || isNearLatestMessage()
+      const distanceFromBottom =
+        container.scrollHeight - container.scrollTop - container.clientHeight
 
-      await nextTick()
-
-      if (shouldScroll && currentMessages.count > 0) {
-        scrollToLatestMessage()
+      if (id !== previousId || (messageId && (previousCount === 0 || distanceFromBottom <= 80))) {
+        let current = true
+        onCleanup(() => {
+          current = false
+        })
+        await nextTick()
+        if (current) scrollToLatest()
       }
     },
   )
 
   onMounted(() => {
-    if (messages.value.length > 0) {
-      scrollToLatestMessage()
-    }
+    if (messages.value.length) scrollToLatest()
   })
-
-  return {
-    messagesElement,
-    latestMessageMarker,
-  }
 }

@@ -2,6 +2,7 @@
 import { ArrowUpRight, Sparkles } from '@lucide/vue'
 import { toRef } from 'vue'
 
+import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import { useChatMessageTranslations } from '@/features/chat/composables/translations/use-chat-message-translations'
 import { EVENTS } from '@/features/chat/messages-config'
 
@@ -69,14 +70,10 @@ const getAuthorTranslate = function (message: ChatMessageData): 'no' | undefined
       :aria-label="translations.sourcesLabel"
     >
       <li v-for="source in message.sources" :key="source.id">
-        <button
-          type="button"
-          class="chat-message__source"
-          @click="emit(EVENTS.selectSource, source)"
-        >
+        <BaseButton class="chat-message__source" :action="() => emit(EVENTS.selectSource, source)">
           <span>{{ source.name }}</span>
           <span>{{ translations.sourceReference(source.order) }}</span>
-        </button>
+        </BaseButton>
       </li>
     </ul>
   </article>

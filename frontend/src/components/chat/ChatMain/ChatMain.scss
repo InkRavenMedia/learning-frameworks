@@ -29,6 +29,17 @@
   &__composer {
     flex-shrink: 0;
   }
+
+  &__send-error {
+    margin: 8px 0;
+    font-size: 13px;
+  }
+
+  &__source-text {
+    margin: 16px 0 0;
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
 }
 
 @media (min-width: 1700px) {

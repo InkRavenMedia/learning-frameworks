@@ -1,26 +1,13 @@
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it } from 'vitest'
 
 import de from '@/i18n/messages/de'
 import en from '@/i18n/messages/en'
 import type { ChatMessageData } from '@/types/chat'
 
 import ChatMessages from './ChatMessages.vue'
-
-const originalScrollIntoView = Object.getOwnPropertyDescriptor(
-  HTMLElement.prototype,
-  'scrollIntoView',
-)
-
-afterEach(() => {
-  if (originalScrollIntoView) {
-    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', originalScrollIntoView)
-  } else {
-    Reflect.deleteProperty(HTMLElement.prototype, 'scrollIntoView')
-  }
-})
 
 function createTestI18n() {
   return createI18n({
@@ -39,8 +26,7 @@ describe('ChatMessages', () => {
       global: { plugins: [i18n] },
     })
 
-    expect(wrapper.get('section').attributes('aria-label')).toBe('Conversation messages')
-    expect(wrapper.get('h1').text()).toBe('Ask better.Go deeper.')
+    expect(wrapper.get('h2').text()).toBe('Ask better.Go deeper.')
     expect(wrapper.get('svg.chat-messages__art-cross').attributes('aria-hidden')).toBe('true')
     expect(wrapper.get('.chat-messages__coordinate').text()).toBe('FIG. 01 / THE SPACE BETWEEN')
     expect(wrapper.get('.chat-messages__description').text()).toContain(
@@ -50,8 +36,7 @@ describe('ChatMessages', () => {
     i18n.global.locale.value = 'de'
     await nextTick()
 
-    expect(wrapper.get('section').attributes('aria-label')).toBe('Unterhaltungsnachrichten')
-    expect(wrapper.get('h1').text()).toBe('Besser fragen.Tiefer gehen.')
+    expect(wrapper.get('h2').text()).toBe('Besser fragen.Tiefer gehen.')
     expect(wrapper.get('.chat-messages__coordinate').text()).toBe('ABB. 01 / DER RAUM DAZWISCHEN')
     expect(wrapper.get('.chat-messages__description').text()).toContain(
       'Verbinde dein Wissen. Erkunde deine Werkzeuge.',
@@ -86,6 +71,8 @@ describe('ChatMessages', () => {
       id: 'source-1',
       name: 'Vue reactivity guide',
       order: 2,
+      text: 'A saved excerpt',
+      revision: 1,
     }
     const messages: ChatMessageData[] = [
       {
@@ -105,63 +92,5 @@ describe('ChatMessages', () => {
     await wrapper.get('.chat-message__source').trigger('click')
 
     expect(wrapper.emitted('selectSource')).toEqual([[source]])
-  })
-
-  it('keeps new messages visible only while the reader is near the latest message', async () => {
-    const scrollIntoView = vi.fn<() => void>()
-    Object.defineProperty(HTMLElement.prototype, 'scrollIntoView', {
-      configurable: true,
-      value: scrollIntoView,
-    })
-
-    const firstMessage: ChatMessageData = {
-      id: 'message-1',
-      role: 'user',
-      content: 'First question',
-      mode: 'plain',
-      status: 'complete',
-      sources: [],
-    }
-    const secondMessage: ChatMessageData = {
-      id: 'message-2',
-      role: 'assistant',
-      content: 'First response',
-      mode: 'plain',
-      status: 'complete',
-      sources: [],
-    }
-    const thirdMessage: ChatMessageData = {
-      id: 'message-3',
-      role: 'user',
-      content: 'Follow-up question',
-      mode: 'plain',
-      status: 'complete',
-      sources: [],
-    }
-    const wrapper = mount(ChatMessages, {
-      props: { messages: [firstMessage] },
-      global: { plugins: [createTestI18n()] },
-    })
-    const scrollContainer = wrapper.element.parentElement as HTMLElement
-
-    scrollIntoView.mockClear()
-    Object.defineProperties(scrollContainer, {
-      clientHeight: { configurable: true, value: 200 },
-      scrollHeight: { configurable: true, value: 500 },
-      scrollTop: { configurable: true, value: 290, writable: true },
-    })
-
-    await wrapper.setProps({ messages: [firstMessage, secondMessage] })
-    await nextTick()
-
-    expect(scrollIntoView).toHaveBeenCalledOnce()
-
-    scrollIntoView.mockClear()
-    scrollContainer.scrollTop = 0
-
-    await wrapper.setProps({ messages: [firstMessage, secondMessage, thirdMessage] })
-    await nextTick()
-
-    expect(scrollIntoView).not.toHaveBeenCalled()
   })
 })

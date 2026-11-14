@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { ArrowUpRight, LockKeyhole } from '@lucide/vue'
 
+import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import { useChatConversationSidebarNoteTranslations } from '@/features/chat/composables/translations/use-chat-conversation-sidebar-note-translations'
 
 const translations = useChatConversationSidebarNoteTranslations()
+const emit = defineEmits<{ workspace: [] }>()
 </script>
 
 <template>
@@ -14,10 +16,10 @@ const translations = useChatConversationSidebarNoteTranslations()
 
     <p>{{ translations.description }}</p>
 
-    <button type="button">
+    <BaseButton :action="() => emit('workspace')">
       {{ translations.workspaceAndBackups }}
       <ArrowUpRight class="chat-conversation-sidebar__link-icon" aria-hidden="true" />
-    </button>
+    </BaseButton>
   </div>
 </template>
 

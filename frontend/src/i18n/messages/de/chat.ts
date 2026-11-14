@@ -1,4 +1,20 @@
 export default {
+  view: {
+    close: 'Schließen',
+    conversationLimit: 'Lösche eine Unterhaltung, bevor du eine neue beginnst.',
+    conversationName: 'Name der Unterhaltung',
+    save: 'Speichern',
+    cancel: 'Abbrechen',
+    deleteDescription:
+      '„{title}“ und die zugehörigen Nachrichten löschen? Die Aktivitätseinträge bleiben erhalten.',
+    sourceRevision: 'Revision {revision} · Auszug {order}',
+    sendRejection: {
+      notFound: 'Diese Unterhaltung existiert nicht mehr.',
+      busy: 'Warte auf die aktuelle Antwort, bevor du eine weitere Nachricht sendest.',
+      invalidMessage: 'Gib eine Nachricht mit 1–20.000 Zeichen ein.',
+      conversationFull: 'Diese Unterhaltung ist voll. Beginne eine neue, um fortzufahren.',
+    },
+  },
   header: {
     conversationLabel: '01 / DAS GESPRÄCH',
     defaultModelLabel: 'Demo-Modell',

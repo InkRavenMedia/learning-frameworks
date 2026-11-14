@@ -13,6 +13,11 @@
 
     font-size: 10px;
     letter-spacing: 0.09em;
+
+    h1 {
+      margin: 0;
+      font: inherit;
+    }
   }
 
   &__cross {
