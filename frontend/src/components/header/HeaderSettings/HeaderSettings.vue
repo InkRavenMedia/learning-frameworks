@@ -5,26 +5,36 @@ import HeaderLanguageSelector from '@/components/header/HeaderLanguageSelector/H
 import HeaderLocalIndicator from '@/components/header/HeaderLocalIndicator/HeaderLocalIndicator.vue'
 import HeaderThemeToggle from '@/components/header/HeaderThemeToggle/HeaderThemeToggle.vue'
 import HeaderWorkspaceTrigger from '@/components/header/HeaderWorkspaceTrigger/HeaderWorkspaceTrigger.vue'
-import { HEADER_EVENTS, HEADER_TRANSLATION } from '@/features/header/header-config'
-import { useTranslations } from '@/i18n/use-translations'
+import { HEADER_EVENTS } from '@/features/header/header-config'
+import { useHeaderSettingsTranslations } from '@/features/header/use-header-settings-translations'
 
 defineProps<{ stacked?: boolean }>()
 const emit = defineEmits([HEADER_EVENTS.openWorkspaceSettings])
 
-const { translate } = useTranslations()
-const preferencesLabel = computed(() => translate(HEADER_TRANSLATION.preferences))
+const translations = useHeaderSettingsTranslations()
 
-const settings = [
+const settings = computed(() => [
   {
+    key: 'workspace',
     control: HeaderWorkspaceTrigger,
-    translationKey: HEADER_TRANSLATION.workspace,
+    label: translations.value.workspace,
+    props: { label: translations.value.workspaceSettings },
     listeners: {
       [HEADER_EVENTS.openWorkspaceSettings]: () => emit(HEADER_EVENTS.openWorkspaceSettings),
     },
   },
-  { control: HeaderLanguageSelector, translationKey: HEADER_TRANSLATION.language },
-  { control: HeaderThemeToggle, translationKey: HEADER_TRANSLATION.darkMode },
-]
+  { key: 'language', control: HeaderLanguageSelector, label: translations.value.language },
+  {
+    key: 'theme',
+    control: HeaderThemeToggle,
+    label: translations.value.darkMode,
+    props: {
+      label: translations.value.darkMode,
+      switchToLightLabel: translations.value.switchToLight,
+      switchToDarkLabel: translations.value.switchToDark,
+    },
+  },
+])
 </script>
 
 <template>
@@ -32,13 +42,17 @@ const settings = [
     :is="stacked ? 'section' : 'div'"
     class="header-settings"
     :class="{ 'header-settings--stacked': stacked }"
-    :aria-label="stacked ? preferencesLabel : undefined"
+    :aria-label="stacked ? translations.preferences : undefined"
   >
-    <h2 v-if="stacked" class="header-settings__heading">{{ preferencesLabel }}</h2>
-    <HeaderLocalIndicator class="header-settings__status" />
-    <div v-for="setting in settings" :key="setting.translationKey" class="header-settings__setting">
-      <span v-if="stacked">{{ translate(setting.translationKey) }}</span>
-      <component :is="setting.control" v-on="setting.listeners ?? {}" />
+    <h2 v-if="stacked" class="header-settings__heading">{{ translations.preferences }}</h2>
+    <HeaderLocalIndicator class="header-settings__status" :label="translations.localOnly" />
+    <div v-for="setting in settings" :key="setting.key" class="header-settings__setting">
+      <span v-if="stacked">{{ setting.label }}</span>
+      <component
+        :is="setting.control"
+        v-bind="setting.props ?? {}"
+        v-on="setting.listeners ?? {}"
+      />
     </div>
   </component>
 </template>

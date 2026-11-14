@@ -5,13 +5,15 @@ import HeaderSettings from '@/components/header/HeaderSettings/HeaderSettings.vu
 import HeaderMobileMenuTrigger from '@/components/header/HeaderMobileMenuTrigger/HeaderMobileMenuTrigger.vue'
 import { MODAL_NAME, useModalStore } from '@/stores/modals'
 import { HEADER_EVENTS } from '@/features/header/header-config'
+import { useHeaderTranslations } from '@/features/header/use-header-translations'
 
 const modals = useModalStore()
+const translations = useHeaderTranslations()
 </script>
 
 <template>
   <header class="header">
-    <HeaderLogo />
+    <HeaderLogo :label="translations.home" />
     <div class="header__desktop">
       <HeaderNavigation />
       <HeaderSettings
@@ -20,7 +22,7 @@ const modals = useModalStore()
       />
     </div>
     <div class="header__mobile-trigger">
-      <HeaderMobileMenuTrigger />
+      <HeaderMobileMenuTrigger :label="translations.openMenu" />
     </div>
   </header>
 </template>

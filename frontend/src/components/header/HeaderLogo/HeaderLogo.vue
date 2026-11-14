@@ -1,18 +1,11 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 
-import { HEADER_TRANSLATION } from '@/features/header/header-config'
-import { useTranslations } from '@/i18n/use-translations'
-
-const { translate } = useTranslations()
+defineProps<{ label: string }>()
 </script>
 
 <template>
-  <RouterLink
-    :to="{ name: 'chat' }"
-    class="header-logo"
-    :aria-label="translate(HEADER_TRANSLATION.home)"
-  >
+  <RouterLink :to="{ name: 'chat' }" class="header-logo" :aria-label="label">
     <span class="header-logo__symbol" aria-hidden="true">
       <svg
         width="24"

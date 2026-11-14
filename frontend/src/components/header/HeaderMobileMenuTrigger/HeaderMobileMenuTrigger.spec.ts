@@ -9,13 +9,19 @@ import de from '@/i18n/messages/de'
 
 import { MOBILE_MENU_ID } from '@/features/header/header-config'
 import { MODAL_NAME, useModalStore } from '@/stores/modals'
+import Header from '../Header/Header.vue'
 import HeaderMobileMenuTrigger from './HeaderMobileMenuTrigger.vue'
 
 describe('HeaderMobileMenuTrigger', () => {
-  it('translates its accessible label', async () => {
+  it('displays the translated label provided by the header', async () => {
     const i18n = createI18n({ legacy: false, locale: 'en', messages: { en, de } })
-    const wrapper = mount(HeaderMobileMenuTrigger, { global: { plugins: [createPinia(), i18n] } })
-    const button = wrapper.get('button')
+    const wrapper = mount(Header, {
+      global: {
+        plugins: [createPinia(), i18n],
+        stubs: { HeaderLogo: true, HeaderNavigation: true, HeaderSettings: true },
+      },
+    })
+    const button = wrapper.get('.header-mobile-menu-trigger')
 
     expect(button.attributes('aria-label')).toBe('Open navigation menu')
     expect(button.attributes('aria-haspopup')).toBe('dialog')
@@ -27,9 +33,11 @@ describe('HeaderMobileMenuTrigger', () => {
   })
 
   it('opens the mobile menu through the shared store and reflects its expanded state', async () => {
-    const i18n = createI18n({ legacy: false, locale: 'en', messages: { en } })
     const pinia = createPinia()
-    const wrapper = mount(HeaderMobileMenuTrigger, { global: { plugins: [pinia, i18n] } })
+    const wrapper = mount(HeaderMobileMenuTrigger, {
+      props: { label: 'Open navigation menu' },
+      global: { plugins: [pinia] },
+    })
     const modals = useModalStore(pinia)
     const button = wrapper.get('button')
 

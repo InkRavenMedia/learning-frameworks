@@ -1,22 +1,15 @@
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
 import type { Ref } from 'vue'
 import { useRoute } from 'vue-router'
 
-import { HEADER_TRANSLATION, MOBILE_MENU_ID } from './header-config'
-import { useTranslations } from '@/i18n/use-translations'
+import { MOBILE_MENU_ID } from './header-config'
 import { MODAL_NAME, useModalStore } from '@/stores/modals'
 
 export function useMobileMenu(isOpen: Readonly<Ref<boolean>>, onClose: () => void) {
   const dialog = ref<HTMLDialogElement | null>(null)
   const route = useRoute()
   const modals = useModalStore()
-  const { translate } = useTranslations()
   let previousOverflow: string | null = null
-
-  const translations = computed(() => ({
-    title: translate(HEADER_TRANSLATION.mobileMenu),
-    close: translate(HEADER_TRANSLATION.closeMenu),
-  }))
 
   function unlockScroll() {
     if (previousOverflow === null) return
@@ -80,5 +73,5 @@ export function useMobileMenu(isOpen: Readonly<Ref<boolean>>, onClose: () => voi
     unlockScroll()
   })
 
-  return { dialog, translations, closeMenu, onDialogClose, openWorkspace }
+  return { dialog, closeMenu, onDialogClose, openWorkspace }
 }

@@ -7,7 +7,7 @@ import { initializeTheme } from '@/features/theme/use-theme'
 import en from '@/i18n/messages/en'
 import de from '@/i18n/messages/de'
 
-import HeaderThemeToggle from './HeaderThemeToggle.vue'
+import HeaderSettings from '../HeaderSettings/HeaderSettings.vue'
 
 beforeEach(() => {
   localStorage.clear()
@@ -22,7 +22,7 @@ afterEach(() => {
 describe('HeaderThemeToggle', () => {
   it('switches themes with a translated label and an accurate checked state', async () => {
     const i18n = createI18n({ legacy: false, locale: 'en', messages: { en, de } })
-    const wrapper = mount(HeaderThemeToggle, { global: { plugins: [i18n] } })
+    const wrapper = mount(HeaderSettings, { global: { plugins: [i18n] } })
     const button = wrapper.get('[role="switch"]')
 
     expect(button.attributes('aria-checked')).toBe('true')
