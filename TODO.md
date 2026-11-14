@@ -172,12 +172,17 @@ creation through the sidebar's New action.
 
 ### Step 12 — Build the remaining frontend pages
 
-Knowledge, MCP Tools, and Activity currently contain only hard-coded headings.
-Do each page as its own small implementation and review cycle.
+Knowledge includes the document library, chunk inspector, and retrieval
+playground. Retrieved questions and scope can carry over into Chat.
+MCP Tools can inspect and test the simulated tools against that library.
+Activity lists and filters actual workspace runs, opens their timelines, and
+exports retained records. Do each page as its own small implementation and
+review cycle, following the
+[page component conventions](#page-component-conventions).
 
 - [ ] Build the Knowledge interface with local demo data, translations, and tests.
 - [ ] Build the MCP Tools interface with local demo data, translations, and tests.
-- [ ] Build the Activity interface with local demo data, translations, and tests.
+- [x] Build the Activity interface with local demo data, translations, and tests.
 - [ ] Use appropriate page landmarks; App.vue already owns the main landmark.
 
 ## Phase 5 — Verify the frontend before connecting Symfony
@@ -223,13 +228,54 @@ mean that real AI responses or durable backend storage are implemented.
 - [ ] Add integration tests for the connected frontend/backend flows.
 - [ ] Re-run frontend checks and review the connected flows before deployment.
 
-## Conventions to retain
+## Page component conventions
 
-Typed props and event payloads; shared constants for custom event names on both
-sides; flat reactive translation objects or localized string props; small named
-presentation helpers kept local; coordinated reactive behavior in feature
-composables; Lucide decorative icons hidden from assistive technology; scoped
-SCSS beside components; private children grouped under their owner.
+Use [Chat View](frontend/src/views/ChatView/ChatView.vue) and
+[Chat Main](frontend/src/components/chat/ChatMain/ChatMain.vue) as references for
+component ownership. Give each page the layout its content needs.
 
-No further chat-folder restructuring or class conversion is required for the
-current component design.
+### Structure and ownership
+
+- Put route-level composition in `src/views/<Page>View/`. The view lays out the
+  page, reads the feature's state, and connects sections to actions. `App.vue`
+  owns the shared header, footer, and main landmark. Give the page one primary
+  heading that stays available as the content changes.
+- Group page-specific sections under `src/components/<feature>/`. Keep private
+  children in their owner's `components/` folder. Extract a component when it
+  owns a distinct section, interaction, or reusable control. Chat View owns the
+  three-column layout and Chat Main owns the transcript and composer.
+- Use `<script setup lang="ts">` with typed props and event payloads. Pass data
+  down through props, emit user actions up, and use typed `v-model` for editable
+  values owned by a parent. When an event name already has a shared constant,
+  use it in both the emitter and listener.
+
+### State, copy, and styles
+
+- Keep local UI state, such as a page dialog's open state, with its owner. Put
+  reusable behavior and view-data mapping in `src/features/<feature>/` and use
+  Pinia stores for shared workspace state. Keep persistence, validation, and
+  service calls behind store or feature actions. For example, Chat's composer
+  requests a send and the workspace service clears the draft after acceptance.
+- Add user-facing copy, including accessible names and error messages, to both
+  English and German locale files. Resolve labels through a reactive
+  translation composable or receive translated strings through props. Keep
+  stored user content separate from localized display labels.
+- Keep a component's scoped SCSS beside its Vue file. Follow its existing
+  block and element naming and use shared theme variables for colors. Reuse
+  `BaseButton` for actions and named `RouterLink` destinations for navigation.
+  Mark decorative Lucide icons with `aria-hidden="true"`.
+
+### Behavior and verification
+
+- Preserve access to primary actions when a layout collapses. Chat's mobile
+  history reuses the desktop list and workspace state. Check keyboard operation
+  and focus restoration for dialogs, and keep shared dialogs in the app's
+  modal host. Connect each visible control to its action, or clearly mark it
+  unavailable.
+- Test important flows using the same stores, router, and localization as the
+  running page, with fresh state for each test. Cover relevant empty, pending,
+  success, and failure states. For example, a rejected send should leave the
+  draft intact and show translated feedback.
+- From `frontend/`, run `npm run build`, `npm run test:unit -- --run`, and
+  lint and formatting checks for the changed files. Check the page in the
+  browser at narrow and desktop widths and in both supported languages.
