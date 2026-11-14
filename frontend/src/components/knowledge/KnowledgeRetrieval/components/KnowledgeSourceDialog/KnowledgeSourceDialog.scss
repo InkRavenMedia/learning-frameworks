@@ -1,0 +1,27 @@
+.knowledge-source-dialog {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+
+  blockquote {
+    width: 100%;
+    margin: 0;
+    padding: 12px 16px;
+    border-inline-start: 2px solid var(--accent-line);
+    background: var(--panel);
+    white-space: pre-wrap;
+  }
+
+  dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  dd {
+    margin: 0;
+  }
+}

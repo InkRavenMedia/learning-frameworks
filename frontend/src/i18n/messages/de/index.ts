@@ -2,6 +2,7 @@ import activity from './activity'
 import chat from './chat'
 import footer from './footer'
 import header from './header'
+import knowledge from './knowledge'
 import type { MessageSchema } from '../schema'
 
 export default {
@@ -9,4 +10,5 @@ export default {
   chat,
   footer,
   header,
+  knowledge,
 } satisfies MessageSchema

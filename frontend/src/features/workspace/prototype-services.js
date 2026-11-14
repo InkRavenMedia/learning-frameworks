@@ -7,6 +7,8 @@ import {
   MAX_CONVERSATION_TITLE_LENGTH,
 } from './workspace-config'
 
+const MAX_WORKSPACE_CHUNKS = 30000
+
 export function createWorkspaceEngine() {
   const AI = {}
   // js/core/utils.js
@@ -281,7 +283,7 @@ export function createWorkspaceEngine() {
       // Older builds could save more conversations than the UI now allows creating.
       if (
         documents.length > 200 ||
-        chunks.length > 30000 ||
+        chunks.length > MAX_WORKSPACE_CHUNKS ||
         runs.length > MAX_ACTIVITY_RUNS
       )
         invalid()
@@ -694,8 +696,9 @@ export function createWorkspaceEngine() {
     async function importDocument({ name, text, replaceId = null }) {
       if (typeof name !== 'string' || !name.trim() || name.length > 200)
         throw new AppError('INVALID_NAME', 'Use a filename with 1–200 characters.')
-      const extension = name.split('.').pop().toLowerCase()
-      if (!['txt', 'md'].includes(extension))
+      const filename = name.trim()
+      const extension = /\.(txt|md)$/i.exec(filename)?.[1].toLowerCase()
+      if (!extension)
         throw new AppError(
           'UNSUPPORTED_FILE',
           'Only .txt and .md files are supported here. PDF and Word extraction belong in the future backend.',
@@ -717,7 +720,7 @@ export function createWorkspaceEngine() {
         .get()
         .documents.find(
           (doc) =>
-            doc.name.toLocaleLowerCase() === name.toLocaleLowerCase() && doc.id !== replaceId,
+            doc.name.toLocaleLowerCase() === filename.toLocaleLowerCase() && doc.id !== replaceId,
         )
       if (duplicate)
         throw new AppError(
@@ -739,7 +742,7 @@ export function createWorkspaceEngine() {
       const stamp = now()
       const doc = {
         id: old?.id || uid('doc'),
-        name: name.trim(),
+        name: filename,
         type: extension,
         text,
         size,
@@ -827,6 +830,9 @@ export function createWorkspaceEngine() {
           revision,
           indexed: true,
         }))
+        const retainedChunks = store.get().chunks.filter((chunk) => chunk.documentId !== documentId)
+        if (retainedChunks.length + chunks.length > MAX_WORKSPACE_CHUNKS)
+          throw new AppError('INDEX_FULL', 'The workspace has reached its indexed passage limit.')
         store.update((state) => {
           const current = state.documents.find((item) => item.id === documentId)
           Object.assign(current, {
@@ -836,9 +842,7 @@ export function createWorkspaceEngine() {
             updatedAt: now(),
             error: null,
           })
-          state.chunks = state.chunks
-            .filter((chunk) => chunk.documentId !== documentId)
-            .concat(chunks)
+          state.chunks = retainedChunks.concat(chunks)
         })
         activity.event(
           runId,

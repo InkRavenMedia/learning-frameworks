@@ -3,12 +3,25 @@ import { computed, onScopeDispose, ref, shallowRef, triggerRef } from 'vue'
 import type { InjectionKey } from 'vue'
 
 import { createWorkspaceEngine } from '@/features/workspace/prototype-services'
-import { MAX_CONVERSATIONS, MAX_CONVERSATION_TITLE_LENGTH } from '@/features/workspace/workspace-config'
-import type { FailureTarget, WorkspaceState } from '@/features/workspace/workspace-types'
+import {
+  MAX_CONVERSATIONS,
+  MAX_CONVERSATION_TITLE_LENGTH,
+} from '@/features/workspace/workspace-config'
+import type {
+  FailureTarget,
+  WorkspaceChunkSettings,
+  WorkspaceSearchRequest,
+  WorkspaceState,
+} from '@/features/workspace/workspace-types'
 import type { ChatMode } from '@/types/chat'
 
 function findActiveConversation(workspace: WorkspaceState) {
   return workspace.conversations.find(({ id }) => id === workspace.settings.activeConversationId)
+}
+
+function getErrorCode(error: unknown) {
+  if (error instanceof Error && 'code' in error && typeof error.code === 'string') return error.code
+  return 'UNKNOWN'
 }
 
 export const useWorkspaceStore = defineStore('workspace', () => {
@@ -16,7 +29,13 @@ export const useWorkspaceStore = defineStore('workspace', () => {
   const state = shallowRef(engine.store.get())
   const storage = ref(engine.store.status())
   const busyConversationIds = ref<string[]>([])
-  const operations = new Map<string, { controller: AbortController; promise: Promise<void> }>()
+  const knowledgeOperation = Symbol('knowledge')
+  const knowledgeBusy = ref(false)
+  let pendingReplacements = 0
+  const operations = new Map<
+    string | symbol,
+    { controller: AbortController; promise: Promise<unknown> }
+  >()
 
   const unsubscribe = engine.store.subscribe((value) => {
     state.value = value
@@ -140,6 +159,82 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     await Promise.allSettled(pending.map(({ promise }) => promise))
   }
 
+  function runKnowledgeOperation<T>(action: (signal: AbortSignal) => Promise<T | string>) {
+    if (knowledgeBusy.value || pendingReplacements) return Promise.resolve('BUSY')
+
+    const controller = new AbortController()
+    const { signal } = controller
+    knowledgeBusy.value = true
+    const promise = Promise.resolve()
+      .then(() => (signal.aborted ? 'CANCELLED' : action(signal)))
+      .catch(getErrorCode)
+      .finally(() => {
+        operations.delete(knowledgeOperation)
+        knowledgeBusy.value = false
+      })
+    operations.set(knowledgeOperation, { controller, promise })
+    return promise
+  }
+
+  function indexDocument(documentId: string, settings: WorkspaceChunkSettings) {
+    return runKnowledgeOperation(async (signal) => {
+      await engine.services.knowledge.processDocument({ documentId, settings, signal })
+    })
+  }
+
+  function importKnowledgeDocument(
+    input: File | { name: string; text: string },
+    replaceId?: string,
+  ) {
+    return runKnowledgeOperation(async (signal) => {
+      let text: string
+      if (input instanceof File) {
+        if (input.size > engine.services.knowledge.MAX_FILE_BYTES) return 'FILE_TOO_LARGE'
+        try {
+          text = await input.text()
+        } catch {
+          return 'READ_FAILED'
+        }
+      } else {
+        text = input.text
+      }
+      if (signal.aborted) return 'CANCELLED'
+
+      return engine.services.knowledge.importDocument({ name: input.name, text, replaceId })
+    })
+  }
+
+  function deleteDocument(documentId: string) {
+    return runKnowledgeOperation(() => engine.services.knowledge.deleteDocument(documentId))
+  }
+
+  function searchDocuments(request: WorkspaceSearchRequest) {
+    return runKnowledgeOperation((signal) =>
+      engine.services.knowledge.searchKnowledge({ ...request, signal }),
+    )
+  }
+
+  function stopKnowledgeOperation() {
+    operations.get(knowledgeOperation)?.controller.abort()
+  }
+
+  function prepareDocumentQuestion(query: string, documentIds: string[] | null) {
+    const conversation = activeConversation.value
+    const preserveChat =
+      conversation &&
+      (conversation.draft.trim() || busyConversationIds.value.includes(conversation.id))
+    if (preserveChat && !newConversation()) return false
+
+    engine.store.update((workspace) => {
+      const conversation = findActiveConversation(workspace)
+      if (!conversation) return
+      conversation.mode = 'documents'
+      conversation.draft = query
+      conversation.documentIds = documentIds?.slice() ?? null
+    })
+    return true
+  }
+
   function exportWorkspace() {
     engine.store.flush()
     return engine.store.export()
@@ -171,17 +266,24 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     return engine.store.validateState(input)
   }
 
-  async function restoreWorkspace(input: WorkspaceState) {
-    const validated = engine.store.validateState(input)
-    await stopOperations()
-    engine.store.import(validated)
-    refreshStorage()
+  async function replaceWorkspace(replace: () => void) {
+    pendingReplacements++
+    try {
+      await stopOperations()
+      replace()
+      refreshStorage()
+    } finally {
+      pendingReplacements--
+    }
   }
 
-  async function resetWorkspace() {
-    await stopOperations()
-    engine.store.reset()
-    refreshStorage()
+  async function restoreWorkspace(input: WorkspaceState) {
+    const validated = engine.store.validateState(input)
+    await replaceWorkspace(() => engine.store.import(validated))
+  }
+
+  function resetWorkspace() {
+    return replaceWorkspace(engine.store.reset)
   }
 
   onScopeDispose(() => {
@@ -196,6 +298,7 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     storage,
     activeConversation,
     busyConversationIds,
+    knowledgeBusy,
     setSimulation,
     setFailure,
     selectConversation,
@@ -205,6 +308,13 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     renameConversation,
     deleteConversation,
     sendMessage,
+    importKnowledgeDocument,
+    indexDocument,
+    deleteDocument,
+    searchDocuments,
+    stopKnowledgeOperation,
+    prepareDocumentQuestion,
+    previewChunks: engine.services.knowledge.previewChunks,
     exportWorkspace,
     exportRun,
     readBackup,

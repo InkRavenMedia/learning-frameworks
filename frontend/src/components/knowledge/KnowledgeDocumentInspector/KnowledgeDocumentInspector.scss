@@ -1,0 +1,85 @@
+.knowledge-inspector {
+  display: grid;
+  gap: 12px;
+
+  &__meta,
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__meta,
+  &__notice {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  &__notice {
+    padding: 10px 12px;
+    background: var(--panel);
+  }
+
+  &__form,
+  &__fields {
+    display: grid;
+    gap: 12px;
+  }
+
+  &__fields {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+
+    label {
+      display: grid;
+      gap: 4px;
+      font-size: 13px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+    }
+  }
+
+  &__error {
+    color: var(--danger);
+  }
+
+  pre,
+  &__chunks {
+    max-height: 21rem;
+    margin: 0;
+    padding: 12px;
+    overflow: auto;
+    border: 1px solid var(--line);
+  }
+
+  pre,
+  &__chunks p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  &__chunks {
+    list-style: none;
+    font-size: 13px;
+
+    li + li {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    code {
+      color: var(--muted);
+    }
+  }
+
+  &__actions {
+    justify-content: space-between;
+  }
+}

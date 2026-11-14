@@ -1,0 +1,43 @@
+.knowledge-import {
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    svg {
+      width: 1em;
+      height: 1em;
+    }
+  }
+
+  &__dropzone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: 23px;
+    padding: 26px 16px;
+    border: 1px dashed var(--line-strong);
+    font-size: 13px;
+    text-align: start;
+
+    &:hover:not(:disabled),
+    &--dragging {
+      background: var(--hover);
+      border-color: var(--mint-dark);
+    }
+
+    svg {
+      flex: 0 0 auto;
+      width: 1.4rem;
+      height: 1.4rem;
+    }
+
+    small {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+    }
+  }
+}

@@ -213,4 +213,30 @@ describe('local workspace', () => {
     expect(workspace.exportWorkspace()).toBe(afterReset)
     workspace.$dispose()
   })
+
+  it('cancels indexing before reset and blocks new imports during replacement', async () => {
+    const workspace = useWorkspaceStore(createPinia())
+    const file = new File(['Lumen calibration uses a blue reference prism.'], 'lumen.txt')
+    try {
+      const document = await workspace.importKnowledgeDocument(file)
+      if (typeof document === 'string') throw new Error(document)
+      const indexing = workspace.indexDocument(document.id, document.settings)
+      await vi.advanceTimersByTimeAsync(0)
+      expect(workspace.state.documents.find(({ name }) => name === file.name)?.status).toBe(
+        'processing',
+      )
+
+      const resetting = workspace.resetWorkspace()
+      expect(await workspace.importKnowledgeDocument(file)).toBe('BUSY')
+      await resetting
+      expect(await indexing).toBe('CANCELLED')
+
+      await vi.runAllTimersAsync()
+      expect(workspace.knowledgeBusy).toBe(false)
+      expect(workspace.state.documents.some(({ name }) => name === file.name)).toBe(false)
+      expect(workspace.state.runs).toEqual([])
+    } finally {
+      workspace.$dispose()
+    }
+  })
 })

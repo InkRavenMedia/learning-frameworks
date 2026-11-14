@@ -1,7 +1,6 @@
 import type { ChatMode, ChatMessageStatus } from '@/types/chat'
 
 export type FailureTarget = '' | 'ingestion' | 'chat' | 'tool'
-
 export type ChatSendRejection = 'NOT_FOUND' | 'BUSY' | 'INVALID_MESSAGE' | 'CONVERSATION_FULL'
 
 export interface WorkspaceSource {
@@ -63,6 +62,15 @@ export interface WorkspaceChunk {
   end: number
   text: string
   indexed: true
+}
+
+export type WorkspaceChunkSettings = WorkspaceDocument['settings']
+export type WorkspaceChunkPreview = Pick<WorkspaceChunk, 'order' | 'start' | 'end' | 'text'>
+
+export interface WorkspaceSearchRequest {
+  query: string
+  documentIds: string[] | null
+  limit: number
 }
 
 export interface WorkspaceRun {
@@ -128,6 +136,8 @@ export interface WorkspaceEngine {
       }): Promise<unknown>
     }
     knowledge: {
+      readonly MAX_FILE_BYTES: number
+      previewChunks(text: string, settings: WorkspaceChunkSettings): WorkspaceChunkPreview[]
       importDocument(input: {
         name: string
         text: string
@@ -138,10 +148,12 @@ export interface WorkspaceEngine {
         settings: { size: number; overlap: number }
         signal?: AbortSignal
       }): Promise<unknown>
-      searchKnowledge(input: {
-        query: string
-        signal?: AbortSignal
-      }): Promise<{ results: WorkspaceSource[]; runId: string }>
+      deleteDocument(documentId: string): Promise<void>
+      searchKnowledge(
+        input: { query: string; signal?: AbortSignal } & Partial<
+          Omit<WorkspaceSearchRequest, 'query'>
+        >,
+      ): Promise<{ results: WorkspaceSource[]; runId: string }>
     }
     mcp: {
       callTool(input: {
