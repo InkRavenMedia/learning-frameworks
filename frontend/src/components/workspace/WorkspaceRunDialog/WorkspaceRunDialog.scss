@@ -1,0 +1,30 @@
+.workspace-run-dialog {
+  display: grid;
+  gap: 12px;
+
+  &__events {
+    margin: 0;
+    padding-inline-start: 24px;
+
+    li {
+      padding: 6px 0;
+
+      small {
+        margin-inline-start: 8px;
+        color: var(--muted);
+      }
+    }
+  }
+
+  pre {
+    max-height: 22rem;
+    padding: 10px;
+    overflow: auto;
+    border: 1px solid var(--line);
+    background: var(--panel);
+  }
+
+  button {
+    justify-self: end;
+  }
+}

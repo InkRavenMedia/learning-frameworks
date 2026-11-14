@@ -2,6 +2,7 @@ export const MAX_CONVERSATIONS = 200
 export const MAX_CONVERSATION_TITLE_LENGTH = 200
 export const MAX_CONVERSATION_MESSAGES = 1000
 export const DEFAULT_CONVERSATION_TITLE = 'New exploration'
+export const MAX_ACTIVITY_RUNS = 100
 
 export const WORKSPACE_TRANSLATION = {
   eyebrow: 'header.workspaceDialog.eyebrow',

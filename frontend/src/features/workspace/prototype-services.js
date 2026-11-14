@@ -2,6 +2,7 @@
 // Rendering and application-bootstrap code are intentionally excluded.
 import {
   DEFAULT_CONVERSATION_TITLE,
+  MAX_ACTIVITY_RUNS,
   MAX_CONVERSATION_MESSAGES,
   MAX_CONVERSATION_TITLE_LENGTH,
 } from './workspace-config'
@@ -281,7 +282,7 @@ export function createWorkspaceEngine() {
       if (
         documents.length > 200 ||
         chunks.length > 30000 ||
-        runs.length > 100
+        runs.length > MAX_ACTIVITY_RUNS
       )
         invalid()
       if (![documents, chunks, conversations, runs].every(unique)) invalid()
@@ -609,7 +610,7 @@ export function createWorkspaceEngine() {
       }
       store.update((state) => {
         state.runs.unshift(run)
-        while (state.runs.length > 100) {
+        while (state.runs.length > MAX_ACTIVITY_RUNS) {
           const removable = state.runs.findLastIndex(
             (item) => !['running', 'awaiting_approval'].includes(item.status),
           )
@@ -649,7 +650,7 @@ export function createWorkspaceEngine() {
       if (!run)
         throw new AppError(
           'NOT_FOUND',
-          'This run is no longer in the activity history. The latest 100 runs are kept.',
+          `This run is no longer in the activity history. The latest ${MAX_ACTIVITY_RUNS} runs are kept.`,
         )
       return clone(run)
     }
