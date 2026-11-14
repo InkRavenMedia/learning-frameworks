@@ -10,6 +10,7 @@ import { version as appVersion } from '../../package.json'
 import App from '../App.vue'
 import ChatView from '@/views/ChatView/ChatView.vue'
 import KnowledgeView from '@/views/KnowledgeView/KnowledgeView.vue'
+import de from '@/i18n/messages/de'
 import en from '@/i18n/messages/en'
 import { MODAL_EVENTS } from '@/stores/modals'
 import { useWorkspaceStore } from '@/stores/workspace'
@@ -40,7 +41,7 @@ describe('App', () => {
         },
       ],
     })
-    const i18n = createI18n({ legacy: false, locale: 'en', messages: { en } })
+    const i18n = createI18n({ legacy: false, locale: 'en', messages: { en, de } })
     await router.push('/chat')
     const wrapper = mount(App, {
       global: {
@@ -91,6 +92,10 @@ describe('App', () => {
       useWorkspaceStore(pinia).storage = { status: 'session', warning: 'Storage unavailable' }
       await nextTick()
       expect(footer.get('[role="status"]').text()).toBe('Session only')
+
+      i18n.global.locale.value = 'de'
+      await nextTick()
+      expect(footer.get('[role="status"]').text()).toBe('Nur für diese Sitzung')
     } finally {
       wrapper.unmount()
       useWorkspaceStore(pinia).$dispose()
