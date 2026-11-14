@@ -6,6 +6,10 @@ import { createWorkspaceEngine } from '@/features/workspace/prototype-services'
 import type { FailureTarget, WorkspaceState } from '@/features/workspace/workspace-types'
 import type { ChatMode } from '@/types/chat'
 
+function findActiveConversation(workspace: WorkspaceState) {
+  return workspace.conversations.find(({ id }) => id === workspace.settings.activeConversationId)
+}
+
 export const useWorkspaceStore = defineStore('workspace', () => {
   const engine = createWorkspaceEngine()
   const state = shallowRef(engine.store.get())
@@ -22,11 +26,11 @@ export const useWorkspaceStore = defineStore('workspace', () => {
   }
   document.addEventListener('ai:storage', refreshStorage)
 
-  const activeConversation = computed(() =>
-    state.value.conversations.find(
-      (conversation) => conversation.id === state.value.settings.activeConversationId,
-    ),
-  )
+  const activeConversation = computed(() => {
+    const conversation = findActiveConversation(state.value)
+    // The engine mutates conversations in place, so give Vue a new value on each update.
+    return conversation && { ...conversation }
+  })
 
   function setSimulation(key: 'slow' | 'noResults', value: boolean) {
     engine.store.update((workspace) => {
@@ -49,14 +53,16 @@ export const useWorkspaceStore = defineStore('workspace', () => {
   }
 
   function setDraft(value: string) {
-    engine.store.update(() => {
-      if (activeConversation.value) activeConversation.value.draft = value
+    engine.store.update((workspace) => {
+      const conversation = findActiveConversation(workspace)
+      if (conversation) conversation.draft = value
     })
   }
 
   function setMode(value: ChatMode) {
-    engine.store.update(() => {
-      if (activeConversation.value) activeConversation.value.mode = value
+    engine.store.update((workspace) => {
+      const conversation = findActiveConversation(workspace)
+      if (conversation) conversation.mode = value
     })
   }
 

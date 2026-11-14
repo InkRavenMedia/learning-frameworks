@@ -44,12 +44,14 @@ describe('App', () => {
     const i18n = createI18n({ legacy: false, locale: 'en', messages: { en, de } })
     await router.push('/chat')
     const wrapper = mount(App, {
+      attachTo: document.body,
       global: {
         plugins: [pinia, router, i18n],
         stubs: { WorkspaceModal: true, MobileMenuModal: true },
       },
     })
     try {
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
       expect(wrapper.find('.header-logo').text()).toBe('AI/Lab')
       expect(wrapper.find('.header-local-indicator').text()).toBe('LOCAL ONLY')
       expect(wrapper.find('[aria-label="Open workspace settings"]').exists()).toBe(true)
@@ -80,6 +82,7 @@ describe('App', () => {
       expect(modal.props('open')).toBe(false)
 
       await wrapper.get('textarea').setValue('A draft to keep')
+      expect(wrapper.get<HTMLButtonElement>('.chat-composer__send').element.disabled).toBe(false)
       await router.push('/knowledge')
       await flushPromises()
       expect(wrapper.get('main.app-content + footer').element).toBe(footer.element)
@@ -88,6 +91,15 @@ describe('App', () => {
       expect(wrapper.get<HTMLTextAreaElement>('textarea').element.value).toBe('A draft to keep')
       expect(themeSwitch.attributes('aria-checked')).toBe('false')
       expect(document.documentElement.dataset.theme).toBe('light')
+
+      await wrapper.get('textarea').setValue('Send without navigating')
+      await wrapper.get('.chat-composer__send').trigger('click')
+      expect(wrapper.get('.chat-message--user .chat-message__content').text()).toBe(
+        'Send without navigating',
+      )
+      expect(wrapper.get<HTMLTextAreaElement>('textarea').element.value).toBe('')
+      await vi.runAllTimersAsync()
+      expect(wrapper.find('.chat-message--assistant.chat-message--complete').exists()).toBe(true)
 
       useWorkspaceStore(pinia).storage = { status: 'session', warning: 'Storage unavailable' }
       await nextTick()
@@ -99,6 +111,7 @@ describe('App', () => {
     } finally {
       wrapper.unmount()
       useWorkspaceStore(pinia).$dispose()
+      vi.useRealTimers()
       vi.unstubAllGlobals()
       localStorage.removeItem('ai-lab.theme')
       initializeTheme()
