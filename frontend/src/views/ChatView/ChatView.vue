@@ -2,10 +2,10 @@
 import { computed, inject, ref } from 'vue'
 
 import ChatMain from '@/components/chat/ChatMain/ChatMain.vue'
-import ChatHeader from '@/components/chat/ChatHeader/ChatHeader.vue'
-import ChatMessages from '@/components/chat/ChatMessages/ChatMessages.vue'
-import ChatSuggestions from '@/components/chat/ChatSuggestions/ChatSuggestions.vue'
-import ChatComposer from '@/components/chat/ChatComposer/ChatComposer.vue'
+import ChatHeader from '@/components/chat/ChatMain/components/ChatHeader/ChatHeader.vue'
+import ChatMessages from '@/components/chat/ChatMain/components/ChatMessages/ChatMessages.vue'
+import ChatSuggestions from '@/components/chat/ChatMain/components/ChatSuggestions/ChatSuggestions.vue'
+import ChatComposer from '@/components/chat/ChatMain/components/ChatComposer/ChatComposer.vue'
 import ChatContextSidebar from '@/components/chat/ChatContextSidebar/ChatContextSidebar.vue'
 import ChatConversationSidebar from '@/components/chat/ChatConversationSidebar/ChatConversationSidebar.vue'
 

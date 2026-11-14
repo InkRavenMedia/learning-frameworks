@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { toRef } from 'vue'
 
-import ChatMessage from './components/ChatMessage/ChatMessage.vue'
-import ChatMessagesWelcome from './components/ChatMessagesWelcome/ChatMessagesWelcome.vue'
+import ChatMessage from '../ChatMessage/ChatMessage.vue'
+import ChatMessagesWelcome from '../ChatMessagesWelcome/ChatMessagesWelcome.vue'
 import { useChatMessagesAutoScroll } from '@/features/chat/composables/use-chat-messages-auto-scroll'
 import { useChatMessagesTranslations } from '@/features/chat/composables/translations/use-chat-messages-translations'
 import { EVENTS } from '@/features/chat/messages-config'

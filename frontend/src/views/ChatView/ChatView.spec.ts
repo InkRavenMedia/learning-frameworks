@@ -3,7 +3,7 @@ import { nextTick } from 'vue'
 import { createI18n } from 'vue-i18n'
 import { describe, expect, it } from 'vitest'
 
-import ChatMessages from '@/components/chat/ChatMessages/ChatMessages.vue'
+import ChatMessages from '@/components/chat/ChatMain/components/ChatMessages/ChatMessages.vue'
 import ChatConversationSidebar from '@/components/chat/ChatConversationSidebar/ChatConversationSidebar.vue'
 import ChatConversationList from '@/components/chat/ChatConversationSidebar/components/ChatConversationList/ChatConversationList.vue'
 import { EVENTS } from '@/features/chat/conversation-sidebar-config'
