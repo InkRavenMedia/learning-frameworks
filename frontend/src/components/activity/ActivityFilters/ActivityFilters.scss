@@ -1,0 +1,24 @@
+.activity-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  select {
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    width: 100%;
+
+    select {
+      flex: 1 1 125px;
+      max-width: 100%;
+    }
+  }
+}

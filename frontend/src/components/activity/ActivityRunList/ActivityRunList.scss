@@ -1,0 +1,127 @@
+.activity-run-list {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__head,
+  &__row {
+    display: grid;
+    grid-template-columns: 105px minmax(0, 1fr) 110px 145px 16px;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    padding: 16px 14px;
+    border-bottom: 1px solid var(--line);
+    text-align: start;
+  }
+
+  &__head {
+    color: var(--muted);
+    font: 10px var(--mono);
+    text-transform: uppercase;
+  }
+
+  &__row:hover {
+    background: var(--hover);
+  }
+
+  &__row time,
+  &__operation small,
+  &__type,
+  &__status {
+    font: 11px/1.45 var(--mono);
+  }
+
+  &__row time,
+  &__operation small,
+  &__type {
+    color: var(--muted);
+  }
+
+  &__operation {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+
+    small {
+      display: block;
+      margin-top: 4px;
+    }
+  }
+
+  &__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-self: start;
+    padding: 3px 7px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    overflow-wrap: anywhere;
+
+    &::before {
+      content: '';
+      flex: 0 0 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    &[data-status='success'] {
+      color: var(--mint-dark);
+      background: var(--source-bg);
+    }
+
+    &[data-status='running'],
+    &[data-status='awaiting_approval'] {
+      color: var(--amber);
+      background: var(--amber-bg);
+    }
+
+    &[data-status='failed'],
+    &[data-status='rejected'] {
+      color: var(--danger);
+      background: var(--danger-bg);
+    }
+  }
+
+  &__arrow {
+    width: 14px;
+    height: 14px;
+  }
+
+  @media (max-width: 700px) {
+    &__head {
+      display: none;
+    }
+
+    &__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+      grid-template-areas: 'operation operation arrow' 'time type status';
+      gap: 8px;
+      padding-inline: 6px;
+
+      time {
+        grid-area: time;
+      }
+    }
+
+    &__operation {
+      grid-area: operation;
+    }
+
+    &__type {
+      grid-area: type;
+    }
+
+    &__status {
+      grid-area: status;
+      max-width: 112px;
+    }
+
+    &__arrow {
+      grid-area: arrow;
+    }
+  }
+}

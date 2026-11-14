@@ -303,6 +303,13 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     return !!run && downloadJson(`ai-lab-${id}.json`, run)
   }
 
+  function exportActivity() {
+    return downloadJson('ai-lab-activity.json', {
+      exportedAt: new Date().toISOString(),
+      runs: state.value.runs,
+    })
+  }
+
   async function readBackup(file: File) {
     if (file.size > 30 * 1048576)
       throw new Error('A workspace backup must be no larger than 30 MiB.')
@@ -372,6 +379,7 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     stopToolTest,
     exportWorkspace,
     exportRun,
+    exportActivity,
     readBackup,
     restoreWorkspace,
     resetWorkspace,
