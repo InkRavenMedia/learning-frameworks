@@ -1,6 +1,7 @@
 <script setup lang="ts" generic="Value extends string">
 import { Check, ChevronDown } from '@lucide/vue'
 
+import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import { useBaseSelect, type BaseSelectProps } from '@/features/generic/use-base-select'
 
 const props = defineProps<BaseSelectProps<Value>>()
@@ -24,9 +25,8 @@ const {
 
 <template>
   <div ref="root" class="base-select">
-    <button
+    <BaseButton
       ref="trigger"
-      type="button"
       role="combobox"
       class="base-select__trigger"
       :disabled="disabled || options.length === 0"
@@ -36,7 +36,7 @@ const {
       :aria-expanded="isOpen"
       :aria-controls="isOpen ? listboxId : undefined"
       :aria-activedescendant="isOpen ? `${listboxId}-${activeIndex}` : undefined"
-      @click="isOpen ? close() : open()"
+      :action="() => (isOpen ? close() : open())"
       @keydown="onKeydown"
       @blur="onBlur"
     >
@@ -45,7 +45,7 @@ const {
         selectedOption?.label
       }}</span>
       <ChevronDown class="base-select__chevron" aria-hidden="true" />
-    </button>
+    </BaseButton>
 
     <ul
       v-if="isOpen"

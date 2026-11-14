@@ -1,13 +1,17 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, type ButtonHTMLAttributes } from 'vue'
 
 import type { ButtonVariant } from '@/features/generic/button-config'
 
-defineProps<{
-  variant: ButtonVariant
-  action?: (event: MouseEvent) => void
-  disabled?: boolean
-}>()
+withDefaults(
+  defineProps<{
+    variant?: ButtonVariant
+    type?: ButtonHTMLAttributes['type']
+    action?: (event: MouseEvent) => void
+    disabled?: boolean
+  }>(),
+  { type: 'button' },
+)
 
 const button = ref<HTMLButtonElement | null>(null)
 
@@ -21,9 +25,8 @@ defineExpose({ focus })
 <template>
   <button
     ref="button"
-    type="button"
-    class="base-button"
-    :class="`base-button--${variant}`"
+    :type="type"
+    :class="variant ? ['base-button', `base-button--${variant}`] : undefined"
     :disabled="disabled"
     @click="action"
   >

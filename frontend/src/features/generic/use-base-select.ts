@@ -12,7 +12,7 @@ export function useBaseSelect<Value extends string>(
   selectedValue: Ref<Value>,
 ) {
   const root = ref<HTMLDivElement | null>(null)
-  const trigger = ref<HTMLButtonElement | null>(null)
+  const trigger = ref<{ focus(): void } | null>(null)
   const listbox = ref<HTMLUListElement | null>(null)
   const listboxId = `base-select-${useId()}`
   const isOpen = ref(false)

@@ -1,0 +1,36 @@
+:global(html:has(.base-dialog[open])) {
+  overflow: hidden;
+}
+
+.base-dialog {
+  width: min(calc(100% - 32px), 540px);
+  max-height: calc(100dvh - 32px);
+  padding: 20px;
+
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+
+  &--wide {
+    width: min(calc(100% - 32px), 860px);
+  }
+
+  &::backdrop {
+    background: var(--overlay);
+  }
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+  }
+}
