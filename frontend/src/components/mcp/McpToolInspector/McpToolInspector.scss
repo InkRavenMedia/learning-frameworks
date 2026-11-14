@@ -1,0 +1,113 @@
+.mcp-tool-inspector {
+  min-width: 0;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid var(--line);
+  background: var(--surface);
+
+  &__heading,
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  &__heading {
+    align-items: flex-start;
+
+    h2 {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    code {
+      color: var(--muted);
+      font: 12px var(--mono);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 28px;
+    font-size: 13px;
+
+    input {
+      accent-color: var(--mint-dark);
+    }
+  }
+
+  &__schema,
+  &__form,
+  &__result {
+    margin-top: 16px;
+  }
+
+  &__schema summary {
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  &__form {
+    display: grid;
+    gap: 8px;
+
+    label {
+      color: var(--muted);
+      font: 11px var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 9rem;
+      resize: vertical;
+    }
+  }
+
+  textarea,
+  pre {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font: 13px/1.5 var(--mono);
+  }
+
+  pre {
+    max-height: 21rem;
+    margin: 8px 0 0;
+    overflow: auto;
+  }
+
+  &__note,
+  &__feedback,
+  &__error {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  &__feedback:empty {
+    margin: 0;
+  }
+
+  &__error {
+    padding: 10px 12px;
+    border-inline-start: 2px solid var(--danger);
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  &__result h3 {
+    font: 11px var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+}

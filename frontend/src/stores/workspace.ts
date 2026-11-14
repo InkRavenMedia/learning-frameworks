@@ -6,12 +6,15 @@ import { createWorkspaceEngine } from '@/features/workspace/prototype-services'
 import {
   MAX_CONVERSATIONS,
   MAX_CONVERSATION_TITLE_LENGTH,
+  MAX_TOOL_ARGUMENT_TEXT_LENGTH,
 } from '@/features/workspace/workspace-config'
 import type {
   FailureTarget,
   WorkspaceChunkSettings,
   WorkspaceSearchRequest,
   WorkspaceState,
+  WorkspaceToolName,
+  WorkspaceToolTestOutcome,
 } from '@/features/workspace/workspace-types'
 import type { ChatMode } from '@/types/chat'
 
@@ -31,6 +34,9 @@ export const useWorkspaceStore = defineStore('workspace', () => {
   const busyConversationIds = ref<string[]>([])
   const knowledgeOperation = Symbol('knowledge')
   const knowledgeBusy = ref(false)
+  const toolTestOperation = Symbol('tool-test')
+  const toolTestBusy = ref(false)
+  const tools = engine.services.mcp.tools
   let pendingReplacements = 0
   const operations = new Map<
     string | symbol,
@@ -235,6 +241,49 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     return true
   }
 
+  function setServerConnected(connected: boolean) {
+    engine.store.update((workspace) => {
+      workspace.settings.serverConnected = connected
+    })
+  }
+
+  function setToolEnabled(name: WorkspaceToolName, enabled: boolean) {
+    engine.store.update((workspace) => {
+      workspace.settings.toolEnabled[name] = enabled
+    })
+  }
+
+  async function testTool(
+    name: WorkspaceToolName,
+    argumentsText: string,
+  ): Promise<WorkspaceToolTestOutcome> {
+    if (toolTestBusy.value || pendingReplacements) return { error: 'BUSY' }
+    if (argumentsText.length > MAX_TOOL_ARGUMENT_TEXT_LENGTH) return { error: 'ARGUMENTS_TOO_LONG' }
+
+    let args: unknown
+    try {
+      args = JSON.parse(argumentsText)
+    } catch {
+      return { error: 'INVALID_JSON' }
+    }
+
+    const controller = new AbortController()
+    toolTestBusy.value = true
+    const promise = engine.services.mcp
+      .callTool({ name, arguments: args, signal: controller.signal })
+      .catch((error: unknown) => ({ error: getErrorCode(error) }))
+      .finally(() => {
+        operations.delete(toolTestOperation)
+        toolTestBusy.value = false
+      })
+    operations.set(toolTestOperation, { controller, promise })
+    return promise
+  }
+
+  function stopToolTest() {
+    operations.get(toolTestOperation)?.controller.abort()
+  }
+
   function exportWorkspace() {
     engine.store.flush()
     return engine.store.export()
@@ -299,6 +348,8 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     activeConversation,
     busyConversationIds,
     knowledgeBusy,
+    tools,
+    toolTestBusy,
     setSimulation,
     setFailure,
     selectConversation,
@@ -315,6 +366,10 @@ export const useWorkspaceStore = defineStore('workspace', () => {
     stopKnowledgeOperation,
     prepareDocumentQuestion,
     previewChunks: engine.services.knowledge.previewChunks,
+    setServerConnected,
+    setToolEnabled,
+    testTool,
+    stopToolTest,
     exportWorkspace,
     exportRun,
     readBackup,

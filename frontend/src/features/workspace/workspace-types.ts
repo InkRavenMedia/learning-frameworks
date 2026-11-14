@@ -2,6 +2,20 @@ import type { ChatMode, ChatMessageStatus } from '@/types/chat'
 
 export type FailureTarget = '' | 'ingestion' | 'chat' | 'tool'
 export type ChatSendRejection = 'NOT_FOUND' | 'BUSY' | 'INVALID_MESSAGE' | 'CONVERSATION_FULL'
+export type WorkspaceToolName = 'search_documents' | 'list_documents' | 'get_document'
+
+export interface WorkspaceTool {
+  name: WorkspaceToolName
+  schema: Record<string, unknown>
+  example: Record<string, unknown>
+}
+
+export interface WorkspaceToolResult {
+  result: unknown
+  runId: string
+}
+
+export type WorkspaceToolTestOutcome = WorkspaceToolResult | { error: string }
 
 export interface WorkspaceSource {
   chunkId: string
@@ -95,7 +109,7 @@ export interface WorkspaceState {
   settings: {
     activeConversationId: string
     serverConnected: boolean
-    toolEnabled: Record<'list_documents' | 'get_document' | 'search_documents', boolean>
+    toolEnabled: Record<WorkspaceToolName, boolean>
     simulation: { slow: boolean; noResults: boolean; failNext: FailureTarget }
   }
 }
@@ -156,11 +170,12 @@ export interface WorkspaceEngine {
       ): Promise<{ results: WorkspaceSource[]; runId: string }>
     }
     mcp: {
+      readonly tools: readonly WorkspaceTool[]
       callTool(input: {
-        name: string
-        arguments: Record<string, unknown>
+        name: WorkspaceToolName
+        arguments: unknown
         signal?: AbortSignal
-      }): Promise<unknown>
+      }): Promise<WorkspaceToolResult>
     }
   }
 }
