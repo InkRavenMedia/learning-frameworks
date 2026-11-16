@@ -5,6 +5,7 @@
 /.agents/
 /.aws/
 /.codex/
+/.playwright-mcp/
 
 # Generated Symfony configuration reference
 /backend/config/reference.php
