@@ -5,10 +5,12 @@ import { computed } from 'vue'
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import type { ActivityRunRow } from '@/features/activity/activity-history'
 import { useWorkspaceRunTranslations } from '@/features/workspace/use-workspace-run-translations'
+import { useTranslations } from '@/i18n/use-translations'
 
 defineProps<{ rows: ActivityRunRow[] }>()
 const emit = defineEmits<{ inspect: [id: string] }>()
-const { text, operation, status, locale } = useWorkspaceRunTranslations()
+const translations = useWorkspaceRunTranslations()
+const { locale } = useTranslations()
 const timeFormat = computed(() => new Intl.DateTimeFormat(locale.value, { timeStyle: 'medium' }))
 const dateFormat = computed(
   () => new Intl.DateTimeFormat(locale.value, { month: 'short', day: 'numeric' }),
@@ -22,10 +24,10 @@ function shortId(id: string) {
 <template>
   <div class="activity-run-list">
     <div class="activity-run-list__head" aria-hidden="true">
-      <span>{{ text('started') }}</span>
-      <span>{{ text('operationHeading') }}</span>
-      <span>{{ text('type') }}</span>
-      <span>{{ text('outcome') }}</span>
+      <span>{{ translations.started }}</span>
+      <span>{{ translations.operationHeading }}</span>
+      <span>{{ translations.type }}</span>
+      <span>{{ translations.outcome }}</span>
     </div>
 
     <ul role="list">
@@ -37,11 +39,11 @@ function shortId(id: string) {
           </time>
           <span class="activity-run-list__operation">
             {{ run.title }}
-            <small>{{ text('runMeta', { id: shortId(run.id), count: run.eventCount }) }}</small>
+            <small>{{ translations.runMeta(shortId(run.id), run.eventCount) }}</small>
           </span>
-          <span class="activity-run-list__type">{{ operation(run.type) }}</span>
+          <span class="activity-run-list__type">{{ translations.operations[run.type] }}</span>
           <span class="activity-run-list__status" :data-status="run.status">{{
-            status(run.status)
+            translations.statuses[run.status]
           }}</span>
           <ArrowUpRight class="activity-run-list__arrow" aria-hidden="true" />
         </BaseButton>

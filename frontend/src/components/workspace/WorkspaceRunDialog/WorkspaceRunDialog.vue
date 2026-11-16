@@ -6,11 +6,13 @@ import BaseDialog from '@/components/generic/BaseDialog/BaseDialog.vue'
 import { ButtonVariant } from '@/features/generic/button-config'
 import { useWorkspaceRunTranslations } from '@/features/workspace/use-workspace-run-translations'
 import type { WorkspaceRun } from '@/features/workspace/workspace-types'
+import { useTranslations } from '@/i18n/use-translations'
 import { useWorkspaceStore } from '@/stores/workspace'
 
 const props = defineProps<{ title: string; run: WorkspaceRun }>()
 const emit = defineEmits<{ close: [] }>()
-const { text, status, locale } = useWorkspaceRunTranslations()
+const translations = useWorkspaceRunTranslations()
+const { locale } = useTranslations()
 const workspace = useWorkspaceStore()
 const exportFailed = ref(false)
 const timeFormat = computed(() => new Intl.DateTimeFormat(locale.value, { timeStyle: 'medium' }))
@@ -28,40 +30,40 @@ function exportRun() {
 </script>
 
 <template>
-  <BaseDialog :title="title" :close-label="text('close')" wide @close="emit('close')">
+  <BaseDialog :title="title" :close-label="translations.close" wide @close="emit('close')">
     <div class="workspace-run-dialog">
       <p>
         <template v-if="title !== run.title"
           ><strong>{{ run.title }}</strong> ·
         </template>
-        {{ status(run.status) }} ·
+        {{ translations.statuses[run.status] }} ·
         {{ timeFormat.format(new Date(run.startedAt)) }}
-        <span v-if="elapsed"> · {{ text('elapsed', { seconds: elapsed }) }}</span>
+        <span v-if="elapsed"> · {{ translations.elapsed(elapsed) }}</span>
       </p>
       <ol v-if="run.events.length" class="workspace-run-dialog__events">
         <li v-for="(event, index) in run.events" :key="index">
           {{ event.label }}
           <small>{{ timeFormat.format(new Date(event.at)) }}</small>
           <details v-if="event.data !== null">
-            <summary>{{ text('data') }}</summary>
+            <summary>{{ translations.data }}</summary>
             <pre tabindex="0">{{ JSON.stringify(event.data, null, 2) }}</pre>
           </details>
         </li>
       </ol>
-      <p v-else>{{ text('noEvents') }}</p>
+      <p v-else>{{ translations.noEvents }}</p>
       <details>
-        <summary>{{ text('input') }}</summary>
+        <summary>{{ translations.input }}</summary>
         <pre tabindex="0">{{ JSON.stringify(run.input, null, 2) }}</pre>
       </details>
       <details>
-        <summary>{{ text('output') }}</summary>
+        <summary>{{ translations.output }}</summary>
         <pre tabindex="0">{{ JSON.stringify(run.output, null, 2) }}</pre>
       </details>
       <p v-if="run.error" role="alert">{{ run.error }}</p>
-      <p>{{ text('exportNote') }}</p>
-      <p v-if="exportFailed" role="alert">{{ text('exportFailed') }}</p>
+      <p>{{ translations.exportNote }}</p>
+      <p v-if="exportFailed" role="alert">{{ translations.exportFailed }}</p>
       <BaseButton :variant="ButtonVariant.Secondary" :action="exportRun">
-        {{ text('exportRun') }}
+        {{ translations.exportRun }}
       </BaseButton>
     </div>
   </BaseDialog>

@@ -18,7 +18,7 @@ import { MAX_ACTIVITY_RUNS } from '@/features/workspace/workspace-config'
 import { useWorkspaceStore } from '@/stores/workspace'
 
 const workspace = useWorkspaceStore()
-const { text } = useWorkspaceRunTranslations()
+const translations = useWorkspaceRunTranslations()
 
 const operation = ref<ActivityOperationFilter>('all')
 const outcome = ref<ActivityOutcomeFilter>('all')
@@ -58,13 +58,13 @@ function exportActivity() {
       <div>
         <p class="activity-view__eyebrow">
           <Plus aria-hidden="true" />
-          {{ text('eyebrow') }}
+          {{ translations.eyebrow }}
         </p>
-        <h1>{{ text('headingFirst') }}<br />{{ text('headingSecond') }}</h1>
-        <p class="activity-view__intro">{{ text('intro') }}</p>
+        <h1>{{ translations.headingFirst }}<br />{{ translations.headingSecond }}</h1>
+        <p class="activity-view__intro">{{ translations.intro }}</p>
       </div>
       <BaseButton :variant="ButtonVariant.Secondary" :disabled="!hasRuns" :action="openExport">
-        {{ text('exportActivity') }}
+        {{ translations.exportActivity }}
         <Download class="activity-view__button-icon" aria-hidden="true" />
       </BaseButton>
     </header>
@@ -72,7 +72,7 @@ function exportActivity() {
     <div class="activity-view__toolbar">
       <ActivityFilters v-model:operation="operation" v-model:outcome="outcome" />
       <p class="activity-view__count" role="status">
-        {{ text('visible', { count: rows.length, limit: MAX_ACTIVITY_RUNS }) }}
+        {{ translations.visible(rows.length, MAX_ACTIVITY_RUNS) }}
       </p>
     </div>
 
@@ -80,13 +80,13 @@ function exportActivity() {
     <div v-else class="activity-view__empty">
       <div>
         <Activity aria-hidden="true" />
-        <h2>{{ text(hasRuns ? 'noMatches' : 'emptyTitle') }}</h2>
-        <p>{{ text(hasRuns ? 'noMatchesDescription' : 'emptyDescription') }}</p>
+        <h2>{{ hasRuns ? translations.noMatches : translations.emptyTitle }}</h2>
+        <p>{{ hasRuns ? translations.noMatchesDescription : translations.emptyDescription }}</p>
         <BaseButton v-if="hasRuns" :variant="ButtonVariant.Primary" :action="clearFilters">
-          {{ text('clearFilters') }}
+          {{ translations.clearFilters }}
         </BaseButton>
         <RouterLink v-else class="activity-view__start" :to="{ name: 'chat' }">
-          {{ text('start') }}
+          {{ translations.start }}
           <ArrowUpRight class="activity-view__button-icon" aria-hidden="true" />
         </RouterLink>
       </div>
@@ -94,7 +94,7 @@ function exportActivity() {
 
     <p class="activity-view__notice">
       <Info aria-hidden="true" />
-      {{ text('notice') }}
+      {{ translations.notice }}
     </p>
 
     <WorkspaceRunDialog
@@ -105,16 +105,16 @@ function exportActivity() {
     />
     <BaseDialog
       v-if="exportOpen"
-      :title="text('exportTitle')"
-      :close-label="text('cancel')"
+      :title="translations.exportTitle"
+      :close-label="translations.cancel"
       @close="exportOpen = false"
     >
-      <p class="activity-view__export-description">{{ text('exportDescription') }}</p>
+      <p class="activity-view__export-description">{{ translations.exportDescription }}</p>
       <p v-if="exportFailed" class="activity-view__export-error" role="alert">
-        {{ text('activityExportFailed') }}
+        {{ translations.activityExportFailed }}
       </p>
       <BaseButton :variant="ButtonVariant.Primary" :disabled="!hasRuns" :action="exportActivity">
-        {{ text('exportRecords') }}
+        {{ translations.exportRecords }}
         <Download class="activity-view__button-icon" aria-hidden="true" />
       </BaseButton>
     </BaseDialog>
