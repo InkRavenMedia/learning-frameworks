@@ -44,7 +44,7 @@ function stopIfBusy(event: MouseEvent) {
   <section class="mcp-tool-inspector" :aria-labelledby="headingId">
     <header class="mcp-tool-inspector__heading">
       <div>
-        <h2 :id="headingId">{{ translations.toolTitle(tool.name) }}</h2>
+        <h2 :id="headingId">{{ translations.tools[tool.name].title }}</h2>
         <code>{{ tool.name }}</code>
       </div>
       <label class="mcp-tool-inspector__toggle">

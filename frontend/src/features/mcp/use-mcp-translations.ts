@@ -44,8 +44,20 @@ export function useMcpTranslations() {
     complete: translate('mcp.complete'),
     cancelled: translate('mcp.cancelled'),
     result: translate('mcp.result'),
-    toolTitle: (name: WorkspaceToolName) => translate(`mcp.tools.${name}.title`),
-    toolDescription: (name: WorkspaceToolName) => translate(`mcp.tools.${name}.description`),
+    tools: {
+      search_documents: {
+        title: translate('mcp.tools.search_documents.title'),
+        description: translate('mcp.tools.search_documents.description'),
+      },
+      list_documents: {
+        title: translate('mcp.tools.list_documents.title'),
+        description: translate('mcp.tools.list_documents.description'),
+      },
+      get_document: {
+        title: translate('mcp.tools.get_document.title'),
+        description: translate('mcp.tools.get_document.description'),
+      },
+    } satisfies Record<WorkspaceToolName, { title: string; description: string }>,
     error: (code: string) => translate(ERROR_TRANSLATION.get(code) ?? 'mcp.errors.unknown'),
   }))
 }

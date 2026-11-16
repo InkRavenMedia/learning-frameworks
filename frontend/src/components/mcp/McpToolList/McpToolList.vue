@@ -21,9 +21,9 @@ const translations = useMcpTranslations()
     <label v-for="tool in tools" :key="tool.name" class="mcp-tool-list__item">
       <input v-model="selectedName" type="radio" :name="groupName" :value="tool.name" />
       <span class="mcp-tool-list__description">
-        <strong>{{ translations.toolTitle(tool.name) }}</strong>
+        <strong>{{ translations.tools[tool.name].title }}</strong>
         <code>{{ tool.name }}</code>
-        <span>{{ translations.toolDescription(tool.name) }}</span>
+        <span>{{ translations.tools[tool.name].description }}</span>
         <span class="mcp-tool-list__state" :data-enabled="enabledTools[tool.name]">
           {{ enabledTools[tool.name] ? translations.enabled : translations.disabled }}
         </span>
