@@ -1,7 +1,5 @@
 .activity-view {
-  max-width: 1660px;
-  margin-inline: auto;
-  padding: clamp(24px, 4vw, 42px) clamp(16px, 4vw, 54px) 58px;
+  padding-block: clamp(24px, 4vw, 42px) 58px;
 
   &__heading,
   &__toolbar {

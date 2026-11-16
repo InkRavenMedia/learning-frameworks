@@ -1,7 +1,6 @@
 .mcp-tools-view {
-  max-width: 1660px;
-  margin-inline: auto;
-  padding: 42px 54px 58px;
+  container-type: inline-size;
+  padding-block: 42px 58px;
 
   &__heading {
     display: flex;
@@ -53,27 +52,25 @@
 
   &__workbench {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(340px, 44%);
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 44%);
     align-items: start;
     gap: 38px;
+
+    @container (max-width: 720px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   @media (max-width: 1200px) {
-    padding: 35px;
+    padding-block: 35px;
 
     &__workbench {
       gap: 26px;
     }
   }
 
-  @media (max-width: 1000px) {
-    &__workbench {
-      grid-template-columns: minmax(0, 1fr) minmax(300px, 46%);
-    }
-  }
-
   @media (max-width: 760px) {
-    padding: 28px 23px 40px;
+    padding-block: 28px 40px;
 
     &__heading {
       flex-direction: column;
@@ -91,15 +88,9 @@
       max-width: 390px;
       font-size: 13px;
     }
-
-    &__workbench {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
 
   @media (max-width: 470px) {
-    padding-inline: 20px;
-
     &__heading h1 {
       font-size: 43px;
     }
