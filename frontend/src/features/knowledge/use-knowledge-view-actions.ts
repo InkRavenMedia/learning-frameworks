@@ -3,7 +3,7 @@ import { computed, nextTick, onMounted, ref, useId } from 'vue'
 import type { WorkspaceChunkSettings } from '@/features/workspace/workspace-types'
 import type { WorkspaceStore } from '@/stores/workspace'
 
-import { fetchKnowledgeDocuments } from './knowledge-api'
+import { createKnowledgeDocument, fetchKnowledgeDocuments } from './knowledge-api'
 import { getKnowledgeDocumentRows, type KnowledgeDocumentRow } from './knowledge-document-rows'
 import { useKnowledgeImports } from './use-knowledge-imports'
 
@@ -11,9 +11,10 @@ type LibraryTab = 'documents' | 'retrieval'
 
 export function useKnowledgeViewActions(workspace: WorkspaceStore) {
   const apiDocuments = ref<KnowledgeDocumentRow[]>([])
+  const apiBusy = ref(true)
   const { importing, importDocuments, replacement, resolveReplacement } =
     useKnowledgeImports(workspace)
-  const busy = computed(() => workspace.knowledgeBusy || importing.value)
+  const busy = computed(() => workspace.knowledgeBusy || importing.value || apiBusy.value)
   const documents = computed(() => [
     ...apiDocuments.value,
     ...getKnowledgeDocumentRows(workspace.state),
@@ -42,6 +43,8 @@ export function useKnowledgeViewActions(workspace: WorkspaceStore) {
       apiDocuments.value = await fetchKnowledgeDocuments()
     } catch (error) {
       console.error('Could not load documents from Symfony', error)
+    } finally {
+      apiBusy.value = false
     }
   })
 
@@ -83,19 +86,22 @@ export function useKnowledgeViewActions(workspace: WorkspaceStore) {
   }
 
   async function saveNote(input: { name: string; text: string }) {
-    pasteError.value = ''
-    const [outcome] = await importDocuments([input])
-    if (!outcome) return
-    if (typeof outcome.result === 'string') {
-      if (outcome.result !== 'CANCELLED') pasteError.value = outcome.result
-      return
-    }
+    if (busy.value) return
 
-    pasteOpen.value = false
-    tab.value = 'documents'
-    feedback.value = 'imported'
-    await nextTick()
-    inspect(outcome.result.id)
+    pasteError.value = ''
+    apiBusy.value = true
+
+    try {
+      const savedDocument = await createKnowledgeDocument(input)
+      apiDocuments.value.push(savedDocument)
+      pasteOpen.value = false
+      tab.value = 'documents'
+      feedback.value = undefined
+    } catch {
+      pasteError.value = 'UNKNOWN'
+    } finally {
+      apiBusy.value = false
+    }
   }
 
   async function indexDocument(settings: WorkspaceChunkSettings) {

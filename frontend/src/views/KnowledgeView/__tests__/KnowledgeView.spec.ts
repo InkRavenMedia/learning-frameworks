@@ -60,6 +60,7 @@ describe('Knowledge library', () => {
         },
       },
     })
+    await flushPromises()
     return i18n
   }
 
@@ -157,15 +158,42 @@ describe('Knowledge library', () => {
     expect(workspace.state.documents).toHaveLength(startingCount)
   })
 
-  it('accepts pasted text and dropped files and filters the document list', async () => {
+  it('saves pasted text through Symfony and filters the list alongside dropped files', async () => {
     await openLibrary()
+    const name = 'Field notes.txt'
+    const text = 'Some saved notes.'
+    vi.mocked(fetch).mockResolvedValueOnce(
+      Response.json(
+        {
+          document: {
+            id: '1',
+            name,
+            type: 'txt',
+            status: 'imported',
+            size: text.length,
+            createdAt: '2026-11-16T12:00:00Z',
+            sample: true,
+            indexedPassages: 0,
+          },
+        },
+        { status: 201 },
+      ),
+    )
     await button(en.knowledge.library.paste).trigger('click')
-    await wrapper.get('[role="dialog"] input').setValue('Field notes.md')
-    await wrapper.get('[role="dialog"] textarea').setValue('Some local notes.')
+    await wrapper.get('[role="dialog"] input').setValue(name)
+    await wrapper.get('[role="dialog"] textarea').setValue(text)
     await wrapper.get('[role="dialog"] form').trigger('submit')
     await flushPromises()
-    expect(wrapper.get('[role="dialog"]').attributes('aria-label')).toBe('Field notes.md')
-    await wrapper.get('[role="dialog"] button').trigger('click')
+    expect(fetch).toHaveBeenCalledWith('/api/documents', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, text }),
+    })
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+    const savedRow = wrapper
+      .findAll<HTMLButtonElement>('.knowledge-document-list__row button')
+      .find((row) => row.text().includes(name))
+    expect(savedRow?.element.disabled).toBe(true)
 
     await wrapper.get('.knowledge-import__dropzone').trigger('drop', {
       dataTransfer: {
@@ -173,7 +201,7 @@ describe('Knowledge library', () => {
       },
     })
     await flushPromises()
-    expect(workspace.state.documents.filter(({ sample }) => !sample)).toHaveLength(3)
+    expect(workspace.state.documents.filter(({ sample }) => !sample)).toHaveLength(2)
     await wrapper.get('[role="dialog"] button').trigger('click')
     await wrapper.get('.knowledge-document-list input').setValue('lumen')
     expect(wrapper.findAll('.knowledge-document-list__row')).toHaveLength(1)
