@@ -1,5 +1,4 @@
 export default {
-  eyebrow: '04 / Workspace',
   headingFirst: 'Nothing hidden.',
   headingSecond: 'Every step.',
   intro: 'Follow the question, the context, and the result. One record of what actually happened.',

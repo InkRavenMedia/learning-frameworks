@@ -1,5 +1,4 @@
 export default {
-  eyebrow: '03 / Tool workbench',
   intro:
     'Inspect a tool’s inputs and run it against your local document library. Chat’s Tools mode uses the same tools and asks for your approval.',
   openChat: 'Open Chat',

@@ -6,7 +6,6 @@ import type { WorkspaceChunkPreview, WorkspaceSource } from '@/features/workspac
 import { useTranslations } from '@/i18n/use-translations'
 
 const LIBRARY_TRANSLATION = {
-  eyebrow: 'knowledge.eyebrow',
   passages: 'knowledge.passages',
   working: 'knowledge.working',
   ready: 'knowledge.ready',
@@ -38,7 +37,6 @@ export function useKnowledgeLibraryTranslations() {
   const { translate } = useTranslations()
 
   return computed(() => ({
-    eyebrow: translate(LIBRARY_TRANSLATION.eyebrow),
     heading: translate(HEADER_TRANSLATION.knowledge),
     headingFirst: translate('knowledge.library.headingFirst'),
     headingSecond: translate('knowledge.library.headingSecond'),

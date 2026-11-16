@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { Activity, ArrowUpRight, Download, Info, Plus } from '@lucide/vue'
+import { Activity, ArrowUpRight, Download, Info } from '@lucide/vue'
 import { computed, ref } from 'vue'
 
 import ActivityFilters from '@/components/activity/ActivityFilters/ActivityFilters.vue'
 import ActivityRunList from '@/components/activity/ActivityRunList/ActivityRunList.vue'
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import BaseDialog from '@/components/generic/BaseDialog/BaseDialog.vue'
+import PageHeader from '@/components/layout/PageHeader/PageHeader.vue'
 import WorkspaceRunDialog from '@/components/workspace/WorkspaceRunDialog/WorkspaceRunDialog.vue'
 import {
   getActivityRunRows,
@@ -54,20 +55,19 @@ function exportActivity() {
 
 <template>
   <section class="activity-view">
-    <header class="activity-view__heading">
-      <div>
-        <p class="activity-view__eyebrow">
-          <Plus aria-hidden="true" />
-          {{ translations.eyebrow }}
-        </p>
-        <h1>{{ translations.headingFirst }}<br />{{ translations.headingSecond }}</h1>
-        <p class="activity-view__intro">{{ translations.intro }}</p>
-      </div>
-      <BaseButton :variant="ButtonVariant.Secondary" :disabled="!hasRuns" :action="openExport">
-        {{ translations.exportActivity }}
-        <Download class="activity-view__button-icon" aria-hidden="true" />
-      </BaseButton>
-    </header>
+    <PageHeader
+      class="activity-view__heading"
+      :title="translations.headingFirst"
+      :second-line="translations.headingSecond"
+      :description="translations.intro"
+    >
+      <template #trailing>
+        <BaseButton :variant="ButtonVariant.Secondary" :disabled="!hasRuns" :action="openExport">
+          {{ translations.exportActivity }}
+          <Download class="activity-view__button-icon" aria-hidden="true" />
+        </BaseButton>
+      </template>
+    </PageHeader>
 
     <div class="activity-view__toolbar">
       <ActivityFilters v-model:operation="operation" v-model:outcome="outcome" />

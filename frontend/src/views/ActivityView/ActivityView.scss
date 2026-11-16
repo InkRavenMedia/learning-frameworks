@@ -1,42 +1,12 @@
 .activity-view {
   padding-block: clamp(24px, 4vw, 42px) 58px;
 
-  &__heading,
-  &__toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-  }
-
   &__heading {
-    align-items: flex-end;
-    gap: 18px 30px;
-    padding-bottom: 35px;
-
-    h1 {
-      margin-block: 22px 18px;
-      font-size: clamp(38px, 4.5vw, 65px);
-      font-weight: 500;
-      line-height: 1.01;
-      letter-spacing: -0.055em;
+    :deep(.page-header__description) {
+      max-width: 58ch;
     }
   }
 
-  &__eyebrow,
-  &__notice {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--muted);
-
-    svg {
-      flex-shrink: 0;
-      width: 12px;
-      height: 12px;
-    }
-  }
-
-  &__eyebrow,
   &__count {
     color: var(--muted);
     font: 11px/1.4 var(--mono);
@@ -44,14 +14,11 @@
     text-transform: uppercase;
   }
 
-  &__intro {
-    max-width: 58ch;
-    color: var(--muted);
-    font-size: 14px;
-  }
-
   &__toolbar {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: 12px 18px;
     padding: 16px 0 22px;
     border-top: 1px solid var(--line-strong);
@@ -119,8 +86,18 @@
   }
 
   &__notice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-top: 25px;
+    color: var(--muted);
     font-size: 11px;
+
+    svg {
+      flex-shrink: 0;
+      width: 12px;
+      height: 12px;
+    }
   }
 
   &__export-description,

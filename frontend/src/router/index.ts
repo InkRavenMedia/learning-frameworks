@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
 import { HEADER_TRANSLATION } from '@/features/header/header-config'
+import { PAGE_SECTION_TRANSLATION } from '@/features/layout/page-section-config'
 import ActivityView from '@/views/ActivityView/ActivityView.vue'
 import KnowledgeView from '@/views/KnowledgeView/KnowledgeView.vue'
 import McpToolsView from '@/views/McpToolsView/McpToolsView.vue'
@@ -23,6 +24,7 @@ const router = createRouter({
           translationKey: HEADER_TRANSLATION.chat,
           order: 1,
         },
+        sectionLabelKey: PAGE_SECTION_TRANSLATION.conversation,
       },
     },
     {
@@ -34,6 +36,7 @@ const router = createRouter({
           translationKey: HEADER_TRANSLATION.knowledge,
           order: 2,
         },
+        sectionLabelKey: PAGE_SECTION_TRANSLATION.workspace,
       },
     },
     {
@@ -45,6 +48,7 @@ const router = createRouter({
           translationKey: HEADER_TRANSLATION.mcpTools,
           order: 3,
         },
+        sectionLabelKey: PAGE_SECTION_TRANSLATION.toolWorkbench,
       },
     },
     {
@@ -56,6 +60,7 @@ const router = createRouter({
           translationKey: HEADER_TRANSLATION.activity,
           order: 4,
         },
+        sectionLabelKey: PAGE_SECTION_TRANSLATION.workspace,
       },
     },
   ],

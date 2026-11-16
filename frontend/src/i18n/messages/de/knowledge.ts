@@ -1,5 +1,4 @@
 export default {
-  eyebrow: '02 / Arbeitsbereich',
   passages:
     'Keine indexierten Textstellen | 1 indexierte Textstelle | {count} indexierte Textstellen',
   working: 'Der lokale Index wird vorbereitet…',

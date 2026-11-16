@@ -1,5 +1,4 @@
 export default {
-  eyebrow: '03 / Werkzeuglabor',
   intro:
     'Prüfe die Eingaben eines Werkzeugs und teste es mit deiner lokalen Dokumentbibliothek. Der Werkzeugmodus im Chat verwendet dieselben Werkzeuge und fragt vorher nach deiner Zustimmung.',
   openChat: 'Chat öffnen',

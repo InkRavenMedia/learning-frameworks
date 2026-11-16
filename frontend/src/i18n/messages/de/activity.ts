@@ -1,5 +1,4 @@
 export default {
-  eyebrow: '04 / Arbeitsbereich',
   headingFirst: 'Nichts verborgen.',
   headingSecond: 'Jeder Schritt.',
   intro:

@@ -4,6 +4,7 @@ import footer from './footer'
 import header from './header'
 import knowledge from './knowledge'
 import mcp from './mcp'
+import pageHeader from './page-header'
 
 export default {
   activity,
@@ -12,4 +13,5 @@ export default {
   header,
   knowledge,
   mcp,
+  pageHeader,
 }

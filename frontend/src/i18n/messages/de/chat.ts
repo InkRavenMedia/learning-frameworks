@@ -15,10 +15,6 @@ export default {
       conversationFull: 'Diese Unterhaltung ist voll. Beginne eine neue, um fortzufahren.',
     },
   },
-  header: {
-    conversationLabel: '01 / DAS GESPRÄCH',
-    defaultModelLabel: 'Demo-Modell',
-  },
   conversationSidebar: {
     historyLabel: 'Unterhaltungsverlauf',
     heading: 'DEIN BEREICH',

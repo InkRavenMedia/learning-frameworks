@@ -19,7 +19,6 @@ export function useMcpTranslations() {
 
   return computed(() => ({
     heading: translate(HEADER_TRANSLATION.mcpTools),
-    eyebrow: translate('mcp.eyebrow'),
     intro: translate('mcp.intro'),
     openChat: translate('mcp.openChat'),
     serverTitle: translate('mcp.serverTitle'),

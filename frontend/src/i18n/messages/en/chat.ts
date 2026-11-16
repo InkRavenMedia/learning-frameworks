@@ -14,10 +14,6 @@ export default {
       conversationFull: 'This conversation is full. Start a new one to continue.',
     },
   },
-  header: {
-    conversationLabel: '01 / THE CONVERSATION',
-    defaultModelLabel: 'Demo model',
-  },
   conversationSidebar: {
     historyLabel: 'Conversation history',
     heading: 'YOUR SPACE',

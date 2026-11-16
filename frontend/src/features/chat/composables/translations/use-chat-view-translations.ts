@@ -2,6 +2,7 @@ import { computed } from 'vue'
 
 import { CHAT_VIEW_TRANSLATION } from '@/features/chat/chat-view-config'
 import { TRANSLATION_KEYS } from '@/features/chat/conversation-sidebar-config'
+import { PAGE_SECTION_TRANSLATION } from '@/features/layout/page-section-config'
 import type { ChatSendRejection } from '@/features/workspace/workspace-types'
 import { useTranslations } from '@/i18n/use-translations'
 
@@ -9,6 +10,7 @@ export function useChatViewTranslations() {
   const { translate } = useTranslations()
 
   return computed(() => ({
+    conversationLabel: translate(PAGE_SECTION_TRANSLATION.conversation),
     defaultConversationTitle: translate(TRANSLATION_KEYS.defaultConversationTitle),
     close: translate(CHAT_VIEW_TRANSLATION.close),
     history: translate(CHAT_VIEW_TRANSLATION.history),

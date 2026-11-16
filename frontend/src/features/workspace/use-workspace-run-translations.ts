@@ -6,7 +6,6 @@ export function useWorkspaceRunTranslations() {
   const { translate } = useTranslations()
 
   return computed(() => ({
-    eyebrow: translate('activity.eyebrow'),
     headingFirst: translate('activity.headingFirst'),
     headingSecond: translate('activity.headingSecond'),
     intro: translate('activity.intro'),

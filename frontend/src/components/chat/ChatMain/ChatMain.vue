@@ -2,8 +2,9 @@
 import { shallowRef, toRef, useTemplateRef } from 'vue'
 
 import BaseDialog from '@/components/generic/BaseDialog/BaseDialog.vue'
+import PageHeader from '@/components/layout/PageHeader/PageHeader.vue'
+import { PageHeaderVariant } from '@/components/layout/PageHeader/page-header-variant'
 import ChatComposer from './components/ChatComposer/ChatComposer.vue'
-import ChatHeader from './components/ChatHeader/ChatHeader.vue'
 import ChatMessages from './components/ChatMessages/ChatMessages.vue'
 import ChatSuggestions from './components/ChatSuggestions/ChatSuggestions.vue'
 import { useChatViewActions } from '@/features/chat/composables/actions/use-chat-view-actions'
@@ -44,7 +45,7 @@ const { submitMessage, selectSuggestion, sendRejection } = useChatViewActions({
 <template>
   <div class="chat-main">
     <div class="chat-main__header">
-      <ChatHeader />
+      <PageHeader :title="translations.conversationLabel" :variant="PageHeaderVariant.Compact" />
     </div>
 
     <section

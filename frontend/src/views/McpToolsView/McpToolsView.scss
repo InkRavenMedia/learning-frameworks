@@ -3,33 +3,13 @@
   padding-block: 42px 58px;
 
   &__heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 18px 30px;
-    padding-bottom: 35px;
-
-    h1 {
-      margin-block: 22px 18px;
+    :deep(.page-header__title) {
       font-size: clamp(42px, 4.5vw, 65px);
-      font-weight: 500;
-      line-height: 1.01;
-      letter-spacing: -0.055em;
     }
-  }
 
-  &__eyebrow {
-    color: var(--muted);
-    font: 11px var(--mono);
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-  }
-
-  &__intro {
-    max-width: 460px;
-    color: var(--muted);
-    font-size: 14px;
+    :deep(.page-header__description) {
+      max-width: 460px;
+    }
   }
 
   &__chat-link {
@@ -72,26 +52,26 @@
   @media (max-width: 760px) {
     padding-block: 28px 40px;
 
-    &__heading {
+    > .mcp-tools-view__heading {
       flex-direction: column;
       align-items: flex-start;
       gap: 17px;
       padding-bottom: 25px;
 
-      h1 {
+      :deep(.page-header__title) {
         margin-top: 20px;
         font-size: 48px;
       }
-    }
 
-    &__intro {
-      max-width: 390px;
-      font-size: 13px;
+      :deep(.page-header__description) {
+        max-width: 390px;
+        font-size: 13px;
+      }
     }
   }
 
   @media (max-width: 470px) {
-    &__heading h1 {
+    > .mcp-tools-view__heading :deep(.page-header__title) {
       font-size: 43px;
     }
   }

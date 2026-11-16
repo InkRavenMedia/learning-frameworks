@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Info, Plus, Search } from '@lucide/vue'
+import { Info, Search } from '@lucide/vue'
 import { computed, nextTick, onMounted, ref, useId } from 'vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
@@ -10,6 +10,7 @@ import KnowledgeFlow from '@/components/knowledge/KnowledgeFlow/KnowledgeFlow.vu
 import KnowledgeImport from '@/components/knowledge/KnowledgeImport/KnowledgeImport.vue'
 import KnowledgePasteDialog from '@/components/knowledge/KnowledgePasteDialog/KnowledgePasteDialog.vue'
 import KnowledgeRetrieval from '@/components/knowledge/KnowledgeRetrieval/KnowledgeRetrieval.vue'
+import PageHeader from '@/components/layout/PageHeader/PageHeader.vue'
 import { ButtonVariant } from '@/features/generic/button-config'
 import {
   getKnowledgeDocumentRows,
@@ -144,18 +145,15 @@ async function removeDocument() {
 
 <template>
   <section class="knowledge-view">
-    <header class="knowledge-view__heading">
-      <div>
-        <p class="knowledge-view__eyebrow">
-          <Plus aria-hidden="true" />
-          {{ translations.eyebrow }}
-        </p>
-        <h1>{{ translations.headingFirst }}<br />{{ translations.headingSecond }}</h1>
-        <p class="knowledge-view__intro">{{ translations.description }}</p>
-      </div>
-
-      <KnowledgeImport :busy="busy" @import="upload" @paste="openPaste" />
-    </header>
+    <PageHeader
+      :title="translations.headingFirst"
+      :second-line="translations.headingSecond"
+      :description="translations.description"
+    >
+      <template #trailing>
+        <KnowledgeImport :busy="busy" @import="upload" @paste="openPaste" />
+      </template>
+    </PageHeader>
 
     <div
       class="knowledge-view__tabs"

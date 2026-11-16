@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ArrowUpRight } from '@lucide/vue'
 
+import PageHeader from '@/components/layout/PageHeader/PageHeader.vue'
 import McpServerControls from '@/components/mcp/McpServerControls/McpServerControls.vue'
 import McpToolInspector from '@/components/mcp/McpToolInspector/McpToolInspector.vue'
 import McpToolList from '@/components/mcp/McpToolList/McpToolList.vue'
@@ -25,18 +26,18 @@ const {
 
 <template>
   <section class="mcp-tools-view">
-    <header class="mcp-tools-view__heading">
-      <div>
-        <p class="mcp-tools-view__eyebrow">{{ translations.eyebrow }}</p>
-        <h1>{{ translations.heading }}</h1>
-        <p class="mcp-tools-view__intro">{{ translations.intro }}</p>
-      </div>
-
-      <RouterLink class="mcp-tools-view__chat-link" :to="{ name: 'chat' }">
-        {{ translations.openChat }}
-        <ArrowUpRight aria-hidden="true" />
-      </RouterLink>
-    </header>
+    <PageHeader
+      class="mcp-tools-view__heading"
+      :title="translations.heading"
+      :description="translations.intro"
+    >
+      <template #trailing>
+        <RouterLink class="mcp-tools-view__chat-link" :to="{ name: 'chat' }">
+          {{ translations.openChat }}
+          <ArrowUpRight aria-hidden="true" />
+        </RouterLink>
+      </template>
+    </PageHeader>
 
     <McpServerControls
       class="mcp-tools-view__server"

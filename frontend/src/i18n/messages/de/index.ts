@@ -4,6 +4,7 @@ import footer from './footer'
 import header from './header'
 import knowledge from './knowledge'
 import mcp from './mcp'
+import pageHeader from './page-header'
 import type { MessageSchema } from '../schema'
 
 export default {
@@ -13,4 +14,5 @@ export default {
   header,
   knowledge,
   mcp,
+  pageHeader,
 } satisfies MessageSchema

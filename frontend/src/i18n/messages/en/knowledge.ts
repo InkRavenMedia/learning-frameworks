@@ -1,5 +1,4 @@
 export default {
-  eyebrow: '02 / Workspace',
   passages: 'No indexed passages | 1 indexed passage | {count} indexed passages',
   working: 'Preparing the local index…',
   ready: 'File indexed. Ask about it in Chat’s Documents mode.',
