@@ -1,16 +1,17 @@
 <script setup lang="ts">
-import { ArrowUpRight, Search } from '@lucide/vue'
+import { Search } from '@lucide/vue'
 import { computed, ref, useId } from 'vue'
 
-import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import {
   formatKnowledgeSize,
-  type KnowledgeDocumentRow,
+  type KnowledgeDocumentRow as DocumentRow,
 } from '@/features/knowledge/knowledge-document-rows'
 import { useKnowledgeLibraryTranslations } from '@/features/knowledge/use-knowledge-library-translations'
 import { useTranslations } from '@/i18n/use-translations'
 
-const props = defineProps<{ documents: KnowledgeDocumentRow[] }>()
+import KnowledgeDocumentRow from './components/KnowledgeDocumentRow/KnowledgeDocumentRow.vue'
+
+const props = defineProps<{ documents: DocumentRow[] }>()
 const emit = defineEmits<{ inspect: [id: string] }>()
 const filter = ref('')
 const filterId = useId()
@@ -29,9 +30,6 @@ const totals = computed(() => ({
     locale.value,
   ),
 }))
-const dateFormat = computed(
-  () => new Intl.DateTimeFormat(locale.value, { month: 'short', day: 'numeric' }),
-)
 </script>
 
 <template>
@@ -61,33 +59,11 @@ const dateFormat = computed(
       </div>
       <ul class="knowledge-document-list__rows" role="list">
         <li v-for="document in filtered" :key="document.id" class="knowledge-document-list__row">
-          <BaseButton
+          <KnowledgeDocumentRow
             class="knowledge-document-list__open"
-            :action="() => emit('inspect', document.id)"
-          >
-            <span class="knowledge-document-list__file">
-              <span class="knowledge-document-list__type">{{ document.type.toUpperCase() }}</span>
-              <span>
-                {{ document.name }}
-                <small>
-                  {{ translations.text(document.sample ? 'sample' : 'local') }} ·
-                  {{ formatKnowledgeSize(document.size, locale) }} ·
-                  {{ dateFormat.format(new Date(document.createdAt)) }}
-                </small>
-              </span>
-            </span>
-
-            <span
-              class="knowledge-document-list__count"
-              :aria-label="translations.passages(document.indexedPassages)"
-            >
-              {{ String(document.indexedPassages).padStart(2, '0') }}
-            </span>
-            <span class="knowledge-document-list__status" :data-status="document.status">
-              {{ translations.status(document.status) }}
-            </span>
-            <ArrowUpRight class="knowledge-document-list__arrow" aria-hidden="true" />
-          </BaseButton>
+            :document="document"
+            @inspect="emit('inspect', $event)"
+          />
         </li>
       </ul>
     </template>

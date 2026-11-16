@@ -1,6 +1,7 @@
-import { computed } from 'vue'
+import { computed, type Ref } from 'vue'
 
 import { HEADER_TRANSLATION } from '@/features/header/header-config'
+import type { KnowledgeDocumentRow } from '@/features/knowledge/knowledge-document-rows'
 import type { WorkspaceDocument } from '@/features/workspace/workspace-types'
 import { useTranslations } from '@/i18n/use-translations'
 import type { MessageSchema } from '@/i18n/messages/schema'
@@ -50,5 +51,17 @@ export function useKnowledgeLibraryTranslations() {
     empty: translate(LIBRARY_TRANSLATION.empty),
     status: (status: WorkspaceDocument['status']) => translate(LIBRARY_TRANSLATION.status[status]),
     error: (code: string) => translate(ERROR_TRANSLATION[code] ?? 'knowledge.errors.unknown'),
+  }))
+}
+
+export function useKnowledgeDocumentRowTranslations(document: Readonly<Ref<KnowledgeDocumentRow>>) {
+  const { translate } = useTranslations()
+
+  return computed(() => ({
+    origin: translate(
+      document.value.sample ? 'knowledge.library.sample' : 'knowledge.library.local',
+    ),
+    passages: translate(LIBRARY_TRANSLATION.passages, document.value.indexedPassages),
+    status: translate(LIBRARY_TRANSLATION.status[document.value.status]),
   }))
 }
