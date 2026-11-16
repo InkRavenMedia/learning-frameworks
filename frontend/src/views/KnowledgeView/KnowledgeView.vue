@@ -133,10 +133,8 @@ async function removeDocument() {
           <Plus aria-hidden="true" />
           {{ translations.eyebrow }}
         </p>
-        <h1>
-          {{ translations.text('headingFirst') }}<br />{{ translations.text('headingSecond') }}
-        </h1>
-        <p class="knowledge-view__intro">{{ translations.text('description') }}</p>
+        <h1>{{ translations.headingFirst }}<br />{{ translations.headingSecond }}</h1>
+        <p class="knowledge-view__intro">{{ translations.description }}</p>
       </div>
 
       <KnowledgeImport :busy="busy" @import="upload" @paste="openPaste" />
@@ -156,7 +154,7 @@ async function removeDocument() {
         :tabindex="tab === 'documents' ? 0 : -1"
         :action="() => (tab = 'documents')"
       >
-        {{ translations.text('documents') }}
+        {{ translations.documents }}
         <span>{{ String(documents.length).padStart(2, '0') }}</span>
       </BaseButton>
       <BaseButton
@@ -168,14 +166,12 @@ async function removeDocument() {
         :action="() => (tab = 'retrieval')"
       >
         <Search aria-hidden="true" />
-        {{ translations.text('retrieval') }}
+        {{ translations.retrieval }}
       </BaseButton>
     </div>
 
     <p class="knowledge-view__feedback" role="status">
-      {{
-        feedback === 'indexed' ? translations.ready : feedback ? translations.text(feedback) : ''
-      }}
+      {{ feedback === 'indexed' ? translations.ready : feedback ? translations[feedback] : '' }}
     </p>
     <ul v-if="importErrors.length" class="knowledge-view__errors" role="alert">
       <li v-for="(error, index) in importErrors" :key="index">
@@ -195,7 +191,7 @@ async function removeDocument() {
         <KnowledgeImport :busy="busy" dropzone @import="upload" />
         <p class="knowledge-view__format-note">
           <Info aria-hidden="true" />
-          {{ translations.text('formatNote') }}
+          {{ translations.formatNote }}
         </p>
       </div>
       <KnowledgeFlow />
@@ -234,27 +230,27 @@ async function removeDocument() {
 
     <BaseDialog
       v-if="replacement"
-      :title="translations.text('replaceTitle')"
-      :close-label="translations.text('cancel')"
+      :title="translations.replaceTitle"
+      :close-label="translations.cancel"
       @close="resolveReplacement(false)"
     >
       <p class="knowledge-view__confirmation">
-        {{ translations.text('replaceNote', { name: replacement.name }) }}
+        {{ translations.replaceNote(replacement.name) }}
       </p>
       <BaseButton :variant="ButtonVariant.Primary" :action="() => resolveReplacement(true)">
-        {{ translations.text('replace') }}
+        {{ translations.replace }}
       </BaseButton>
     </BaseDialog>
 
     <BaseDialog
       v-if="deleteOpen && selectedDocument"
-      :title="translations.text('deleteTitle')"
-      :close-label="translations.text('cancel')"
+      :title="translations.deleteTitle"
+      :close-label="translations.cancel"
       @close="deleteOpen = false"
     >
-      <p class="knowledge-view__confirmation">{{ translations.text('deleteNote') }}</p>
+      <p class="knowledge-view__confirmation">{{ translations.deleteNote }}</p>
       <BaseButton :variant="ButtonVariant.Danger" :action="removeDocument">
-        {{ translations.text('delete') }}
+        {{ translations.delete }}
       </BaseButton>
     </BaseDialog>
   </section>

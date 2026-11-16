@@ -41,21 +41,21 @@ const totals = computed(() => ({
           :id="filterId"
           v-model="filter"
           type="search"
-          :aria-label="translations.text('filter')"
-          :placeholder="translations.text('filterPlaceholder')"
+          :aria-label="translations.filter"
+          :placeholder="translations.filterPlaceholder"
         />
       </label>
       <p class="knowledge-document-list__summary">
-        {{ translations.text('summary', totals) }}<br />
-        {{ translations.text('sourceSize', totals) }}
+        {{ translations.summary(totals) }}<br />
+        {{ translations.sourceSize(totals.size) }}
       </p>
     </div>
 
     <template v-if="filtered.length">
       <div class="knowledge-document-list__columns" aria-hidden="true">
-        <span>{{ translations.text('document') }}</span>
-        <span>{{ translations.text('chunks') }}</span>
-        <span>{{ translations.text('status') }}</span>
+        <span>{{ translations.document }}</span>
+        <span>{{ translations.chunks }}</span>
+        <span>{{ translations.status }}</span>
       </div>
       <ul class="knowledge-document-list__rows" role="list">
         <li v-for="document in filtered" :key="document.id" class="knowledge-document-list__row">
@@ -68,7 +68,7 @@ const totals = computed(() => ({
       </ul>
     </template>
     <p v-else class="knowledge-document-list__empty">
-      {{ documents.length ? translations.text('noMatches') : translations.empty }}
+      {{ documents.length ? translations.noMatches : translations.empty }}
     </p>
   </div>
 </template>

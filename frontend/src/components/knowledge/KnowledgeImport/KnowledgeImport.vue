@@ -53,18 +53,18 @@ function dropFiles(event: DragEvent) {
     >
       <Upload aria-hidden="true" />
       <span>
-        {{ translations.text('drop') }}
-        <small>{{ translations.text('formats') }}</small>
+        {{ translations.drop }}
+        <small>{{ translations.formats }}</small>
       </span>
     </BaseButton>
 
     <div v-else class="knowledge-import__actions">
       <BaseButton :variant="ButtonVariant.Secondary" :disabled="busy" :action="() => emit('paste')">
-        {{ translations.text('paste') }}
+        {{ translations.paste }}
         <Plus aria-hidden="true" />
       </BaseButton>
       <BaseButton :variant="ButtonVariant.Primary" :disabled="busy" :action="() => input?.click()">
-        {{ translations.text('upload') }}
+        {{ translations.upload }}
         <Upload aria-hidden="true" />
       </BaseButton>
     </div>

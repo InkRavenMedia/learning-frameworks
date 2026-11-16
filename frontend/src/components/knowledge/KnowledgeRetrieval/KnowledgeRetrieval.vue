@@ -42,7 +42,7 @@ async function inspectDocument(id: string) {
   <div class="knowledge-retrieval">
     <form class="knowledge-retrieval__form" @submit.prevent="search">
       <label :for="queryId">
-        {{ translations.text('query') }}
+        {{ translations.query }}
         <input
           :id="queryId"
           v-model="query"
@@ -53,16 +53,16 @@ async function inspectDocument(id: string) {
         />
       </label>
       <label :for="scopeId">
-        {{ translations.text('scope') }}
+        {{ translations.scope }}
         <select :id="scopeId" v-model="scope" :disabled="pending">
-          <option value="">{{ translations.text('allReady') }}</option>
+          <option value="">{{ translations.allReady }}</option>
           <option v-for="document in readyDocuments" :key="document.id" :value="document.id">
             {{ document.name }}
           </option>
         </select>
       </label>
       <label :for="limitId">
-        {{ translations.text('limit') }}
+        {{ translations.limit }}
         <select :id="limitId" v-model.number="limit" :disabled="pending">
           <option v-for="count in 10" :key="count" :value="count">{{ count }}</option>
         </select>
@@ -73,40 +73,34 @@ async function inspectDocument(id: string) {
         :disabled="!pending && (workspace.knowledgeBusy || !query.trim())"
         :action="stopSearch"
       >
-        {{ translations.text(pending ? 'stop' : 'search') }}
+        {{ pending ? translations.stop : translations.search }}
       </BaseButton>
     </form>
 
-    <p class="knowledge-retrieval__note">{{ translations.text('retrievalNote') }}</p>
+    <p class="knowledge-retrieval__note">{{ translations.retrievalNote }}</p>
     <p role="status">
-      {{
-        pending
-          ? translations.text('searching')
-          : error === 'CANCELLED'
-            ? translations.text('stopped')
-            : ''
-      }}
+      {{ pending ? translations.searching : error === 'CANCELLED' ? translations.stopped : '' }}
     </p>
     <p v-if="error && error !== 'CANCELLED'" class="knowledge-retrieval__error" role="alert">
-      {{ error === 'DRAFT_LIMIT' ? translations.text('draftLimit') : translations.error(error) }}
+      {{ error === 'DRAFT_LIMIT' ? translations.draftLimit : translations.error(error) }}
     </p>
     <p v-if="!pending && !response && !error" class="knowledge-retrieval__empty">
-      {{ translations.text('retrievalEmpty') }}
+      {{ translations.retrievalEmpty }}
     </p>
 
     <template v-if="response">
       <div class="knowledge-retrieval__results-header">
-        <h2>{{ translations.text('matches', { count: response.results.length }) }}</h2>
+        <h2>{{ translations.matches(response.results.length) }}</h2>
         <BaseButton
           v-if="run"
           :variant="ButtonVariant.Secondary"
           :action="() => (activityOpen = true)"
         >
-          {{ translations.text('activity') }}
+          {{ translations.activity }}
         </BaseButton>
       </div>
       <p v-if="!response.results.length" class="knowledge-retrieval__empty">
-        {{ translations.text('noPassages') }}
+        {{ translations.noPassages }}
       </p>
       <article
         v-for="result in response.results"
@@ -115,16 +109,14 @@ async function inspectDocument(id: string) {
       >
         <h3>{{ result.name }}</h3>
         <p>{{ result.text.slice(0, 360) }}{{ result.text.length > 360 ? '…' : '' }}</p>
-        <small>{{
-          translations.text('matchedWords', { words: result.matchedTerms.join(', ') })
-        }}</small>
+        <small>{{ translations.matchedWords(result.matchedTerms) }}</small>
         <BaseButton :variant="ButtonVariant.Secondary" :action="() => (source = result)">
-          {{ translations.text('source') }}
+          {{ translations.source }}
           <ArrowUpRight aria-hidden="true" />
         </BaseButton>
       </article>
       <BaseButton :variant="ButtonVariant.Secondary" :action="askInChat">
-        {{ translations.text('ask') }}
+        {{ translations.ask }}
       </BaseButton>
     </template>
 
@@ -138,7 +130,7 @@ async function inspectDocument(id: string) {
 
     <WorkspaceRunDialog
       v-if="activityOpen && run"
-      :title="translations.text('activityTitle')"
+      :title="translations.activityTitle"
       :run="run"
       @close="activityOpen = false"
     />

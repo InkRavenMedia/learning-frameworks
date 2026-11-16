@@ -70,38 +70,30 @@ async function copyId() {
 </script>
 
 <template>
-  <BaseDialog
-    :title="document.name"
-    :close-label="translations.text('close')"
-    wide
-    @close="emit('close')"
-  >
+  <BaseDialog :title="document.name" :close-label="translations.close" wide @close="emit('close')">
     <div class="knowledge-inspector">
       <div class="knowledge-inspector__meta">
-        <span>{{ translations.status(document.status) }}</span>
+        <span>{{ translations.statuses[document.status] }}</span>
         <span>{{
-          translations.text('revision', {
-            size: formatKnowledgeSize(document.size, locale),
-            revision: document.revision,
-          })
+          translations.revision(formatKnowledgeSize(document.size, locale), document.revision)
         }}</span>
         <code>{{ document.id }}</code>
         <BaseButton :variant="ButtonVariant.Secondary" :action="copyId">
-          {{ translations.text('copyId') }}
+          {{ translations.copyId }}
         </BaseButton>
       </div>
-      <p role="status">{{ copyStatus ? translations.text(copyStatus) : '' }}</p>
+      <p role="status">{{ copyStatus ? translations[copyStatus] : '' }}</p>
 
       <details>
-        <summary>{{ translations.text('readText') }}</summary>
+        <summary>{{ translations.readText }}</summary>
         <pre tabindex="0">{{ document.text }}</pre>
       </details>
-      <p class="knowledge-inspector__notice">{{ translations.text('demoNote') }}</p>
+      <p class="knowledge-inspector__notice">{{ translations.demoNote }}</p>
 
       <form class="knowledge-inspector__form" @submit.prevent="preview && emit('index', settings)">
         <div class="knowledge-inspector__fields">
           <label :for="sizeId">
-            {{ translations.text('chunkSize') }}
+            {{ translations.chunkSize }}
             <input
               :id="sizeId"
               v-model.number="size"
@@ -113,7 +105,7 @@ async function copyId() {
             />
           </label>
           <label :for="overlapId">
-            {{ translations.text('overlap') }}
+            {{ translations.overlap }}
             <input
               :id="overlapId"
               v-model.number="overlap"
@@ -130,26 +122,20 @@ async function copyId() {
           class="knowledge-inspector__error"
           role="alert"
         >
-          {{
-            !preview ? translations.text('invalidChunks') : error || translations.error('UNKNOWN')
-          }}
+          {{ !preview ? translations.invalidChunks : error || translations.unknownError }}
         </p>
         <p role="status">{{ processing ? translations.working : '' }}</p>
 
         <h3>
           {{
-            translations.text(applied ? 'indexedChunks' : 'chunkPreview', { count: chunks.length })
+            applied
+              ? translations.indexedChunks(chunks.length)
+              : translations.chunkPreview(chunks.length)
           }}
         </h3>
         <ol class="knowledge-inspector__chunks" role="list">
           <li v-for="chunk in chunks.slice(0, visible)" :key="chunk.order">
-            <strong>{{
-              translations.text('chunkRange', {
-                order: chunk.order,
-                start: chunk.start,
-                end: chunk.end,
-              })
-            }}</strong>
+            <strong>{{ translations.chunkRange(chunk) }}</strong>
             <p>{{ chunk.text }}</p>
             <code v-if="'id' in chunk">{{ chunk.id }}</code>
           </li>
@@ -159,7 +145,7 @@ async function copyId() {
           :variant="ButtonVariant.Secondary"
           :action="() => (visible += 40)"
         >
-          {{ translations.text('more') }}
+          {{ translations.more }}
         </BaseButton>
 
         <div class="knowledge-inspector__actions">
@@ -168,7 +154,7 @@ async function copyId() {
             :disabled="busy"
             :action="() => emit('delete')"
           >
-            {{ translations.text('delete') }}
+            {{ translations.delete }}
           </BaseButton>
           <BaseButton
             :type="processing ? 'button' : 'submit'"
@@ -177,9 +163,11 @@ async function copyId() {
             :action="stopIndexing"
           >
             {{
-              translations.text(
-                processing ? 'stop' : document.status === 'ready' ? 'rebuildIndex' : 'createIndex',
-              )
+              processing
+                ? translations.stop
+                : document.status === 'ready'
+                  ? translations.rebuildIndex
+                  : translations.createIndex
             }}
           </BaseButton>
         </div>

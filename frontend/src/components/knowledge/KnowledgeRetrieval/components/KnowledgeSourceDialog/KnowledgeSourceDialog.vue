@@ -11,56 +11,40 @@ const translations = useKnowledgeLibraryTranslations()
 </script>
 
 <template>
-  <BaseDialog
-    :title="source.name"
-    :close-label="translations.text('close')"
-    wide
-    @close="emit('close')"
-  >
+  <BaseDialog :title="source.name" :close-label="translations.close" wide @close="emit('close')">
     <div class="knowledge-source-dialog">
+      <p>{{ translations.sourceInfo(source) }}</p>
       <p>
         {{
-          translations.text('sourceInfo', {
-            revision: source.revision,
-            order: source.order,
-            start: source.start,
-            end: source.end,
-          })
-        }}
-      </p>
-      <p>
-        {{
-          translations.text(
-            !current
-              ? 'sourceDeleted'
-              : current.revision !== source.revision
-                ? 'sourceNewer'
-                : 'sourceSnapshot',
-          )
+          !current
+            ? translations.sourceDeleted
+            : current.revision !== source.revision
+              ? translations.sourceNewer
+              : translations.sourceSnapshot
         }}
       </p>
       <blockquote>{{ source.text }}</blockquote>
       <dl>
         <div>
-          <dt>{{ translations.text('chunkId') }}</dt>
+          <dt>{{ translations.chunkId }}</dt>
           <dd>
             <code>{{ source.chunkId }}</code>
           </dd>
         </div>
         <div>
-          <dt>{{ translations.text('documentId') }}</dt>
+          <dt>{{ translations.documentId }}</dt>
           <dd>
             <code>{{ source.documentId }}</code>
           </dd>
         </div>
       </dl>
-      <p>{{ translations.text('matchedWords', { words: source.matchedTerms.join(', ') }) }}</p>
+      <p>{{ translations.matchedWords(source.matchedTerms) }}</p>
       <BaseButton
         v-if="current"
         :variant="ButtonVariant.Secondary"
         :action="() => emit('inspect', source.documentId)"
       >
-        {{ translations.text('openCurrent') }}
+        {{ translations.openCurrent }}
       </BaseButton>
     </div>
   </BaseDialog>

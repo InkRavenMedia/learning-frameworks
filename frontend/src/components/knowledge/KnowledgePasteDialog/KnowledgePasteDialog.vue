@@ -9,7 +9,7 @@ import { useKnowledgeLibraryTranslations } from '@/features/knowledge/use-knowle
 defineProps<{ busy: boolean; error: string }>()
 const emit = defineEmits<{ close: []; save: [input: { name: string; text: string }] }>()
 const translations = useKnowledgeLibraryTranslations()
-const name = ref(translations.value.text('noteName'))
+const name = ref(translations.value.noteName)
 const text = ref('')
 const nameId = useId()
 const textId = useId()
@@ -17,16 +17,16 @@ const textId = useId()
 
 <template>
   <BaseDialog
-    :title="translations.text('pasteTitle')"
-    :close-label="translations.text('cancel')"
+    :title="translations.pasteTitle"
+    :close-label="translations.cancel"
     wide
     @close="emit('close')"
   >
     <form class="knowledge-paste-dialog" @submit.prevent="emit('save', { name, text })">
-      <label :for="nameId">{{ translations.text('name') }}</label>
+      <label :for="nameId">{{ translations.name }}</label>
       <input :id="nameId" v-model="name" required maxlength="200" autofocus :disabled="busy" />
 
-      <label :for="textId">{{ translations.text('note') }}</label>
+      <label :for="textId">{{ translations.note }}</label>
       <textarea
         :id="textId"
         v-model="text"
@@ -42,7 +42,7 @@ const textId = useId()
         :variant="ButtonVariant.Primary"
         :disabled="busy || !name.trim() || !text.trim()"
       >
-        {{ translations.text('addNote') }}
+        {{ translations.addNote }}
       </BaseButton>
     </form>
   </BaseDialog>
