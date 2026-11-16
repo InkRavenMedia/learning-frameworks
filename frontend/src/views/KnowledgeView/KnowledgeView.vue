@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Info, Plus, Search } from '@lucide/vue'
-import { computed, nextTick, ref, useId } from 'vue'
+import { computed, nextTick, onMounted, ref, useId } from 'vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import BaseDialog from '@/components/generic/BaseDialog/BaseDialog.vue'
@@ -11,18 +11,35 @@ import KnowledgeImport from '@/components/knowledge/KnowledgeImport/KnowledgeImp
 import KnowledgePasteDialog from '@/components/knowledge/KnowledgePasteDialog/KnowledgePasteDialog.vue'
 import KnowledgeRetrieval from '@/components/knowledge/KnowledgeRetrieval/KnowledgeRetrieval.vue'
 import { ButtonVariant } from '@/features/generic/button-config'
-import { getKnowledgeDocumentRows } from '@/features/knowledge/knowledge-document-rows'
+import {
+  getKnowledgeDocumentRows,
+  type KnowledgeDocumentRow,
+} from '@/features/knowledge/knowledge-document-rows'
 import { useKnowledgeImports } from '@/features/knowledge/use-knowledge-imports'
 import { useKnowledgeLibraryTranslations } from '@/features/knowledge/use-knowledge-library-translations'
 import type { WorkspaceChunkSettings } from '@/features/workspace/workspace-types'
 import { useWorkspaceStore } from '@/stores/workspace'
+import { fetchKnowledgeDocuments } from '@/features/knowledge/knowledge-api'
+
+const apiDocuments = ref<KnowledgeDocumentRow[]>([])
+
+onMounted(async () => {
+  try {
+    apiDocuments.value = await fetchKnowledgeDocuments()
+  } catch (error) {
+    console.error('Could not load documents from Symfony', error)
+  }
+})
 
 const workspace = useWorkspaceStore()
 const translations = useKnowledgeLibraryTranslations()
 const { importing, importDocuments, replacement, resolveReplacement } =
   useKnowledgeImports(workspace)
 const busy = computed(() => workspace.knowledgeBusy || importing.value)
-const documents = computed(() => getKnowledgeDocumentRows(workspace.state))
+const documents = computed(() => [
+  ...apiDocuments.value,
+  ...getKnowledgeDocumentRows(workspace.state),
+])
 
 type LibraryTab = 'documents' | 'retrieval'
 const tab = ref<LibraryTab>('documents')

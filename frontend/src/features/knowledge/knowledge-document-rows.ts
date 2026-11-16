@@ -3,7 +3,7 @@ import type { WorkspaceDocument, WorkspaceState } from '@/features/workspace/wor
 export type KnowledgeDocumentRow = Pick<
   WorkspaceDocument,
   'id' | 'name' | 'type' | 'status' | 'size' | 'createdAt' | 'sample'
-> & { indexedPassages: number }
+> & { indexedPassages: number; readonly?: boolean }
 
 export function getKnowledgeDocumentRows(state: WorkspaceState): KnowledgeDocumentRow[] {
   const counts = new Map<string, number>()

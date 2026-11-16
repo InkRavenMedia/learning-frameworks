@@ -22,6 +22,7 @@ describe('Knowledge library', () => {
 
   beforeEach(() => {
     vi.stubGlobal('TextEncoder', TextEncoder)
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ documents: [] })))
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
     localStorage.clear()
   })
@@ -177,5 +178,32 @@ describe('Knowledge library', () => {
     await wrapper.get('.knowledge-document-list input').setValue('lumen')
     expect(wrapper.findAll('.knowledge-document-list__row')).toHaveLength(1)
     expect(wrapper.get('.knowledge-document-list__row').text()).toContain(filename)
+  })
+
+  it('shows read-only Symfony documents alongside editable workspace documents', async () => {
+    const name = 'Symfony sample.txt'
+    vi.mocked(fetch).mockResolvedValueOnce(
+      Response.json({
+        documents: [
+          {
+            id: '1',
+            name,
+            type: 'txt',
+            status: 'imported',
+            size: 20,
+            createdAt: '2026-11-16T12:00:00Z',
+            sample: true,
+            indexedPassages: 0,
+          },
+        ],
+      }),
+    )
+    await openLibrary()
+    await flushPromises()
+    expect(fetch).toHaveBeenCalledWith('/api/documents')
+
+    const rows = wrapper.findAll<HTMLButtonElement>('.knowledge-document-list__row button')
+    expect(rows.find((row) => row.text().includes(name))?.element.disabled).toBe(true)
+    expect(rows.some((row) => !row.element.disabled)).toBe(true)
   })
 })

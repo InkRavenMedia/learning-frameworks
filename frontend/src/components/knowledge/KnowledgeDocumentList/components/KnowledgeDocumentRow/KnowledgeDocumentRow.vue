@@ -12,6 +12,7 @@ import { useTranslations } from '@/i18n/use-translations'
 
 const props = defineProps<{
   document: KnowledgeDocumentRow
+  readonly?: boolean
 }>()
 const emit = defineEmits<{ inspect: [id: string] }>()
 const translations = useKnowledgeDocumentRowTranslations(toRef(props, 'document'))
@@ -22,7 +23,7 @@ const dateFormat = computed(
 </script>
 
 <template>
-  <BaseButton :action="() => emit('inspect', document.id)">
+  <BaseButton :disabled="props.readonly" :action="() => emit('inspect', document.id)">
     <span class="knowledge-document-list__file">
       <span class="knowledge-document-list__type">{{ document.type.toUpperCase() }}</span>
       <span>
@@ -40,7 +41,11 @@ const dateFormat = computed(
     <span class="knowledge-document-list__status" :data-status="document.status">
       {{ translations.status }}
     </span>
-    <ArrowUpRight class="knowledge-document-list__arrow" aria-hidden="true" />
+    <ArrowUpRight
+      v-if="!props.readonly"
+      class="knowledge-document-list__arrow"
+      aria-hidden="true"
+    />
   </BaseButton>
 </template>
 

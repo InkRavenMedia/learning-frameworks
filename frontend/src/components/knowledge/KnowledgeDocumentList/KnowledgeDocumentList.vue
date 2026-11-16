@@ -58,10 +58,15 @@ const totals = computed(() => ({
         <span>{{ translations.status }}</span>
       </div>
       <ul class="knowledge-document-list__rows" role="list">
-        <li v-for="document in filtered" :key="document.id" class="knowledge-document-list__row">
+        <li
+          v-for="document in filtered"
+          :key="`${document.readonly ? 'server' : 'local'}-${document.id}`"
+          class="knowledge-document-list__row"
+        >
           <KnowledgeDocumentRow
             class="knowledge-document-list__open"
             :document="document"
+            :readonly="document.readonly"
             @inspect="emit('inspect', $event)"
           />
         </li>

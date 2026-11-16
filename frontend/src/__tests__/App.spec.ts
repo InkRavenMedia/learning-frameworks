@@ -21,6 +21,7 @@ import { initializeTheme } from '@/features/theme/use-theme'
 describe('App', () => {
   it('connects the header to the modal host and preserves the chat draft across page navigation', async () => {
     vi.stubGlobal('TextEncoder', TextEncoder)
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ documents: [] })))
     localStorage.clear()
     initializeTheme()
     const pinia = createPinia()
