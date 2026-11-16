@@ -1,15 +1,15 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { WORKSPACE_TRANSLATION } from './workspace-config'
-import { useTranslations } from '@/i18n/use-translations'
 import { useWorkspaceStore } from '@/stores/workspace'
+
+import { useWorkspaceModalTranslations } from './use-workspace-modal-translations'
 import type { FailureTarget, WorkspaceState } from './workspace-types'
 
 export function useWorkspaceControls() {
   const workspace = useWorkspaceStore()
   const router = useRouter()
-  const { translate } = useTranslations()
+  const translations = useWorkspaceModalTranslations()
   const confirmation = ref<'restore' | 'reset' | null>(null)
   const pendingImport = ref<WorkspaceState | null>(null)
   const busy = ref(false)
@@ -40,10 +40,9 @@ export function useWorkspaceControls() {
       link.download = 'ai-lab-workspace.json'
       link.click()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
-      feedback.value = translate(WORKSPACE_TRANSLATION.exported)
+      feedback.value = translations.value.exported
     } catch (cause) {
-      error.value =
-        cause instanceof Error ? cause.message : translate(WORKSPACE_TRANSLATION.operationFailed)
+      error.value = cause instanceof Error ? cause.message : translations.value.operationFailed
     }
   }
 
@@ -61,8 +60,7 @@ export function useWorkspaceControls() {
       pendingImport.value = await workspace.readBackup(file)
       confirmation.value = 'restore'
     } catch (cause) {
-      error.value =
-        cause instanceof Error ? cause.message : translate(WORKSPACE_TRANSLATION.operationFailed)
+      error.value = cause instanceof Error ? cause.message : translations.value.operationFailed
     } finally {
       busy.value = false
     }
@@ -91,13 +89,11 @@ export function useWorkspaceControls() {
       else return
 
       cancelReplacement()
-      feedback.value = translate(
-        action === 'restore' ? WORKSPACE_TRANSLATION.restored : WORKSPACE_TRANSLATION.resetDone,
-      )
+      feedback.value =
+        action === 'restore' ? translations.value.restored : translations.value.resetDone
       await router.push({ name: 'chat' })
     } catch (cause) {
-      error.value =
-        cause instanceof Error ? cause.message : translate(WORKSPACE_TRANSLATION.operationFailed)
+      error.value = cause instanceof Error ? cause.message : translations.value.operationFailed
     } finally {
       busy.value = false
     }
@@ -105,6 +101,7 @@ export function useWorkspaceControls() {
 
   return {
     workspace,
+    translations,
     confirmation,
     busy,
     error,

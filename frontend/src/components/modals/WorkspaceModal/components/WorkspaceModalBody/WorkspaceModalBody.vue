@@ -5,12 +5,10 @@ import { ref, watch } from 'vue'
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import { ButtonVariant } from '@/features/generic/button-config'
 import { useWorkspaceControls } from '@/features/workspace/use-workspace-controls'
-import { WORKSPACE_TRANSLATION } from '@/features/workspace/workspace-config'
-import { useTranslations } from '@/i18n/use-translations'
 
-const { translate } = useTranslations()
 const {
   workspace,
+  translations,
   confirmation,
   busy,
   error,
@@ -36,14 +34,12 @@ watch(confirmationButton, (button) => button?.focus(), { flush: 'post' })
     <section class="workspace-modal__section">
       <h3>
         {{
-          translate(
-            workspace.storage.status === 'saved'
-              ? WORKSPACE_TRANSLATION.savedHeading
-              : WORKSPACE_TRANSLATION.sessionHeading,
-          )
+          workspace.storage.status === 'saved'
+            ? translations.savedHeading
+            : translations.sessionHeading
         }}
       </h3>
-      <p>{{ translate(WORKSPACE_TRANSLATION.description) }}</p>
+      <p>{{ translations.description }}</p>
       <p v-if="workspace.storage.warning" class="workspace-modal__notice" role="status">
         {{ workspace.storage.warning }}
       </p>
@@ -54,7 +50,7 @@ watch(confirmationButton, (button) => button?.focus(), { flush: 'post' })
           :action="exportWorkspace"
         >
           <Download :size="15" aria-hidden="true" />
-          {{ translate(WORKSPACE_TRANSLATION.export) }}
+          {{ translations.export }}
         </BaseButton>
         <BaseButton
           :variant="ButtonVariant.Secondary"
@@ -62,7 +58,7 @@ watch(confirmationButton, (button) => button?.focus(), { flush: 'post' })
           :action="() => importInput?.click()"
         >
           <Upload :size="15" aria-hidden="true" />
-          {{ translate(WORKSPACE_TRANSLATION.import) }}
+          {{ translations.import }}
         </BaseButton>
         <input
           ref="importInput"
@@ -73,42 +69,40 @@ watch(confirmationButton, (button) => button?.focus(), { flush: 'post' })
         />
       </div>
       <p class="workspace-modal__storage-notice">
-        {{ translate(WORKSPACE_TRANSLATION.backupNotice) }}
+        {{ translations.backupNotice }}
       </p>
     </section>
 
     <section class="workspace-modal__section">
-      <h3>{{ translate(WORKSPACE_TRANSLATION.demoHeading) }}</h3>
-      <p>{{ translate(WORKSPACE_TRANSLATION.demoDescription) }}</p>
+      <h3>{{ translations.demoHeading }}</h3>
+      <p>{{ translations.demoDescription }}</p>
       <div class="workspace-modal__controls">
         <label class="workspace-modal__toggle">
           <input v-model="slow" type="checkbox" />
-          <span>{{ translate(WORKSPACE_TRANSLATION.slow) }}</span>
+          <span>{{ translations.slow }}</span>
         </label>
         <label class="workspace-modal__toggle">
           <input v-model="noResults" type="checkbox" />
-          <span>{{ translate(WORKSPACE_TRANSLATION.noResults) }}</span>
+          <span>{{ translations.noResults }}</span>
         </label>
         <div class="workspace-modal__field">
-          <label for="workspace-failure">{{ translate(WORKSPACE_TRANSLATION.failNext) }}</label>
+          <label for="workspace-failure">{{ translations.failNext }}</label>
           <select id="workspace-failure" v-model="failNext">
-            <option value="">{{ translate(WORKSPACE_TRANSLATION.failureNone) }}</option>
+            <option value="">{{ translations.failureNone }}</option>
             <option value="ingestion">
-              {{ translate(WORKSPACE_TRANSLATION.failureIngestion) }}
+              {{ translations.failureIngestion }}
             </option>
-            <option value="chat">{{ translate(WORKSPACE_TRANSLATION.failureChat) }}</option>
-            <option value="tool">{{ translate(WORKSPACE_TRANSLATION.failureTool) }}</option>
+            <option value="chat">{{ translations.failureChat }}</option>
+            <option value="tool">{{ translations.failureTool }}</option>
           </select>
-          <span class="workspace-modal__field-help">{{
-            translate(WORKSPACE_TRANSLATION.failureHelp)
-          }}</span>
+          <span class="workspace-modal__field-help">{{ translations.failureHelp }}</span>
         </div>
       </div>
     </section>
 
     <section class="workspace-modal__section">
-      <h3>{{ translate(WORKSPACE_TRANSLATION.resetHeading) }}</h3>
-      <p>{{ translate(WORKSPACE_TRANSLATION.resetDescription) }}</p>
+      <h3>{{ translations.resetHeading }}</h3>
+      <p>{{ translations.resetDescription }}</p>
       <div class="workspace-modal__actions">
         <BaseButton
           :variant="ButtonVariant.Secondary"
@@ -116,7 +110,7 @@ watch(confirmationButton, (button) => button?.focus(), { flush: 'post' })
           :action="requestReset"
         >
           <RefreshCw :size="15" aria-hidden="true" />
-          {{ translate(WORKSPACE_TRANSLATION.reset) }}
+          {{ translations.reset }}
         </BaseButton>
       </div>
     </section>
@@ -124,14 +118,12 @@ watch(confirmationButton, (button) => button?.focus(), { flush: 'post' })
     <section v-if="confirmation" class="workspace-modal__confirmation" role="alert">
       <h3>
         {{
-          translate(
-            confirmation === 'restore'
-              ? WORKSPACE_TRANSLATION.restoreHeading
-              : WORKSPACE_TRANSLATION.resetConfirmHeading,
-          )
+          confirmation === 'restore'
+            ? translations.restoreHeading
+            : translations.resetConfirmHeading
         }}
       </h3>
-      <p>{{ translate(WORKSPACE_TRANSLATION.replaceWarning) }}</p>
+      <p>{{ translations.replaceWarning }}</p>
       <div class="workspace-modal__actions">
         <BaseButton
           ref="confirmationButton"
@@ -139,16 +131,10 @@ watch(confirmationButton, (button) => button?.focus(), { flush: 'post' })
           :disabled="busy"
           :action="confirmReplacement"
         >
-          {{
-            translate(
-              confirmation === 'restore'
-                ? WORKSPACE_TRANSLATION.restore
-                : WORKSPACE_TRANSLATION.reset,
-            )
-          }}
+          {{ confirmation === 'restore' ? translations.restore : translations.reset }}
         </BaseButton>
         <BaseButton :variant="ButtonVariant.Secondary" :disabled="busy" :action="cancelReplacement">
-          {{ translate(WORKSPACE_TRANSLATION.cancel) }}
+          {{ translations.cancel }}
         </BaseButton>
       </div>
     </section>
