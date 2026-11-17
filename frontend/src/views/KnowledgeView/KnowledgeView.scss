@@ -1,6 +1,6 @@
 .knowledge-view {
   container-type: inline-size;
-  padding-block: clamp(24px, 4vw, 42px) 58px;
+  padding-block: var(--page-header-padding-top) 58px;
 
   &__tabs {
     display: flex;

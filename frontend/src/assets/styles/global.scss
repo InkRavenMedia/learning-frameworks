@@ -48,6 +48,7 @@ body {
     --chat-history-width: 216px;
     --chat-context-width: 236px;
     --page-gutter: 36px;
+    --page-header-padding-top: clamp(24px, 4vw, 42px);
     --page-content-width: min(
       1552px,
       100cqi - var(--chat-history-width) - var(--chat-context-width) - 2 * var(--page-gutter)
