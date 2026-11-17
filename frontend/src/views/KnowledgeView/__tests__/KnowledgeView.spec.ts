@@ -193,7 +193,7 @@ describe('Knowledge library', () => {
     const savedRow = wrapper
       .findAll<HTMLButtonElement>('.knowledge-document-list__row button')
       .find((row) => row.text().includes(name))
-    expect(savedRow?.element.disabled).toBe(true)
+    expect(savedRow?.element.disabled).toBe(false)
 
     await wrapper.get('.knowledge-import__dropzone').trigger('drop', {
       dataTransfer: {
@@ -208,29 +208,34 @@ describe('Knowledge library', () => {
     expect(wrapper.get('.knowledge-document-list__row').text()).toContain(filename)
   })
 
-  it('shows read-only Symfony documents alongside editable workspace documents', async () => {
-    const name = 'Symfony sample.txt'
-    vi.mocked(fetch).mockResolvedValueOnce(
-      Response.json({
-        documents: [
-          {
-            id: '1',
-            name,
-            type: 'txt',
-            status: 'imported',
-            size: 20,
-            createdAt: '2026-11-16T12:00:00Z',
-            indexedPassages: 0,
-          },
-        ],
-      }),
-    )
+  it('opens a saved Symfony Markdown document in the read-only inspector', async () => {
+    const name = 'Symfony notes.md'
+    const text = 'Saved Markdown text.'
+    const metadata = {
+      id: '1',
+      name,
+      type: 'md',
+      status: 'imported',
+      size: text.length,
+      createdAt: '2026-11-16T12:00:00Z',
+      indexedPassages: 0,
+    }
+    vi.mocked(fetch).mockResolvedValueOnce(Response.json({ documents: [metadata] }))
     await openLibrary()
     await flushPromises()
     expect(fetch).toHaveBeenCalledWith('/api/documents')
 
     const rows = wrapper.findAll<HTMLButtonElement>('.knowledge-document-list__row button')
-    expect(rows.find((row) => row.text().includes(name))?.element.disabled).toBe(true)
-    expect(rows.some((row) => !row.element.disabled)).toBe(true)
+    const serverRow = rows.find((row) => row.text().includes(name))
+    expect(serverRow?.element.disabled).toBe(false)
+    expect(serverRow?.get('.knowledge-document-list__type').text()).toBe('MD')
+
+    vi.mocked(fetch).mockResolvedValueOnce(Response.json({ document: { metadata, text } }))
+    await serverRow?.trigger('click')
+    await flushPromises()
+    expect(fetch).toHaveBeenCalledWith('/api/documents/1', { signal: expect.any(AbortSignal) })
+    const dialog = wrapper.get(`[role="dialog"][aria-label="${name}"]`)
+    expect(dialog.get('pre').text()).toBe(text)
+    expect(dialog.find('form').exists()).toBe(false)
   })
 })

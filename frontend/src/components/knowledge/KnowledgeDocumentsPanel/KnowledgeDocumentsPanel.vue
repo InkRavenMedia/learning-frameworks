@@ -9,7 +9,7 @@ import KnowledgeFlow from '../KnowledgeFlow/KnowledgeFlow.vue'
 import KnowledgeImport from '../KnowledgeImport/KnowledgeImport.vue'
 
 defineProps<{ documents: KnowledgeDocumentRow[]; busy: boolean }>()
-const emit = defineEmits<{ inspect: [id: string]; import: [files: File[]] }>()
+const emit = defineEmits<{ inspect: [document: KnowledgeDocumentRow]; import: [files: File[]] }>()
 const translations = useKnowledgeLibraryTranslations()
 </script>
 

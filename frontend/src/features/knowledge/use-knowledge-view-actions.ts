@@ -1,11 +1,16 @@
-import { computed, nextTick, onMounted, ref, useId } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, useId } from 'vue'
 
 import type { WorkspaceChunkSettings } from '@/features/workspace/workspace-types'
 import type { WorkspaceStore } from '@/stores/workspace'
 
-import { createKnowledgeDocument, fetchKnowledgeDocuments } from './knowledge-api'
 import { getKnowledgeDocumentRows, type KnowledgeDocumentRow } from './knowledge-document-rows'
 import { useKnowledgeImports } from './use-knowledge-imports'
+import {
+  createKnowledgeDocument,
+  fetchKnowledgeDocuments,
+  fetchKnowledgeDocument,
+  type KnowledgeDocumentDetail,
+} from './knowledge-api'
 
 export type LibraryTab = 'documents' | 'retrieval'
 
@@ -23,7 +28,13 @@ export function useKnowledgeViewActions(workspace: WorkspaceStore) {
   const tab = ref<LibraryTab>('documents')
   const tabId = useId()
   const selectedId = ref<string>()
+  const selectedSavedDocument = shallowRef<KnowledgeDocumentDetail>()
+  const detailRequest = shallowRef<AbortController>()
+  const loadingDocument = computed(() => detailRequest.value !== undefined)
+  const openError = ref('')
+
   const selectedDocument = computed(() => {
+    if (selectedSavedDocument.value) return selectedSavedDocument.value
     const document = workspace.state.documents.find(({ id }) => id === selectedId.value)
     return document && { ...document }
   })
@@ -49,14 +60,49 @@ export function useKnowledgeViewActions(workspace: WorkspaceStore) {
   })
 
   function inspect(id: string) {
-    documentError.value = ''
+    closeInspector()
     selectedId.value = id
+  }
+
+  function closeInspector() {
+    detailRequest.value?.abort()
+    detailRequest.value = undefined
+    selectedId.value = undefined
+    selectedSavedDocument.value = undefined
+    documentError.value = ''
+    deleteOpen.value = false
+    openError.value = ''
   }
 
   function openPaste() {
     pasteError.value = ''
     pasteOpen.value = true
   }
+
+  async function inspectRow(row: KnowledgeDocumentRow) {
+    if (!row.readonly) {
+      inspect(row.id)
+      return
+    }
+
+    closeInspector()
+    const request = new AbortController()
+    detailRequest.value = request
+
+    try {
+      const detail = await fetchKnowledgeDocument(row.id, request.signal)
+      if (request.signal.aborted) return
+
+      if (detail) selectedSavedDocument.value = detail
+      else openError.value = 'NOT_FOUND'
+    } catch {
+      if (!request.signal.aborted) openError.value = 'OPEN_FAILED'
+    } finally {
+      if (detailRequest.value === request) detailRequest.value = undefined
+    }
+  }
+
+  onBeforeUnmount(() => detailRequest.value?.abort())
 
   async function upload(files: File[]) {
     importErrors.value = []
@@ -125,8 +171,12 @@ export function useKnowledgeViewActions(workspace: WorkspaceStore) {
     documents,
     tab,
     tabId,
-    selectedId,
     selectedDocument,
+    selectedSavedDocument,
+    loadingDocument,
+    openError,
+    inspectRow,
+    closeInspector,
     indexedChunks,
     pasteOpen,
     pasteError,

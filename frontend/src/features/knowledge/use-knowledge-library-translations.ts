@@ -10,6 +10,7 @@ const LIBRARY_TRANSLATION = {
   working: 'knowledge.working',
   ready: 'knowledge.ready',
   empty: 'knowledge.empty',
+  loadingDocument: 'knowledge.library.loadingDocument',
   status: {
     imported: 'knowledge.status.imported',
     processing: 'knowledge.status.processing',
@@ -30,6 +31,7 @@ const ERROR_TRANSLATION = new Map([
   ['INDEX_FULL', 'knowledge.errors.indexFull'],
   ['READ_FAILED', 'knowledge.errors.readFailed'],
   ['NOT_FOUND', 'knowledge.errors.notFound'],
+  ['OPEN_FAILED', 'knowledge.errors.openFailed'],
   ['BUSY', 'knowledge.errors.busy'],
 ])
 
@@ -41,6 +43,7 @@ export function useKnowledgeLibraryTranslations() {
     headingFirst: translate('knowledge.library.headingFirst'),
     headingSecond: translate('knowledge.library.headingSecond'),
     description: translate('knowledge.library.description'),
+    loadingDocument: translate(LIBRARY_TRANSLATION.loadingDocument),
     documents: translate('knowledge.library.documents'),
     retrieval: translate('knowledge.library.retrieval'),
     filter: translate('knowledge.library.filter'),

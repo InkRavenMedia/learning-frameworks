@@ -57,6 +57,7 @@ export default {
     replace: 'Dokument ersetzen',
     imported: 'Datei importiert. Prüfe die Abschnitte und erstelle einen Index.',
     removed: 'Dokument entfernt. Gespeicherte Zitate bleiben erhalten.',
+    loadingDocument: 'Dokument wird geöffnet…',
     readText: 'Originaltext lesen',
     copyId: 'ID kopieren',
     copied: 'ID kopiert.',
@@ -118,6 +119,7 @@ export default {
     readFailed:
       'Die Datei konnte nicht gelesen werden. Wähle sie erneut oder versuche es mit einer anderen Datei.',
     notFound: 'Diese Datei ist nicht mehr in der Bibliothek.',
+    openFailed: 'Das Dokument konnte nicht geöffnet werden. Versuche es erneut.',
     busy: 'Warte, bis die aktuelle Datei indexiert ist.',
     unknown: 'Die Datei konnte nicht importiert oder indexiert werden. Versuche es erneut.',
   },

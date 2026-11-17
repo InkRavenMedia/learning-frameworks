@@ -8,16 +8,19 @@ import { formatKnowledgeSize } from '@/features/knowledge/knowledge-document-row
 import { useKnowledgeLibraryTranslations } from '@/features/knowledge/use-knowledge-library-translations'
 import type {
   WorkspaceChunk,
+  WorkspaceChunkPreview,
   WorkspaceChunkSettings,
   WorkspaceDocument,
-  WorkspaceEngine,
 } from '@/features/workspace/workspace-types'
 import { useTranslations } from '@/i18n/use-translations'
 
+type InspectorDocument = Pick<WorkspaceDocument, 'id' | 'name' | 'text' | 'size' | 'status'> &
+  Partial<Pick<WorkspaceDocument, 'settings' | 'revision'>>
+
 const props = defineProps<{
-  document: WorkspaceDocument
+  document: InspectorDocument
   indexedChunks: WorkspaceChunk[]
-  previewChunks: WorkspaceEngine['services']['knowledge']['previewChunks']
+  previewChunks: (text: string, settings: WorkspaceChunkSettings) => WorkspaceChunkPreview[]
   busy: boolean
   error: string
 }>()
@@ -30,14 +33,16 @@ const emit = defineEmits<{
 
 const translations = useKnowledgeLibraryTranslations()
 const { locale } = useTranslations()
-const size = ref(props.document.settings.size)
-const overlap = ref(props.document.settings.overlap)
+const size = ref(props.document.settings?.size)
+const overlap = ref(props.document.settings?.overlap)
 const visible = ref(40)
 const copyStatus = ref<'copied' | 'copyFailed'>()
 const sizeId = useId()
 const overlapId = useId()
 const settings = computed(() => ({ size: Number(size.value), overlap: Number(overlap.value) }))
 const preview = computed(() => {
+  if (!props.document.settings) return null
+
   try {
     return props.previewChunks(props.document.text, settings.value)
   } catch {
@@ -47,8 +52,8 @@ const preview = computed(() => {
 const applied = computed(
   () =>
     props.document.status === 'ready' &&
-    props.document.settings.size === settings.value.size &&
-    props.document.settings.overlap === settings.value.overlap,
+    props.document.settings?.size === settings.value.size &&
+    props.document.settings?.overlap === settings.value.overlap,
 )
 const chunks = computed(() => (applied.value ? props.indexedChunks : (preview.value ?? [])))
 const processing = computed(() => props.document.status === 'processing')
@@ -74,8 +79,11 @@ async function copyId() {
     <div class="knowledge-inspector">
       <div class="knowledge-inspector__meta">
         <span>{{ translations.statuses[document.status] }}</span>
-        <span>{{
-          translations.revision(formatKnowledgeSize(document.size, locale), document.revision)
+        <span v-if="document.revision !== undefined">
+          {{ translations.revision(formatKnowledgeSize(document.size, locale), document.revision) }}
+        </span>
+        <span v-else>{{
+          translations.sourceSize(formatKnowledgeSize(document.size, locale))
         }}</span>
         <code>{{ document.id }}</code>
         <BaseButton :variant="ButtonVariant.Secondary" :action="copyId">
@@ -88,9 +96,15 @@ async function copyId() {
         <summary>{{ translations.readText }}</summary>
         <pre tabindex="0">{{ document.text }}</pre>
       </details>
-      <p class="knowledge-inspector__notice">{{ translations.demoNote }}</p>
+      <p v-if="document.settings" class="knowledge-inspector__notice">
+        {{ translations.demoNote }}
+      </p>
 
-      <form class="knowledge-inspector__form" @submit.prevent="preview && emit('index', settings)">
+      <form
+        v-if="document.settings"
+        class="knowledge-inspector__form"
+        @submit.prevent="preview && emit('index', settings)"
+      >
         <div class="knowledge-inspector__fields">
           <label :for="sizeId">
             {{ translations.chunkSize }}

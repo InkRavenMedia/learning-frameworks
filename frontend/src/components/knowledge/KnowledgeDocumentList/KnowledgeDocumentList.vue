@@ -12,7 +12,7 @@ import { useTranslations } from '@/i18n/use-translations'
 import KnowledgeDocumentRow from './components/KnowledgeDocumentRow/KnowledgeDocumentRow.vue'
 
 const props = defineProps<{ documents: DocumentRow[] }>()
-const emit = defineEmits<{ inspect: [id: string] }>()
+const emit = defineEmits<{ inspect: [document: DocumentRow] }>()
 const filter = ref('')
 const filterId = useId()
 const translations = useKnowledgeLibraryTranslations()
@@ -66,7 +66,6 @@ const totals = computed(() => ({
           <KnowledgeDocumentRow
             class="knowledge-document-list__open"
             :document="document"
-            :readonly="document.readonly"
             @inspect="emit('inspect', $event)"
           />
         </li>

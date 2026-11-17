@@ -20,8 +20,12 @@ const {
   documents,
   tab,
   tabId,
-  selectedId,
   selectedDocument,
+  selectedSavedDocument,
+  loadingDocument,
+  openError,
+  inspectRow,
+  closeInspector,
   indexedChunks,
   pasteOpen,
   pasteError,
@@ -57,6 +61,12 @@ const {
     <p class="knowledge-view__feedback" role="status">
       {{ feedback === 'indexed' ? translations.ready : feedback ? translations[feedback] : '' }}
     </p>
+    <p v-if="loadingDocument" class="knowledge-view__feedback" role="status">
+      {{ translations.loadingDocument }}
+    </p>
+    <p v-if="openError" class="knowledge-view__errors" role="alert">
+      {{ translations.error(openError) }}
+    </p>
     <ul v-if="importErrors.length" class="knowledge-view__errors" role="alert">
       <li v-for="(error, index) in importErrors" :key="index">
         {{ error.name }} · {{ translations.error(error.code) }}
@@ -70,7 +80,7 @@ const {
       :aria-labelledby="`${tabId}-documents`"
       :documents="documents"
       :busy="busy"
-      @inspect="inspect"
+      @inspect="inspectRow"
       @import="upload"
     />
 
@@ -93,7 +103,7 @@ const {
 
     <KnowledgeDocumentInspector
       v-if="selectedDocument"
-      :key="selectedDocument.id"
+      :key="`${selectedSavedDocument ? 'server' : 'local'}-${selectedDocument.id}`"
       :document="selectedDocument"
       :indexed-chunks="indexedChunks"
       :preview-chunks="workspace.previewChunks"
@@ -102,7 +112,7 @@ const {
       @index="indexDocument"
       @stop="workspace.stopKnowledgeOperation"
       @delete="deleteOpen = true"
-      @close="selectedId = undefined"
+      @close="closeInspector"
     />
 
     <BaseDialog
