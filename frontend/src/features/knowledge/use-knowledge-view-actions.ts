@@ -7,7 +7,7 @@ import { createKnowledgeDocument, fetchKnowledgeDocuments } from './knowledge-ap
 import { getKnowledgeDocumentRows, type KnowledgeDocumentRow } from './knowledge-document-rows'
 import { useKnowledgeImports } from './use-knowledge-imports'
 
-type LibraryTab = 'documents' | 'retrieval'
+export type LibraryTab = 'documents' | 'retrieval'
 
 export function useKnowledgeViewActions(workspace: WorkspaceStore) {
   const apiDocuments = ref<KnowledgeDocumentRow[]>([])
@@ -47,18 +47,6 @@ export function useKnowledgeViewActions(workspace: WorkspaceStore) {
       apiBusy.value = false
     }
   })
-
-  async function switchTab(event: KeyboardEvent) {
-    if (event.key === 'Home') tab.value = 'documents'
-    else if (event.key === 'End') tab.value = 'retrieval'
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      tab.value = tab.value === 'documents' ? 'retrieval' : 'documents'
-    } else return
-
-    event.preventDefault()
-    await nextTick()
-    document.getElementById(`${tabId}-${tab.value}`)?.focus()
-  }
 
   function inspect(id: string) {
     documentError.value = ''
@@ -148,7 +136,6 @@ export function useKnowledgeViewActions(workspace: WorkspaceStore) {
     feedback,
     replacement,
     resolveReplacement,
-    switchTab,
     inspect,
     openPaste,
     upload,

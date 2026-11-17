@@ -1,14 +1,12 @@
 <script setup lang="ts">
-import { Info, Search } from '@lucide/vue'
-
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import BaseDialog from '@/components/generic/BaseDialog/BaseDialog.vue'
 import KnowledgeDocumentInspector from '@/components/knowledge/KnowledgeDocumentInspector/KnowledgeDocumentInspector.vue'
-import KnowledgeDocumentList from '@/components/knowledge/KnowledgeDocumentList/KnowledgeDocumentList.vue'
-import KnowledgeFlow from '@/components/knowledge/KnowledgeFlow/KnowledgeFlow.vue'
+import KnowledgeDocumentsPanel from '@/components/knowledge/KnowledgeDocumentsPanel/KnowledgeDocumentsPanel.vue'
 import KnowledgeImport from '@/components/knowledge/KnowledgeImport/KnowledgeImport.vue'
 import KnowledgePasteDialog from '@/components/knowledge/KnowledgePasteDialog/KnowledgePasteDialog.vue'
 import KnowledgeRetrieval from '@/components/knowledge/KnowledgeRetrieval/KnowledgeRetrieval.vue'
+import KnowledgeTabs from '@/components/knowledge/KnowledgeTabs/KnowledgeTabs.vue'
 import PageHeader from '@/components/layout/PageHeader/PageHeader.vue'
 import { ButtonVariant } from '@/features/generic/button-config'
 import { useKnowledgeLibraryTranslations } from '@/features/knowledge/use-knowledge-library-translations'
@@ -33,7 +31,6 @@ const {
   feedback,
   replacement,
   resolveReplacement,
-  switchTab,
   inspect,
   openPaste,
   upload,
@@ -55,35 +52,7 @@ const {
       </template>
     </PageHeader>
 
-    <div
-      class="knowledge-view__tabs"
-      role="tablist"
-      :aria-label="translations.heading"
-      @keydown="switchTab"
-    >
-      <BaseButton
-        :id="`${tabId}-documents`"
-        role="tab"
-        :aria-controls="`${tabId}-document-panel`"
-        :aria-selected="tab === 'documents'"
-        :tabindex="tab === 'documents' ? 0 : -1"
-        :action="() => (tab = 'documents')"
-      >
-        {{ translations.documents }}
-        <span>{{ String(documents.length).padStart(2, '0') }}</span>
-      </BaseButton>
-      <BaseButton
-        :id="`${tabId}-retrieval`"
-        role="tab"
-        :aria-controls="`${tabId}-retrieval-panel`"
-        :aria-selected="tab === 'retrieval'"
-        :tabindex="tab === 'retrieval' ? 0 : -1"
-        :action="() => (tab = 'retrieval')"
-      >
-        <Search aria-hidden="true" />
-        {{ translations.retrieval }}
-      </BaseButton>
-    </div>
+    <KnowledgeTabs v-model="tab" :tab-id="tabId" :document-count="documents.length" />
 
     <p class="knowledge-view__feedback" role="status">
       {{ feedback === 'indexed' ? translations.ready : feedback ? translations[feedback] : '' }}
@@ -94,23 +63,16 @@ const {
       </li>
     </ul>
 
-    <div
+    <KnowledgeDocumentsPanel
       v-show="tab === 'documents'"
       :id="`${tabId}-document-panel`"
-      class="knowledge-view__library"
       role="tabpanel"
       :aria-labelledby="`${tabId}-documents`"
-    >
-      <div>
-        <KnowledgeDocumentList :documents="documents" @inspect="inspect" />
-        <KnowledgeImport :busy="busy" dropzone @import="upload" />
-        <p class="knowledge-view__format-note">
-          <Info aria-hidden="true" />
-          {{ translations.formatNote }}
-        </p>
-      </div>
-      <KnowledgeFlow />
-    </div>
+      :documents="documents"
+      :busy="busy"
+      @inspect="inspect"
+      @import="upload"
+    />
 
     <div
       v-show="tab === 'retrieval'"

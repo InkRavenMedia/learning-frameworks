@@ -156,6 +156,7 @@ describe('Knowledge library', () => {
     await confirm.get('button:last-child').trigger('click')
     await flushPromises()
     expect(workspace.state.documents).toHaveLength(startingCount)
+    expect(wrapper.get('.knowledge-view__feedback').text()).toBe(de.knowledge.library.removed)
   })
 
   it('saves pasted text through Symfony and filters the list alongside dropped files', async () => {
