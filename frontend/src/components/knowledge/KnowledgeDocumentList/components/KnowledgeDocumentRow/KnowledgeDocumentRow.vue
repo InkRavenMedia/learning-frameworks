@@ -29,7 +29,7 @@ const dateFormat = computed(
       <span>
         {{ document.name }}
         <small>
-          {{ translations.origin }} · {{ formatKnowledgeSize(document.size, locale) }} ·
+          {{ formatKnowledgeSize(document.size, locale) }} ·
           {{ dateFormat.format(new Date(document.createdAt)) }}
         </small>
       </span>

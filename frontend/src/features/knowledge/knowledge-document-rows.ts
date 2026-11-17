@@ -2,7 +2,7 @@ import type { WorkspaceDocument, WorkspaceState } from '@/features/workspace/wor
 
 export type KnowledgeDocumentRow = Pick<
   WorkspaceDocument,
-  'id' | 'name' | 'type' | 'status' | 'size' | 'createdAt' | 'sample'
+  'id' | 'name' | 'type' | 'status' | 'size' | 'createdAt'
 > & { indexedPassages: number; readonly?: boolean }
 
 export function getKnowledgeDocumentRows(state: WorkspaceState): KnowledgeDocumentRow[] {
@@ -11,14 +11,13 @@ export function getKnowledgeDocumentRows(state: WorkspaceState): KnowledgeDocume
     counts.set(documentId, (counts.get(documentId) ?? 0) + 1)
   }
 
-  return state.documents.map(({ id, name, type, status, size, createdAt, sample }) => ({
+  return state.documents.map(({ id, name, type, status, size, createdAt }) => ({
     id,
     name,
     type,
     status,
     size,
     createdAt,
-    sample,
     indexedPassages: counts.get(id) ?? 0,
   }))
 }

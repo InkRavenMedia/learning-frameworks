@@ -14,7 +14,6 @@ final readonly class DocumentRowResponse
         public string $status,
         public int $size,
         public string $createdAt,
-        public bool $sample,
         public int $indexedPassages,
     ) {}
 }

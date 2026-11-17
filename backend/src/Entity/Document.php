@@ -17,6 +17,9 @@ class Document
     #[ORM\Column]
     private \DateTimeImmutable $createdAt;
 
+    private const string MARKDOWN_TYPE = 'md';
+    private const string TEXT_TYPE = 'txt';
+
     public function __construct(
         #[ORM\Column(length: 255)]
         private string $name,
@@ -44,5 +47,14 @@ class Document
     public function getCreatedAt(): \DateTimeImmutable
     {
         return $this->createdAt;
+    }
+
+    public function getFileType(): string
+    {
+        $extension = strtolower(pathinfo($this->name, PATHINFO_EXTENSION));
+
+        return $extension === self::MARKDOWN_TYPE
+            ? self::MARKDOWN_TYPE
+            : self::TEXT_TYPE;
     }
 }

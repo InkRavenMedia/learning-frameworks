@@ -154,9 +154,6 @@ export function useKnowledgeDocumentRowTranslations(document: Readonly<Ref<Knowl
   const { translate } = useTranslations()
 
   return computed(() => ({
-    origin: translate(
-      document.value.sample ? 'knowledge.library.sample' : 'knowledge.library.local',
-    ),
     passages: translate(LIBRARY_TRANSLATION.passages, document.value.indexedPassages),
     status: translate(LIBRARY_TRANSLATION.status[document.value.status]),
   }))

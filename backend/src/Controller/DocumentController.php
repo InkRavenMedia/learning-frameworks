@@ -68,11 +68,10 @@ final class DocumentController extends AbstractController
         return new DocumentRowResponse(
             id: (string) $document->getId(),
             name: $document->getName(),
-            type: 'txt',
+            type: $document->getFileType(),
             status: 'imported',
             size: strlen($document->getContent()),
             createdAt: $document->getCreatedAt()->format(DATE_ATOM),
-            sample: true,
             indexedPassages: 0,
         );
     }
