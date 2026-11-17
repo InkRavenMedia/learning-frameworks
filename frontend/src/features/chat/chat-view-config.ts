@@ -1,4 +1,9 @@
 export const CHAT_VIEW_TRANSLATION = {
+  welcome: {
+    title: 'chat.view.welcome.title',
+    secondLine: 'chat.view.welcome.secondLine',
+    description: 'chat.view.welcome.description',
+  },
   close: 'chat.view.close',
   history: 'chat.conversationSidebar.historyLabel',
   conversationLimit: 'chat.view.conversationLimit',

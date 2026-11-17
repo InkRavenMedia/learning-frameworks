@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { shallowRef, toRef, useTemplateRef } from 'vue'
+import { computed, shallowRef, toRef, useTemplateRef } from 'vue'
 
 import BaseDialog from '@/components/generic/BaseDialog/BaseDialog.vue'
 import PageHeader from '@/components/layout/PageHeader/PageHeader.vue'
@@ -28,6 +28,7 @@ const mode = defineModel<ChatMode>('mode', { required: true })
 
 const translations = useChatViewTranslations()
 const messagesTranslations = useChatMessagesTranslations()
+const isEmpty = computed(() => props.messages.length === 0)
 const selectedSource = shallowRef<ChatSource>()
 const scrollContainer = useTemplateRef<HTMLElement>('scroll')
 const activeConversationId = toRef(props, 'activeConversationId')
@@ -43,9 +44,14 @@ const { submitMessage, selectSuggestion, sendRejection } = useChatViewActions({
 </script>
 
 <template>
-  <div class="chat-main">
+  <div class="chat-main" :class="{ 'chat-main--empty': isEmpty }">
     <div class="chat-main__header">
-      <PageHeader :title="translations.conversationLabel" :variant="PageHeaderVariant.Compact" />
+      <PageHeader
+        :title="isEmpty ? translations.welcome.title : translations.conversationLabel"
+        :second-line="isEmpty ? translations.welcome.secondLine : undefined"
+        :description="isEmpty ? translations.welcome.description : undefined"
+        :variant="isEmpty ? PageHeaderVariant.Standard : PageHeaderVariant.Compact"
+      />
     </div>
 
     <section
@@ -55,11 +61,7 @@ const { submitMessage, selectSuggestion, sendRejection } = useChatViewActions({
       tabindex="0"
     >
       <ChatMessages :messages="messages" @select-source="selectedSource = $event" />
-      <ChatSuggestions
-        v-if="!messages.length"
-        :mode="mode"
-        @[SUGGESTION_EVENTS.select]="selectSuggestion"
-      />
+      <ChatSuggestions v-if="isEmpty" :mode="mode" @[SUGGESTION_EVENTS.select]="selectSuggestion" />
     </section>
 
     <div class="chat-main__composer">

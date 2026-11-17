@@ -23,17 +23,17 @@ const sectionLabel = usePageSectionLabel()
 <template>
   <header class="page-header" :class="{ 'page-header--compact': isCompact }">
     <div>
-      <component
-        :is="isCompact ? 'h1' : 'p'"
-        v-if="isCompact || sectionLabel"
-        class="page-header__breadcrumb"
-      >
+      <p v-if="!isCompact && sectionLabel" class="page-header__breadcrumb">
         <Plus aria-hidden="true" />
-        {{ sectionLabel ?? title }}
-      </component>
+        {{ sectionLabel }}
+      </p>
 
-      <h1 v-if="!isCompact" class="page-header__title">
-        {{ title }}<br v-if="secondLine" />{{ secondLine }}
+      <h1 :class="isCompact ? 'page-header__breadcrumb' : 'page-header__title'">
+        <template v-if="isCompact">
+          <Plus aria-hidden="true" />
+          {{ sectionLabel ?? title }}
+        </template>
+        <template v-else>{{ title }}<br v-if="secondLine" />{{ secondLine }}</template>
       </h1>
 
       <p v-if="description" class="page-header__description">{{ description }}</p>

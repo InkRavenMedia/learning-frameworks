@@ -6,6 +6,8 @@ import { createI18n } from 'vue-i18n'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { HEADER_TRANSLATION } from '@/features/header/header-config'
+import { PAGE_SECTION_TRANSLATION } from '@/features/layout/page-section-config'
 import { MAX_CONVERSATION_MESSAGES } from '@/features/workspace/workspace-config'
 import type { WorkspaceMessage } from '@/features/workspace/workspace-types'
 import de from '@/i18n/messages/de'
@@ -66,7 +68,15 @@ describe('ChatView', () => {
     const router = createRouter({
       history: createMemoryHistory(),
       routes: [
-        { path: '/chat', name: 'chat', component: ChatView },
+        {
+          path: '/chat',
+          name: 'chat',
+          component: ChatView,
+          meta: {
+            navigation: { translationKey: HEADER_TRANSLATION.chat, order: 1 },
+            sectionLabelKey: PAGE_SECTION_TRANSLATION.conversation,
+          },
+        },
         { path: '/knowledge', name: 'knowledge', component: KnowledgeView },
       ],
     })
@@ -95,14 +105,20 @@ describe('ChatView', () => {
     button.click()
   }
 
-  it('localizes the default title and uses real knowledge totals', async () => {
+  it('localizes the page header and default conversation title and uses real knowledge totals', async () => {
     const { chat, i18n } = await mountChat('de')
     expect(chat.get('.chat-conversation-sidebar__item').text()).toBe('Neue Erkundung')
+    expect(chat.get('.page-header__breadcrumb').text()).toBe('01 / Das Gespräch')
+    expect(chat.get('h1').text()).toBe('Besser fragen.Tiefer gehen.')
+    expect(chat.get('.page-header__description').text()).toBe(de.chat.view.welcome.description)
 
     i18n.global.locale.value = 'en'
     await nextTick()
 
     expect(chat.get('.chat-conversation-sidebar__item').text()).toBe('New exploration')
+    expect(chat.get('.page-header__breadcrumb').text()).toBe('01 / The conversation')
+    expect(chat.get('h1').text()).toBe('Ask better.Go deeper.')
+    expect(chat.get('.page-header__description').text()).toBe(en.chat.view.welcome.description)
     const stats = chat.findAll('.chat-context-sidebar__stat')
     expect(stats[0]?.text()).toContain(
       String(workspace.state.documents.filter(({ status }) => status === 'ready').length).padStart(
@@ -117,7 +133,10 @@ describe('ChatView', () => {
     const { chat } = await mountChat()
     workspace.setMode('plain')
     await nextTick()
-    const heading = chat.get('h1').element
+    const heading = chat.get('h1.page-header__title').element
+    expect(chat.findAll('h1')).toHaveLength(1)
+    expect(chat.findAll('.page-header__breadcrumb')).toHaveLength(1)
+    expect(chat.find('h1 br').exists()).toBe(true)
     await chat.get('.chat-suggestions__item').trigger('click')
     expect(chat.get('textarea').element.value).toBe(en.chat.suggestions.plain.rag)
 
@@ -130,7 +149,11 @@ describe('ChatView', () => {
     expect(chat.get('textarea').element.value).toBe('')
     expect(chat.find('.chat-suggestions').exists()).toBe(false)
     expect(chat.findAll('h1')).toHaveLength(1)
-    expect(chat.get('h1').element).toBe(heading)
+    expect(chat.findAll('.page-header__breadcrumb')).toHaveLength(1)
+    const compactHeading = chat.get('h1.page-header__breadcrumb')
+    expect(compactHeading.element).toBe(heading)
+    expect(compactHeading.text()).toBe('01 / The conversation')
+    expect(chat.find('.page-header__description').exists()).toBe(false)
     await vi.runAllTimersAsync()
     expect(chat.find('.chat-message--assistant.chat-message--complete').exists()).toBe(true)
   })
@@ -154,10 +177,12 @@ describe('ChatView', () => {
     expect(chat.get('textarea').element.value).toBe('Draft for the first conversation')
     expect(chat.get<HTMLInputElement>('input[value="tools"]').element.checked).toBe(true)
     expect(chat.find('.chat-message').exists()).toBe(false)
+    expect(chat.get('h1.page-header__title').text()).toBe('Ask better.Go deeper.')
 
     await vi.runAllTimersAsync()
     await chat.findAll('.chat-conversation-sidebar__item')[1]!.trigger('click')
     expect(workspace.activeConversation?.id).toBe(secondId)
+    expect(chat.get('h1.page-header__breadcrumb').text()).toBe('01 / The conversation')
     expect(chat.get('.chat-message--user').text()).toContain('Message for the second conversation')
     expect(chat.find('.chat-message--assistant.chat-message--complete').exists()).toBe(true)
   })

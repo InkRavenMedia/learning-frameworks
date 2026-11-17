@@ -11,6 +11,11 @@ export function useChatViewTranslations() {
 
   return computed(() => ({
     conversationLabel: translate(PAGE_SECTION_TRANSLATION.conversation),
+    welcome: {
+      title: translate(CHAT_VIEW_TRANSLATION.welcome.title),
+      secondLine: translate(CHAT_VIEW_TRANSLATION.welcome.secondLine),
+      description: translate(CHAT_VIEW_TRANSLATION.welcome.description),
+    },
     defaultConversationTitle: translate(TRANSLATION_KEYS.defaultConversationTitle),
     close: translate(CHAT_VIEW_TRANSLATION.close),
     history: translate(CHAT_VIEW_TRANSLATION.history),

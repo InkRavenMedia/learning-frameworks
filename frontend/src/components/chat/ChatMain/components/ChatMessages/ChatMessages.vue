@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import ChatMessage from '../ChatMessage/ChatMessage.vue'
-import ChatMessagesWelcome from '../ChatMessagesWelcome/ChatMessagesWelcome.vue'
 import { EVENTS } from '@/features/chat/messages-config'
 
 import type { ChatMessageData, ChatSource } from '@/types/chat'
@@ -28,8 +27,6 @@ const selectSource = function (source: ChatSource) {
         @[EVENTS.selectSource]="selectSource"
       />
     </div>
-
-    <ChatMessagesWelcome v-if="!messages.length" />
   </div>
 </template>
 

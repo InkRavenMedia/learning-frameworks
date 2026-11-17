@@ -1,5 +1,11 @@
 export default {
   view: {
+    welcome: {
+      title: 'Ask better.',
+      secondLine: 'Go deeper.',
+      description:
+        'A little space for big questions. Connect your knowledge. Explore your tools. Understand what happens in between.',
+    },
     close: 'Close',
     conversationLimit: 'Delete a conversation before starting another.',
     conversationName: 'Conversation name',
@@ -135,18 +141,6 @@ export default {
         cancelled: 'Response cancelled.',
         failed: 'Response failed. Try again.',
         rejected: 'Response could not be provided. Revise your message and try again.',
-      },
-    },
-    welcome: {
-      heading: {
-        primary: 'Ask better.',
-        emphasis: 'Go deeper.',
-      },
-      figureLabel: 'FIG. 01 / THE SPACE BETWEEN',
-      description: {
-        introduction: 'A little space for big questions.',
-        capabilities: 'Connect your knowledge. Explore your tools.',
-        conclusion: 'Understand what happens in between.',
       },
     },
   },

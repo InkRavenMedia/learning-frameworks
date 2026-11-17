@@ -55,3 +55,11 @@
     padding-block: 20px 15px;
   }
 }
+
+.chat-main--empty {
+  padding-block-start: var(--page-header-padding-top);
+
+  .chat-main__header {
+    margin-bottom: 0;
+  }
+}

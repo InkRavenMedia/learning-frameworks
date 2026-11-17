@@ -1,5 +1,11 @@
 export default {
   view: {
+    welcome: {
+      title: 'Besser fragen.',
+      secondLine: 'Tiefer gehen.',
+      description:
+        'Raum für große Fragen. Verbinde dein Wissen. Erkunde deine Werkzeuge. Verstehe, was dazwischen geschieht.',
+    },
     close: 'Schließen',
     conversationLimit: 'Lösche eine Unterhaltung, bevor du eine neue beginnst.',
     conversationName: 'Name der Unterhaltung',
@@ -138,18 +144,6 @@ export default {
         failed: 'Antwort fehlgeschlagen. Versuche es erneut.',
         rejected:
           'Die Antwort konnte nicht bereitgestellt werden. Überarbeite deine Nachricht und versuche es erneut.',
-      },
-    },
-    welcome: {
-      heading: {
-        primary: 'Besser fragen.',
-        emphasis: 'Tiefer gehen.',
-      },
-      figureLabel: 'ABB. 01 / DER RAUM DAZWISCHEN',
-      description: {
-        introduction: 'Raum für große Fragen.',
-        capabilities: 'Verbinde dein Wissen. Erkunde deine Werkzeuge.',
-        conclusion: 'Verstehe, was dazwischen geschieht.',
       },
     },
   },

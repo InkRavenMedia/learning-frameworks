@@ -4,12 +4,6 @@ export const EVENTS = {
 
 export const TRANSLATION_KEYS = {
   sectionLabel: 'chat.messages.sectionLabel',
-  welcomeHeading: 'chat.messages.welcome.heading.primary',
-  welcomeHeadingEmphasis: 'chat.messages.welcome.heading.emphasis',
-  welcomeFigureLabel: 'chat.messages.welcome.figureLabel',
-  welcomeIntroduction: 'chat.messages.welcome.description.introduction',
-  welcomeCapabilities: 'chat.messages.welcome.description.capabilities',
-  welcomeConclusion: 'chat.messages.welcome.description.conclusion',
 } as const
 
 export const MESSAGE_TRANSLATION_KEYS = {
