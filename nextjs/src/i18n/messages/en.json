@@ -1,0 +1,12 @@
+{
+  "Workspace": {
+    "navigation": "Workspace",
+    "chat": "Chat",
+    "mcp": "MCP Tools",
+    "activity": "Activity"
+  },
+  "Knowledge": {
+    "title": "Knowledge",
+    "language": "Language"
+  }
+}

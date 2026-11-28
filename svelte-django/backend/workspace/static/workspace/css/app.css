@@ -1,0 +1,215 @@
+:root {
+  color-scheme: dark;
+  --paper: #142019;
+  --surface: #1d2a22;
+  --panel: #1b2921;
+  --sidebar: #18251d;
+  --ink: #e3ece4;
+  --muted: #a7b7a9;
+  --line: #3b4f40;
+  --line-strong: #6a826f;
+  --mint: #294d38;
+  --mint-dark: #b4e3c4;
+  --dark: #0d1811;
+  --danger: #ffb0a6;
+  --danger-bg: #3c2420;
+  --amber: #e8c486;
+  --amber-bg: #382e1c;
+  --hover: #24382b;
+  --selected: #2b4132;
+  --source-bg: #203226;
+  --avatar-bg: #314536;
+  --accent-line: #5f9a6c;
+  --success: #86c697;
+  --status: #9cbd99;
+  --notice-text: #bccfbe;
+  --notice-accent: #b4e3c4;
+  --primary-bg: #b4e3c4;
+  --primary-hover: #caefd6;
+  --primary-text: #14231a;
+  --danger-button-bg: #a9352e;
+  --danger-button-text: #ffffff;
+  --switch-bg: #33483a;
+  --switch-border: #6a826f;
+  --switch-thumb: #f7f8f3;
+  --overlay: #020705b8;
+  --shadow-dialog: #00000066;
+  --shadow-popover: rgb(0 0 0 / 30%);
+  --sans: Arial, Helvetica, sans-serif;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --header-height: 80px;
+  --footer-height: 38px;
+  --motion: 180ms;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --paper: #f7f8f3;
+  --surface: #ffffff;
+  --panel: #eff1eb;
+  --sidebar: #f0f2eb;
+  --ink: #18221c;
+  --muted: #606b61;
+  --line: #d6dcd2;
+  --line-strong: #a9b5a8;
+  --mint: #c4f3d5;
+  --mint-dark: #1b5736;
+  --dark: #1b2821;
+  --danger: #a63027;
+  --danger-bg: #fcf0eb;
+  --amber: #77501a;
+  --amber-bg: #f7ecd6;
+  --hover: #eaf0e6;
+  --selected: #e2eadc;
+  --source-bg: #edf2e7;
+  --avatar-bg: #e3e8de;
+  --accent-line: #acd3b5;
+  --success: #4a7d53;
+  --status: #829a78;
+  --notice-text: #bccbbd;
+  --notice-accent: #c4f3d5;
+  --primary-bg: #18221c;
+  --primary-hover: #37503e;
+  --primary-text: #ffffff;
+  --danger-button-bg: #a63027;
+  --danger-button-text: #ffffff;
+  --switch-bg: #bec7b9;
+  --switch-border: #9eaa96;
+  --switch-thumb: #ffffff;
+  --overlay: #14281c77;
+  --shadow-dialog: #0b1e2533;
+  --shadow-popover: rgb(24 34 28 / 12%);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+  background: var(--paper);
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.55 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+.app-content {
+  --chat-history-width: 216px;
+  --chat-context-width: 236px;
+  --page-gutter: 36px;
+  --page-header-padding-top: clamp(24px, 4vw, 42px);
+  --page-content-width: min(
+    1552px,
+    100cqi - var(--chat-history-width) - var(--chat-context-width) - 2 * var(--page-gutter)
+  );
+  flex: 1;
+  container-type: inline-size;
+}
+.app-content > :not(.chat-view) {
+  width: var(--page-content-width);
+  margin-inline: auto;
+}
+@media (min-width: 1700px) {
+  .app-content {
+    --chat-history-width: 250px;
+    --chat-context-width: 300px;
+    --page-gutter: 40px;
+  }
+}
+@media (max-width: 1200px) {
+  .app-content {
+    --chat-history-width: 192px;
+    --chat-context-width: 208px;
+    --page-gutter: 26px;
+  }
+}
+@media (max-width: 1000px) {
+  .app-content {
+    --chat-history-width: 190px;
+    --chat-context-width: 0px;
+    --page-gutter: 35px;
+  }
+}
+@media (max-width: 760px) {
+  .app-content {
+    --chat-history-width: 0px;
+    --page-gutter: clamp(16px, 4vw, 54px);
+  }
+}
+
+button,
+input,
+textarea,
+select {
+  border-radius: 0;
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--footer-height);
+  padding: 8px 34px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font: 10px/1.5 var(--mono);
+  letter-spacing: 0.05em;
+}
+.footer__group {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.footer__storage {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.footer__dot {
+  flex: 0 0 5px;
+  height: 5px;
+  background: var(--success);
+}
+@media (max-width: 760px) {
+  .footer {
+    padding-inline: 20px;
+    font-size: 9px;
+  }
+  .footer__detail {
+    display: none;
+  }
+}

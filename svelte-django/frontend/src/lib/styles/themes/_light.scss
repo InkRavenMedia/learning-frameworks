@@ -1,0 +1,39 @@
+@mixin colors {
+  color-scheme: light;
+
+  --paper: #f7f8f3;
+  --surface: #ffffff;
+  --panel: #eff1eb;
+  --sidebar: #f0f2eb;
+  --ink: #18221c;
+  --muted: #606b61;
+  --line: #d6dcd2;
+  --line-strong: #a9b5a8;
+  --mint: #c4f3d5;
+  --mint-dark: #1b5736;
+  --dark: #1b2821;
+  --danger: #a63027;
+  --danger-bg: #fcf0eb;
+  --amber: #77501a;
+  --amber-bg: #f7ecd6;
+  --hover: #eaf0e6;
+  --selected: #e2eadc;
+  --source-bg: #edf2e7;
+  --avatar-bg: #e3e8de;
+  --accent-line: #acd3b5;
+  --success: #4a7d53;
+  --status: #829a78;
+  --notice-text: #bccbbd;
+  --notice-accent: #c4f3d5;
+  --primary-bg: #18221c;
+  --primary-hover: #37503e;
+  --primary-text: #ffffff;
+  --danger-button-bg: #a63027;
+  --danger-button-text: #ffffff;
+  --switch-bg: #bec7b9;
+  --switch-border: #9eaa96;
+  --switch-thumb: #ffffff;
+  --overlay: #14281c77;
+  --shadow-dialog: #0b1e2533;
+  --shadow-popover: rgb(24 34 28 / 12%);
+}

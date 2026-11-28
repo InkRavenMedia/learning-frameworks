@@ -1,0 +1,17 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Lab</title>
+    <link rel="stylesheet" href="{% static 'workspace/css/app.css' %}">
+  </head>
+  <body>
+    <div class="app">
+      {% include "workspace/components/header.html" %}
+      <main class="app-content">{% block content %}{% endblock %}</main>
+      {% include "workspace/components/footer.html" %}
+    </div>
+  </body>
+</html>

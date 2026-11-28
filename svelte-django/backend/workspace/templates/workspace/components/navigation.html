@@ -1,0 +1,5 @@
+<nav aria-label="Main navigation">
+  {% for route_name, label in navigation %}
+    <a href="{% url route_name %}">{{ label }}</a>
+  {% endfor %}
+</nav>

@@ -1,0 +1,21 @@
+<h1>{{ title() }}</h1>
+@if (page() === 'knowledge') {
+  <nav [attr.aria-label]="languageLabel()">
+    <ul class="workspace-links">
+      <li>
+        <a
+          routerLink="/en/knowledge"
+          lang="en"
+          [attr.aria-current]="locale() === 'en' ? 'page' : null"
+        >English</a>
+      </li>
+      <li>
+        <a
+          routerLink="/de/knowledge"
+          lang="de"
+          [attr.aria-current]="locale() === 'de' ? 'page' : null"
+        >Deutsch</a>
+      </li>
+    </ul>
+  </nav>
+}

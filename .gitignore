@@ -8,4 +8,4 @@
 /.playwright-mcp/
 
 # Generated Symfony configuration reference
-/backend/config/reference.php
+/vue-symfony/backend/config/reference.php

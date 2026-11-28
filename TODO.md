@@ -30,7 +30,7 @@ Work in the chat types/feature layer, not a sidebar component.
 Done when: the data types describe separate histories, without changing UI behavior.
 
 Verified: the new `ChatConversationState` type is present in
-`frontend/src/types/chat.ts`; the existing display type is unchanged, and
+`vue-symfony/frontend/src/types/chat.ts`; the existing display type is unchanged, and
 type checking and formatting checks pass. No runtime behavior was changed.
 
 ### Step 2 — Add two sample conversations
@@ -47,7 +47,7 @@ Work in the chat feature's local demo-data files.
 Done when: each sample owns distinct messages; no API calls are needed.
 
 Verified: `createDemoConversations` is present in
-`frontend/src/features/chat/demo-data/conversations.ts`. Type checking and
+`vue-symfony/frontend/src/features/chat/demo-data/conversations.ts`. Type checking and
 formatting pass. A runtime factory check confirms unique conversation IDs,
 independent histories, fresh nested data, and mutation isolation between calls.
 The demo data is now connected to Chat View; see Step 4 below.
@@ -230,8 +230,8 @@ mean that real AI responses or durable backend storage are implemented.
 
 ## Page component conventions
 
-Use [Chat View](frontend/src/views/ChatView/ChatView.vue) and
-[Chat Main](frontend/src/components/chat/ChatMain/ChatMain.vue) as references for
+Use [Chat View](vue-symfony/frontend/src/views/ChatView/ChatView.vue) and
+[Chat Main](vue-symfony/frontend/src/components/chat/ChatMain/ChatMain.vue) as references for
 component ownership. Give each page the layout its content needs.
 
 ### Structure and ownership
@@ -276,6 +276,6 @@ component ownership. Give each page the layout its content needs.
   running page, with fresh state for each test. Cover relevant empty, pending,
   success, and failure states. For example, a rejected send should leave the
   draft intact and show translated feedback.
-- From `frontend/`, run `npm run build`, `npm run test:unit -- --run`, and
+- From `vue-symfony/frontend/`, run `npm run build`, `npm run test:unit -- --run`, and
   lint and formatting checks for the changed files. Check the page in the
   browser at narrow and desktop widths and in both supported languages.
