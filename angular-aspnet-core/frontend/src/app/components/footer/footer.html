@@ -1,12 +1,14 @@
+@let footerLabels = translations();
+
 <footer class="footer">
   <div class="footer__group">
-    <span>{{ labels().demo }}</span>
-    <span class="footer__detail">{{ labels().tagline }}</span>
+    <span>{{ footerLabels.demo }}</span>
+    <span class="footer__detail">{{ footerLabels.tagline }}</span>
   </div>
   <div class="footer__group">
-    <span class="footer__storage" role="status" [attr.title]="labels().storageHint">
+    <span class="footer__storage" role="status" [attr.title]="footerLabels.storageHint">
       <span class="footer__dot" aria-hidden="true"></span>
-      {{ isWorkspaceSaved ? labels().saved : labels().session }}
+      {{ isWorkspaceSaved ? footerLabels.saved : footerLabels.session }}
     </span>
     <span class="footer__detail">AI LAB / V{{ appVersion }}</span>
   </div>

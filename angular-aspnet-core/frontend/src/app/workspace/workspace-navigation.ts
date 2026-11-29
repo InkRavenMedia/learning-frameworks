@@ -1,4 +1,4 @@
-import { messages, type Locale } from '../i18n/messages';
+import { messages, type Locale } from '@/app/i18n/messages';
 
 export const workspacePages = ['chat', 'knowledge', 'mcp', 'activity'] as const;
 export type WorkspacePageId = (typeof workspacePages)[number];

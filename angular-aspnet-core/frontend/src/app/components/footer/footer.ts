@@ -1,6 +1,6 @@
-import { Component, input } from '@angular/core';
-import { version } from '../../../../package.json';
-import type { FooterMessages } from '../../i18n/messages';
+import { Component } from '@angular/core';
+import { useFooterTranslations } from '@/app/features/footer/use-footer-translations';
+import { version } from '@/package.json';
 
 @Component({
   selector: 'app-footer',
@@ -8,7 +8,7 @@ import type { FooterMessages } from '../../i18n/messages';
   styleUrl: './footer.scss',
 })
 export class Footer {
-  readonly labels = input.required<FooterMessages>();
+  protected readonly translations = useFooterTranslations();
   protected readonly appVersion = version;
 
   // Flip this to preview either label until workspace storage is available.

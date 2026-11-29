@@ -1,6 +1,6 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { messages, type Locale } from '../i18n/messages';
+import { messages, type Locale } from '@/app/i18n/messages';
 import { workspaceTitle, type WorkspacePageId } from './workspace-navigation';
 
 @Component({

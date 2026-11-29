@@ -1,7 +1,7 @@
 import { Component, computed, DOCUMENT, effect, inject, input } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
-import { Footer } from '../components/footer/footer';
-import { messages, type Locale } from '../i18n/messages';
+import { Footer } from '@/app/components/footer/footer';
+import { messages, type Locale } from '@/app/i18n/messages';
 import { workspacePages, workspaceTitle } from './workspace-navigation';
 
 @Component({

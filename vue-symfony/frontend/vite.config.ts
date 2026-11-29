@@ -9,6 +9,7 @@ export default defineConfig({
   plugins: [vue(), vueDevTools()],
   resolve: {
     alias: {
+      '@/package.json': fileURLToPath(new URL('./package.json', import.meta.url)),
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },

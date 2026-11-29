@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { version as appVersion } from '../../../../../package.json';
-	import type { FooterMessages } from '#lib/i18n/messages.js';
+	import { version as appVersion } from '@/package.json';
+	import { useFooterTranslations } from '#lib/features/footer/use-footer-translations.js';
 	import './Footer.scss';
 
-	let { labels }: { labels: FooterMessages } = $props();
+	const labels = $derived(useFooterTranslations());
 
 	// Flip this to preview either label until workspace storage is available.
 	const isWorkspaceSaved = false;

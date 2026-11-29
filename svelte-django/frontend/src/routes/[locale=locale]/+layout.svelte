@@ -22,5 +22,5 @@
 		</nav>
 	</header>
 	<main>{@render children()}</main>
-	<Footer labels={data.translations.footer} />
+	<Footer />
 </div>

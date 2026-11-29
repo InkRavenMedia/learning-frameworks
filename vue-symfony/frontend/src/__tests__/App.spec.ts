@@ -6,7 +6,7 @@ import { createI18n } from 'vue-i18n'
 import { nextTick } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
-import { version as appVersion } from '../../package.json'
+import { version as appVersion } from '@/package.json'
 import App from '../App.vue'
 import ChatView from '@/views/ChatView/ChatView.vue'
 import KnowledgeView from '@/views/KnowledgeView/KnowledgeView.vue'

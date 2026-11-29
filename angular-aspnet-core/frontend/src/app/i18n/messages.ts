@@ -10,3 +10,7 @@ export const messages = {
 
 export type Locale = keyof typeof messages;
 export type FooterMessages = (typeof messages)[Locale]['footer'];
+
+export function isLocale(value: unknown): value is Locale {
+  return typeof value === 'string' && Object.hasOwn(messages, value);
+}

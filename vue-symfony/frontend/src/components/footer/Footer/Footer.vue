@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { version as appVersion } from '../../../../package.json'
+import { version as appVersion } from '@/package.json'
 
 import { useFooterTranslations } from '@/features/footer/use-footer-translations'
 import { useWorkspaceStore } from '@/stores/workspace'

@@ -1,6 +1,6 @@
 import { useFooterTranslations } from "@/features/footer/use-footer-translations";
 
-import { version as appVersion } from "../../../../package.json";
+import { version as appVersion } from "@/package.json";
 import styles from "./Footer.module.scss";
 
 // Flip this to preview either label until workspace storage is available.
