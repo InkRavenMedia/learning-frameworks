@@ -1,4 +1,5 @@
 import type { ChatMode, ChatMessageStatus } from '@/types/chat'
+import type { WorkspaceStorageStatus } from './workspace-config'
 
 export type FailureTarget = '' | 'ingestion' | 'chat' | 'tool'
 export type ChatSendRejection = 'NOT_FOUND' | 'BUSY' | 'INVALID_MESSAGE' | 'CONVERSATION_FULL'
@@ -125,7 +126,7 @@ export interface WorkspaceEngine {
     get(): WorkspaceState
     update(mutator: (state: WorkspaceState) => void): void
     subscribe(listener: (state: WorkspaceState) => void): () => void
-    status(): { status: 'saved' | 'session'; warning: string }
+    status(): { status: WorkspaceStorageStatus; warning: string }
     createConversation(): WorkspaceConversation
     export(): string
     import(input: unknown): void

@@ -1,9 +1,11 @@
-import { messages, type Locale } from '@/app/i18n/messages';
+import { inject } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
+import type workspaceMessages from '@/app/i18n/messages/en/workspace.json';
 
 export const workspacePages = ['chat', 'knowledge', 'mcp', 'activity'] as const;
 export type WorkspacePageId = (typeof workspacePages)[number];
 
-export function workspaceTitle(locale: Locale, page: WorkspacePageId): string {
-  const labels = messages[locale];
-  return page === 'knowledge' ? labels.Knowledge.title : labels.Workspace[page];
+export function useWorkspaceTranslations() {
+  const transloco = inject(TranslocoService);
+  return transloco.translateObject<typeof workspaceMessages>('workspace');
 }

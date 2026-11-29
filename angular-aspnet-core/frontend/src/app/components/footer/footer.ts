@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { useFooterTranslations } from '@/app/features/footer/use-footer-translations';
-import { version } from '@/package.json';
+import { displayName, version } from '@/package.json';
+import { useFooterTranslations } from './footer.functions';
 
 @Component({
   selector: 'app-footer',
@@ -9,7 +9,7 @@ import { version } from '@/package.json';
 })
 export class Footer {
   protected readonly translations = useFooterTranslations();
-  protected readonly appVersion = version;
+  protected readonly versionLabel = `${displayName.toUpperCase()} / V${version}`;
 
   // Flip this to preview either label until workspace storage is available.
   protected readonly isWorkspaceSaved = false;

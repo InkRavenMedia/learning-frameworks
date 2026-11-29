@@ -1,0 +1,8 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"footer_demo": "DEMO MODE · LOCAL ONLY",
+	"footer_tagline": "BUILT TO BE TAKEN APART.",
+	"footer_saved": "Saved locally",
+	"footer_session": "Session only",
+	"footer_storage_hint": "Browser storage is best-effort. Export important work."
+}

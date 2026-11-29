@@ -5,6 +5,14 @@ export const DEFAULT_CONVERSATION_TITLE = 'New exploration'
 export const MAX_TOOL_ARGUMENT_TEXT_LENGTH = 25000
 export const MAX_ACTIVITY_RUNS = 100
 
+export const WORKSPACE_STORAGE_STATUS = {
+  Saved: 'saved',
+  Session: 'session',
+} as const
+
+export type WorkspaceStorageStatus =
+  (typeof WORKSPACE_STORAGE_STATUS)[keyof typeof WORKSPACE_STORAGE_STATUS]
+
 export const WORKSPACE_TRANSLATION = {
   eyebrow: 'header.workspaceDialog.eyebrow',
   title: 'header.workspaceDialog.title',

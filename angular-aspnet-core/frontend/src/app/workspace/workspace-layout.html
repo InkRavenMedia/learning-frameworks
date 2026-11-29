@@ -1,8 +1,8 @@
 <div class="app">
   <header>
-    <nav [attr.aria-label]="translations().Workspace.navigation">
+    <nav [attr.aria-label]="navigationLabel">
       <ul class="workspace-links">
-        @for (link of links(); track link.page) {
+        @for (link of links; track link.page) {
           <li><a [routerLink]="['/', locale(), link.page]">{{ link.label }}</a></li>
         }
       </ul>

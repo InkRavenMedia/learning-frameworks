@@ -6,7 +6,7 @@ import { createI18n } from 'vue-i18n'
 import { nextTick } from 'vue'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
-import { version as appVersion } from '@/package.json'
+import { displayName, version } from '@/package.json'
 import App from '../App.vue'
 import ChatView from '@/views/ChatView/ChatView.vue'
 import KnowledgeView from '@/views/KnowledgeView/KnowledgeView.vue'
@@ -17,6 +17,7 @@ import { useWorkspaceStore } from '@/stores/workspace'
 import WorkspaceModal from '@/components/modals/WorkspaceModal/WorkspaceModal.vue'
 import MobileMenuModal from '@/components/modals/MobileMenuModal/MobileMenuModal.vue'
 import { initializeTheme } from '@/features/theme/use-theme'
+import { WORKSPACE_STORAGE_STATUS } from '@/features/workspace/workspace-config'
 
 describe('App', () => {
   it('connects the header to the modal host and preserves the chat draft across page navigation', async () => {
@@ -59,7 +60,7 @@ describe('App', () => {
       expect(wrapper.find('[aria-label="Open navigation menu"]').exists()).toBe(true)
       const footer = wrapper.get('main.app-content + footer')
       expect(footer.get('[role="status"]').text()).toBe('Saved locally')
-      expect(footer.text()).toContain(`AI LAB / V${appVersion}`)
+      expect(footer.text()).toContain(`${displayName.toUpperCase()} / V${version}`)
       const mobileMenu = wrapper.getComponent(MobileMenuModal)
       await wrapper.get('[aria-label="Open navigation menu"]').trigger('click')
       expect(mobileMenu.props('open')).toBe(true)
@@ -102,7 +103,10 @@ describe('App', () => {
       await vi.runAllTimersAsync()
       expect(wrapper.find('.chat-message--assistant.chat-message--complete').exists()).toBe(true)
 
-      useWorkspaceStore(pinia).storage = { status: 'session', warning: 'Storage unavailable' }
+      useWorkspaceStore(pinia).storage = {
+        status: WORKSPACE_STORAGE_STATUS.Session,
+        warning: 'Storage unavailable',
+      }
       await nextTick()
       expect(footer.get('[role="status"]').text()).toBe('Session only')
 

@@ -1,7 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { messages, type Locale } from '@/app/i18n/messages';
-import { workspaceTitle, type WorkspacePageId } from './workspace-navigation';
+import type { AppLocale } from '@/app/i18n/translations';
+import { useWorkspaceTranslations, type WorkspacePageId } from './workspace-navigation';
 
 @Component({
   selector: 'app-workspace-page',
@@ -9,9 +9,10 @@ import { workspaceTitle, type WorkspacePageId } from './workspace-navigation';
   templateUrl: './workspace-page.html',
 })
 export class WorkspacePage {
-  readonly locale = input.required<Locale>();
+  readonly locale = input.required<AppLocale>();
   readonly page = input.required<WorkspacePageId>();
 
-  protected readonly title = computed(() => workspaceTitle(this.locale(), this.page()));
-  protected readonly languageLabel = computed(() => messages[this.locale()].Knowledge.language);
+  private readonly labels = useWorkspaceTranslations();
+  protected readonly title = computed(() => this.labels[this.page()]);
+  protected readonly languageLabel = this.labels.language;
 }

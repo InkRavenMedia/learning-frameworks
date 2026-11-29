@@ -1,8 +1,9 @@
-import { Component, computed, DOCUMENT, effect, inject, input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { Footer } from '@/app/components/footer/footer';
-import { messages, type Locale } from '@/app/i18n/messages';
-import { workspacePages, workspaceTitle } from './workspace-navigation';
+import type { AppLocale } from '@/app/i18n/translations';
+import { getWorkspaceLinks } from './workspace-layout.functions';
+import { useWorkspaceTranslations } from './workspace-navigation';
 
 @Component({
   selector: 'app-workspace-layout',
@@ -10,17 +11,9 @@ import { workspacePages, workspaceTitle } from './workspace-navigation';
   templateUrl: './workspace-layout.html',
 })
 export class WorkspaceLayout {
-  readonly locale = input.required<Locale>();
-  protected readonly translations = computed(() => messages[this.locale()]);
-  protected readonly links = computed(() => {
-    const locale = this.locale();
-    return workspacePages.map((page) => ({ page, label: workspaceTitle(locale, page) }));
-  });
+  readonly locale = input.required<AppLocale>();
 
-  constructor() {
-    const document = inject(DOCUMENT);
-    effect(() => {
-      document.documentElement.lang = this.locale();
-    });
-  }
+  private readonly labels = useWorkspaceTranslations();
+  protected readonly navigationLabel = this.labels.navigation;
+  protected readonly links = getWorkspaceLinks(this.labels);
 }

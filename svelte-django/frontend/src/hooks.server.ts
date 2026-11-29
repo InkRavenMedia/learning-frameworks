@@ -1,5 +1,7 @@
 import { redirect } from '@sveltejs/kit';
 import type { Handle } from '@sveltejs/kit/hooks';
+import { getTextDirection } from '#lib/paraglide/runtime.js';
+import { paraglideMiddleware } from '#lib/paraglide/server.js';
 
 export const handle: Handle = ({ event, resolve }) => {
 	const path = event.url.pathname.replace(/\/$/, '');
@@ -11,8 +13,10 @@ export const handle: Handle = ({ event, resolve }) => {
 		redirect(307, `/en${path}${event.url.search}`);
 	}
 
-	const locale = event.params.locale === 'de' ? 'de' : 'en';
-	return resolve(event, {
-		transformPageChunk: ({ html }) => html.replace('lang="%lang%"', `lang="${locale}"`)
-	});
+	return paraglideMiddleware(event.request, ({ request, locale }) =>
+		resolve({ ...event, request }, {
+			transformPageChunk: ({ html }) =>
+				html.replace('%lang%', locale).replace('%dir%', getTextDirection(locale))
+		})
+	);
 };

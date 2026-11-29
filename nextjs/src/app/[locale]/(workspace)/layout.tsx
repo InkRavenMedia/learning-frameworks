@@ -1,6 +1,6 @@
 import { getTranslations } from "next-intl/server";
 
-import Footer from "@/components/footer/Footer/Footer";
+import Footer from "@/components/footer/Footer/footer.component";
 import { Link } from "@/i18n/navigation";
 
 export default async function WorkspaceLayout({

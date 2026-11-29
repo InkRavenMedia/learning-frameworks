@@ -5,6 +5,7 @@ import {
   MAX_ACTIVITY_RUNS,
   MAX_CONVERSATION_MESSAGES,
   MAX_CONVERSATION_TITLE_LENGTH,
+  WORKSPACE_STORAGE_STATUS,
 } from './workspace-config'
 
 const MAX_WORKSPACE_CHUNKS = 30000
@@ -206,7 +207,8 @@ export function createWorkspaceEngine() {
     const STORAGE_KEY = 'ai-lab.workspace.v1'
     const listeners = new Set()
     let saveTimer
-    let storageStatus = 'session'
+    /** @type {import('./workspace-config').WorkspaceStorageStatus} */
+    let storageStatus = WORKSPACE_STORAGE_STATUS.Session
     let storageWarning = ''
     let state
     function createConversation() {
@@ -520,10 +522,10 @@ export function createWorkspaceEngine() {
     function persist() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-        storageStatus = 'saved'
+        storageStatus = WORKSPACE_STORAGE_STATUS.Saved
         storageWarning = ''
       } catch {
-        storageStatus = 'session'
+        storageStatus = WORKSPACE_STORAGE_STATUS.Session
         storageWarning =
           'Browser storage is unavailable or full. Export a backup before closing this page.'
       }
@@ -544,7 +546,7 @@ export function createWorkspaceEngine() {
         ? recoverInterrupted(validateState(JSON.parse(existing)))
         : createInitialState()
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-      storageStatus = 'saved'
+      storageStatus = WORKSPACE_STORAGE_STATUS.Saved
     } catch {
       state = createInitialState()
       storageWarning =

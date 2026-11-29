@@ -1,0 +1,9 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"workspace_navigation": "Arbeitsbereich",
+	"workspace_chat": "Chat",
+	"workspace_mcp": "MCP-Werkzeuge",
+	"workspace_activity": "Aktivität",
+	"knowledge_title": "Wissen",
+	"knowledge_language": "Sprache"
+}

@@ -2,6 +2,7 @@
 	"extends": "$app/tsconfig",
 	"compilerOptions": {
 		"strict": true,
+		"types": ["$app/types", "node"],
 		"paths": {
 			"@/*": ["./src/*"],
 			"@/package.json": ["./package.json"]

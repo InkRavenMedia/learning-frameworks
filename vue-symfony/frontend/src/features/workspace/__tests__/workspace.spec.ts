@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { useWorkspaceStore } from '@/stores/workspace'
 import { createWorkspaceEngine } from '../prototype-services'
-import { MAX_CONVERSATIONS } from '../workspace-config'
+import { MAX_CONVERSATIONS, WORKSPACE_STORAGE_STATUS } from '../workspace-config'
 import type { WorkspaceEngine } from '../workspace-types'
 
 describe('local workspace', () => {
@@ -128,7 +128,7 @@ describe('local workspace', () => {
       throw new Error('Storage full')
     })
     engine.store.flush()
-    expect(engine.store.status().status).toBe('session')
+    expect(engine.store.status().status).toBe(WORKSPACE_STORAGE_STATUS.Session)
     expect(engine.store.status().warning).toBeTruthy()
     expect(JSON.parse(engine.store.export()).documents).toHaveLength(3)
   })

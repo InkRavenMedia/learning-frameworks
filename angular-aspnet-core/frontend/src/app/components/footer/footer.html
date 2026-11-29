@@ -1,4 +1,4 @@
-@let footerLabels = translations();
+@let footerLabels = translations;
 
 <footer class="footer">
   <div class="footer__group">
@@ -10,6 +10,6 @@
       <span class="footer__dot" aria-hidden="true"></span>
       {{ isWorkspaceSaved ? footerLabels.saved : footerLabels.session }}
     </span>
-    <span class="footer__detail">AI LAB / V{{ appVersion }}</span>
+    <span class="footer__detail">{{ versionLabel }}</span>
   </div>
 </footer>
