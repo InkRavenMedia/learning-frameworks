@@ -1,0 +1,43 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  justify-self: start;
+  gap: 11px;
+
+  color: var(--ink);
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: -1.4px;
+  text-decoration: none;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--mint-dark);
+  outline-offset: 3px;
+}
+
+.symbol {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  background: var(--mint);
+}
+
+.wordmark {
+  white-space: nowrap;
+}
+
+.slash {
+  margin-inline: 2px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media (max-width: 800px) {
+  .logo {
+    min-height: 44px;
+    margin-block-start: 6px;
+  }
+}

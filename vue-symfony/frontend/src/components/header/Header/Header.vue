@@ -7,24 +7,24 @@ import { MODAL_NAME, useModalStore } from '@/stores/modals'
 import { HEADER_EVENTS } from '@/features/header/header-config'
 import { useHeaderTranslations } from '@/features/header/use-header-translations'
 
+import styles from './Header.module.scss'
+
 const modals = useModalStore()
 const translations = useHeaderTranslations()
 </script>
 
 <template>
-  <header class="header">
+  <header :class="styles.header">
     <HeaderLogo :label="translations.home" />
-    <div class="header__desktop">
+    <div :class="styles.header__desktop">
       <HeaderNavigation />
       <HeaderSettings
-        class="header__tools"
+        :class="styles.header__tools"
         @[HEADER_EVENTS.openWorkspaceSettings]="modals.open(MODAL_NAME.workspace)"
       />
     </div>
-    <div class="header__mobile-trigger">
-      <HeaderMobileMenuTrigger :label="translations.openMenu" />
+    <div :class="styles.header__mobile_trigger">
+      <HeaderMobileMenuTrigger />
     </div>
   </header>
 </template>
-
-<style scoped lang="scss" src="./Header.scss"></style>

@@ -7,6 +7,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 import ModalHost from '../ModalHost/ModalHost.vue'
 import WorkspaceModal from '../WorkspaceModal/WorkspaceModal.vue'
+import navigationStyles from '@/components/header/HeaderNavigation/HeaderNavigation.module.scss'
 import { HEADER_TRANSLATION, MOBILE_MENU_ID } from '@/features/header/header-config'
 import { initializeTheme } from '@/features/theme/use-theme'
 import en from '@/i18n/messages/en'
@@ -92,8 +93,8 @@ describe('MobileMenuModal', () => {
     expect(dialog.open).toBe(true)
     expect(dialog.getAttribute('aria-label')).toBe('Navigation menu')
     expect(document.body.style.overflow).toBe('hidden')
-    expect(dialog.querySelector('nav')?.classList.contains('header-navigation--vertical')).toBe(
-      true,
+    expect(dialog.querySelector('nav')?.className.split(' ')).toContain(
+      navigationStyles.header_navigation__vertical,
     )
     const preferences = dialog.querySelector('section[aria-label="Preferences"]')!
     const controls = preferences.querySelectorAll(

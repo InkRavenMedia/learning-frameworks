@@ -9,6 +9,7 @@ import {
 import { useHeaderNavigationTranslations } from '@/features/header/use-header-navigation-translations'
 
 import HeaderNavigationItem from './components/HeaderNavigationItem/HeaderNavigationItem.vue'
+import styles from './HeaderNavigation.module.scss'
 
 const props = withDefaults(defineProps<{ orientation?: NavigationOrientation }>(), {
   orientation: NAVIGATION_ORIENTATION.horizontal,
@@ -21,8 +22,7 @@ const isVertical = computed(() => props.orientation === NAVIGATION_ORIENTATION.v
 
 <template>
   <nav
-    class="header-navigation"
-    :class="{ 'header-navigation--vertical': isVertical }"
+    :class="[styles.header_navigation, isVertical && styles.header_navigation__vertical]"
     :aria-label="translations.label"
   >
     <HeaderNavigationItem
@@ -34,5 +34,3 @@ const isVertical = computed(() => props.orientation === NAVIGATION_ORIENTATION.v
     />
   </nav>
 </template>
-
-<style scoped lang="scss" src="./HeaderNavigation.scss"></style>

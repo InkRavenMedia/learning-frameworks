@@ -4,6 +4,8 @@ import { computed } from 'vue'
 import { HEADER_EVENTS } from '@/features/header/header-config'
 import type { NavigationItemData } from '@/types/navigation'
 
+import styles from './HeaderNavigationItem.module.scss'
+
 const props = defineProps<{
   item: NavigationItemData
   vertical?: boolean
@@ -17,18 +19,15 @@ const number = computed(() => String(props.item.order).padStart(2, '0'))
 <template>
   <RouterLink
     :to="{ name: item.name }"
-    class="header-navigation-item"
-    :class="{ 'header-navigation-item--vertical': vertical }"
+    :class="[styles.header_navigation_item, vertical && styles.header_navigation_item__vertical]"
     @click="$emit(HEADER_EVENTS.navigate)"
   >
-    <span class="header-navigation-number">
+    <span :class="styles.header_navigation_number">
       {{ number }}
     </span>
 
-    <span class="header-navigation-label">
+    <span :class="styles.header_navigation_label">
       {{ item.label }}
     </span>
   </RouterLink>
 </template>
-
-<style scoped lang="scss" src="./HeaderNavigationItem.scss"></style>

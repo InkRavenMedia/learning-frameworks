@@ -8,6 +8,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 import { displayName, version } from '@/package.json'
 import App from '../App.vue'
+import logoStyles from '@/components/header/HeaderLogo/HeaderLogo.module.scss'
 import ChatView from '@/views/ChatView/ChatView.vue'
 import KnowledgeView from '@/views/KnowledgeView/KnowledgeView.vue'
 import de from '@/i18n/messages/de'
@@ -54,7 +55,9 @@ describe('App', () => {
     })
     try {
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
-      expect(wrapper.find('.header-logo').text()).toBe('AI/Lab')
+      const logo = wrapper.get(`.${logoStyles.header_logo}`)
+      expect(logo.text()).toBe(displayName.replace(' ', '/'))
+      expect(logo.attributes('aria-label')).toBe(`${displayName} home`)
       expect(wrapper.find('.header-local-indicator').text()).toBe('LOCAL ONLY')
       expect(wrapper.find('[aria-label="Open workspace settings"]').exists()).toBe(true)
       expect(wrapper.find('[aria-label="Open navigation menu"]').exists()).toBe(true)
@@ -112,6 +115,7 @@ describe('App', () => {
 
       i18n.global.locale.value = 'de'
       await nextTick()
+      expect(logo.attributes('aria-label')).toBe(`${displayName} – Startseite`)
       expect(footer.get('[role="status"]').text()).toBe('Nur für diese Sitzung')
     } finally {
       wrapper.unmount()

@@ -9,6 +9,7 @@ import de from '@/i18n/messages/de'
 import en from '@/i18n/messages/en'
 
 import HeaderNavigation from './HeaderNavigation.vue'
+import itemStyles from './components/HeaderNavigationItem/HeaderNavigationItem.module.scss'
 
 describe('HeaderNavigation', () => {
   it('localizes route labels and reacts to locale changes', async () => {
@@ -53,7 +54,8 @@ describe('HeaderNavigation', () => {
       global: { plugins: [router, i18n] },
     })
 
-    expect(wrapper.findAll('.header-navigation-label').map((item) => item.text())).toEqual([
+    const labelSelector = `.${itemStyles.header_navigation_label}`
+    expect(wrapper.findAll(labelSelector).map((item) => item.text())).toEqual([
       'Chat',
       'Knowledge',
     ])
@@ -61,7 +63,7 @@ describe('HeaderNavigation', () => {
     i18n.global.locale.value = 'de'
     await nextTick()
 
-    expect(wrapper.findAll('.header-navigation-label').map((item) => item.text())).toEqual([
+    expect(wrapper.findAll(labelSelector).map((item) => item.text())).toEqual([
       'Chat',
       'Wissen',
     ])

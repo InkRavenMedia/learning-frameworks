@@ -1,0 +1,20 @@
+.trigger {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+
+  border: 1px solid var(--line);
+  color: var(--ink);
+
+  &:disabled {
+    color: var(--muted);
+  }
+
+  &__icon {
+    width: 20px;
+    height: 20px;
+    stroke-width: 1.5;
+  }
+}

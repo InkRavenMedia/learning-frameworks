@@ -1,5 +1,5 @@
 export default {
-  home: 'AI Lab – Startseite',
+  home: '{appName} – Startseite',
   localOnly: 'NUR LOKAL',
   workspaceSettings: 'Arbeitsbereich-Einstellungen öffnen',
   language: 'Sprache',

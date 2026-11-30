@@ -1,10 +1,10 @@
-.header-navigation {
+.header_navigation {
   display: flex;
   align-items: stretch;
   justify-content: center;
   gap: 6px;
 
-  &--vertical {
+  &__vertical {
     flex-direction: column;
     gap: 0;
   }
