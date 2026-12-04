@@ -16,26 +16,23 @@ import en from '@/i18n/messages/en'
 import de from '@/i18n/messages/de'
 import { MODAL_NAME, useModalStore } from '@/stores/modals'
 
-const originalOverflow = document.body.style.overflow
 const originalLanguage = document.documentElement.lang
 const mounted: { unmount: () => void }[] = []
 
 beforeEach(() => {
   localStorage.clear()
   initializeTheme()
-  document.body.style.overflow = 'auto'
 })
 
 afterEach(() => {
   mounted.splice(0).forEach((wrapper) => wrapper.unmount())
   document.body.innerHTML = ''
-  document.body.style.overflow = originalOverflow
   document.documentElement.lang = originalLanguage
   localStorage.clear()
   initializeTheme()
 })
 
-async function openMenu() {
+async function mountMenu() {
   const pinia = createPinia()
   const router = createRouter({
     history: createMemoryHistory(),
@@ -66,21 +63,32 @@ async function openMenu() {
   mounted.push(wrapper)
   const modals = useModalStore(pinia)
   const trigger = wrapper.get<HTMLButtonElement>('[aria-label="Open navigation menu"]')
-  await trigger.trigger('click')
   const panel = wrapper.get<HTMLElement>(`#${MOBILE_MENU_ID}`).element
   return { wrapper, modals, router, i18n, panel, trigger }
 }
 
+async function openMenu() {
+  const menu = await mountMenu()
+  await menu.trigger.trigger('click')
+  return menu
+}
+
 describe('HeaderMobileMenu', () => {
   it('opens below the original header and returns focus to the trigger on Escape', async () => {
-    const { panel, modals, trigger } = await openMenu()
+    const { panel, modals, trigger } = await mountMenu()
+    expect(panel.hidden).toBe(true)
+    expect(panel.childElementCount).toBe(0)
+    expect(trigger.attributes('aria-controls')).toBe(panel.id)
+    panel.scrollTop = 100
+
+    await trigger.trigger('click')
     expect(panel.hidden).toBe(false)
+    expect(panel.scrollTop).toBe(0)
     expect(trigger.attributes('aria-expanded')).toBe('true')
     expect(trigger.attributes('aria-label')).toBe('Close navigation menu')
     expect(trigger.attributes('aria-controls')).toBe(panel.id)
     expect(panel.closest('header')?.querySelectorAll('img')).toHaveLength(1)
     expect(panel.getAttribute('aria-label')).toBe('Navigation menu')
-    expect(document.body.style.overflow).toBe('hidden')
     expect(panel.querySelector('nav')?.className.split(' ')).toContain(
       navigationStyles.header_navigation__vertical,
     )
@@ -94,6 +102,7 @@ describe('HeaderMobileMenu', () => {
 
     await trigger.trigger('click')
     expect(panel.hidden).toBe(true)
+    expect(panel.childElementCount).toBe(0)
     expect(modals.activeModal).toBeNull()
     await trigger.trigger('click')
     expect(panel.hidden).toBe(false)
@@ -105,9 +114,9 @@ describe('HeaderMobileMenu', () => {
     expect(escape.defaultPrevented).toBe(true)
     expect(modals.activeModal).toBeNull()
     expect(panel.hidden).toBe(true)
+    expect(panel.childElementCount).toBe(0)
     expect(trigger.attributes('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(trigger.element)
-    expect(document.body.style.overflow).toBe('auto')
   })
 
   it.each(['/chat', '/knowledge'])(
@@ -120,7 +129,6 @@ describe('HeaderMobileMenu', () => {
       expect(router.currentRoute.value.path).toBe(path)
       expect(modals.activeModal).toBeNull()
       expect(panel.hidden).toBe(true)
-      expect(document.body.style.overflow).toBe('auto')
     },
   )
 
@@ -148,7 +156,7 @@ describe('HeaderMobileMenu', () => {
     await flushPromises()
 
     expect(panel.hidden).toBe(true)
-    expect(document.body.style.overflow).toBe('auto')
+    expect(panel.childElementCount).toBe(0)
     expect(modals.activeModal).toBe(MODAL_NAME.workspace)
     expect(wrapper.getComponent(WorkspaceModal).props('open')).toBe(true)
   })
@@ -161,14 +169,17 @@ describe('HeaderMobileMenu', () => {
     await nextTick()
 
     expect(modals.activeModal).toBeNull()
-    expect(document.body.style.overflow).toBe('auto')
     expect(document.activeElement).toBe(header.get('a').element)
   })
 
-  it('restores scrolling when unmounted while open', async () => {
-    const { wrapper } = await openMenu()
+  it('removes the panel and key listener when unmounted while open', async () => {
+    const { panel, wrapper } = await openMenu()
     wrapper.unmount()
     mounted.splice(mounted.indexOf(wrapper), 1)
-    expect(document.body.style.overflow).toBe('auto')
+    expect(panel.isConnected).toBe(false)
+
+    const escape = new KeyboardEvent('keydown', { key: 'Escape', cancelable: true })
+    window.dispatchEvent(escape)
+    expect(escape.defaultPrevented).toBe(false)
   })
 })

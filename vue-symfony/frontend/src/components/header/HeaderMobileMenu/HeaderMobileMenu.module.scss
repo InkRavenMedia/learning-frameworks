@@ -1,3 +1,7 @@
+html:has(.header_mobile_menu:not([hidden])) {
+  overflow: hidden;
+}
+
 :global(.app):has(.header_mobile_menu:not([hidden])) > :is(main, footer) {
   visibility: hidden;
 }

@@ -25,7 +25,7 @@ const { panel, isOpen, toggleMenu, closeMenu, openWorkspace } = useMobileMenu()
     :aria-label="translations.mobileMenu"
     :hidden="!isOpen"
   >
-    <div :class="styles.header_mobile_menu__body">
+    <div v-if="isOpen" :class="styles.header_mobile_menu__body">
       <HeaderNavigation
         :orientation="NAVIGATION_ORIENTATION.vertical"
         @[HEADER_EVENTS.navigate]="closeMenu"

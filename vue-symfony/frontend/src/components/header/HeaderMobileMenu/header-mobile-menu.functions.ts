@@ -1,4 +1,4 @@
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchPostEffect } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { HEADER_TRANSLATION, MOBILE_MENU_ID } from '@/features/header/header-config'
@@ -20,13 +20,6 @@ export function useMobileMenu() {
   const route = useRoute()
   const modals = useModalStore()
   const isOpen = computed(() => modals.isMobileMenuOpen)
-  let previousOverflow: string | null = null
-
-  function unlockScroll() {
-    if (previousOverflow === null) return
-    document.body.style.overflow = previousOverflow
-    previousOverflow = null
-  }
 
   function getTrigger() {
     return document.querySelector<HTMLButtonElement>(`[aria-controls="${MOBILE_MENU_ID}"]`)
@@ -68,18 +61,9 @@ export function useMobileMenu() {
     closeMenu()
   }
 
-  watchEffect(
-    () => {
-      if (isOpen.value && panel.value && previousOverflow === null) {
-        previousOverflow = document.body.style.overflow
-        document.body.style.overflow = 'hidden'
-        panel.value.scrollTop = 0
-      } else if (!isOpen.value) {
-        unlockScroll()
-      }
-    },
-    { flush: 'post' },
-  )
+  watchPostEffect(() => {
+    if (isOpen.value && panel.value) panel.value.scrollTop = 0
+  })
 
   watch(
     () => route.fullPath,
@@ -93,7 +77,6 @@ export function useMobileMenu() {
   onBeforeUnmount(() => {
     window.removeEventListener('resize', onResize)
     window.removeEventListener('keydown', onKeydown)
-    unlockScroll()
   })
 
   return { panel, isOpen, toggleMenu, closeMenu, openWorkspace }
