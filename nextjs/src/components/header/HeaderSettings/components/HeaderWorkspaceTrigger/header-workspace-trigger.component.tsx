@@ -3,13 +3,13 @@
 import { SlidersHorizontal } from "lucide-react";
 
 import BaseButton from "@/components/generic/BaseButton/base-button.component";
-import { useHeaderTranslations } from "@/components/header/Header/header.functions";
 import { useWorkspaceModal } from "@/components/modals/WorkspaceModal/workspace-modal.functions";
 
+import { useHeaderSettingsTranslations } from "../../header-settings.functions";
 import styles from "./HeaderWorkspaceTrigger.module.scss";
 
 export default function HeaderWorkspaceTrigger({ onBeforeOpen }: { onBeforeOpen?: () => void }) {
-  const { workspaceSettingsLabel } = useHeaderTranslations();
+  const { workspaceSettings } = useHeaderSettingsTranslations();
   const workspaceModal = useWorkspaceModal();
 
   function openWorkspace() {
@@ -20,8 +20,8 @@ export default function HeaderWorkspaceTrigger({ onBeforeOpen }: { onBeforeOpen?
   return (
     <BaseButton
       className={styles.workspace_trigger}
-      aria-label={workspaceSettingsLabel}
-      title={workspaceSettingsLabel}
+      aria-label={workspaceSettings}
+      title={workspaceSettings}
       aria-haspopup="dialog"
       aria-controls={workspaceModal.dialogId}
       onClick={openWorkspace}

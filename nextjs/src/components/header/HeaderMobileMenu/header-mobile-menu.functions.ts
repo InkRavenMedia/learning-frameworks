@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { useId, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 
 import { usePathname } from "@/i18n/navigation";
@@ -21,6 +22,22 @@ function setOpenPathname(pathname: string | null) {
 
 export function closeMobileMenu() {
   setOpenPathname(null);
+}
+
+export function useHeaderMobileMenuTranslations() {
+  const translate = useTranslations("header");
+
+  return {
+    get openMenu() {
+      return translate("openMenu");
+    },
+    get mobileMenu() {
+      return translate("mobileMenu");
+    },
+    get closeMenu() {
+      return translate("closeMenu");
+    },
+  };
 }
 
 export function useMobileMenu() {

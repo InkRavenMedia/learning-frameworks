@@ -3,17 +3,14 @@ import HeaderMobileMenu from "@/components/header/HeaderMobileMenu/header-mobile
 import HeaderNavigation from "@/components/header/HeaderNavigation/header-navigation.component";
 import HeaderSettings from "@/components/header/HeaderSettings/header-settings.component";
 
-import { useHeaderTranslations } from "./header.functions";
 import styles from "./Header.module.scss";
 
 export default function Header() {
-  const { homeLabel, navigationLabel, links } = useHeaderTranslations();
-
   return (
     <header className={styles.header}>
-      <HeaderLogo label={homeLabel} />
+      <HeaderLogo />
       <div className={styles.header__desktop}>
-        <HeaderNavigation label={navigationLabel} links={links} />
+        <HeaderNavigation />
         <HeaderSettings className={styles.header__tools} />
       </div>
       <div className={styles.header__mobile}>

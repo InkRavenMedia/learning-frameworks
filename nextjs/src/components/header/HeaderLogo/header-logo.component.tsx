@@ -8,14 +8,17 @@ import { closeMobileMenu } from "@/components/header/HeaderMobileMenu/header-mob
 import { Link } from "@/i18n/navigation";
 import { CHAT_PATH } from "@/i18n/routing";
 
+import { useHeaderLogoTranslations } from "./header-logo.functions";
 import styles from "./HeaderLogo.module.scss";
 
 const [brandPrefix, ...brandWords] = displayName.split(" ");
 const brandSuffix = brandWords.join(" ");
 
-export default function HeaderLogo({ label }: { label: string }) {
+export default function HeaderLogo() {
+  const { home } = useHeaderLogoTranslations();
+
   return (
-    <Link href={CHAT_PATH} className={styles.logo} aria-label={label} onNavigate={closeMobileMenu}>
+    <Link href={CHAT_PATH} className={styles.logo} aria-label={home} onNavigate={closeMobileMenu}>
       <span className={styles.symbol} aria-hidden="true">
         <Image src={headerLogo} alt="" loading="eager" unoptimized />
       </span>
