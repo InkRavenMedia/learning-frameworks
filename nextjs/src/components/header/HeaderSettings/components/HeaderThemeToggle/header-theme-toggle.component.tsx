@@ -5,13 +5,13 @@ import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
 
 import BaseButton from "@/components/generic/BaseButton/base-button.component";
-import styles from "@/components/header/HeaderSettings/HeaderSettings.module.scss";
 
 import {
   getTheme,
   subscribeToTheme,
   toggleTheme,
 } from "./header-theme-toggle.functions";
+import styles from "./HeaderThemeToggle.module.scss";
 
 export default function HeaderThemeToggle() {
   const translate = useTranslations("header");
@@ -21,14 +21,14 @@ export default function HeaderThemeToggle() {
 
   return (
     <BaseButton
-      className={styles.settings_control}
+      className={styles.theme_toggle}
       role="switch"
       aria-checked={isDark}
       aria-label={translate("darkMode")}
       title={translate(isDark ? "switchToLight" : "switchToDark")}
       onClick={toggleTheme}
     >
-      <Icon className={styles.settings_control__icon} aria-hidden="true" />
+      <Icon className={styles.theme_toggle__icon} aria-hidden="true" />
     </BaseButton>
   );
 }

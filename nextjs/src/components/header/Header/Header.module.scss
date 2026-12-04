@@ -16,53 +16,28 @@
     display: contents;
   }
 
-  &__controls {
-    display: flex;
-    align-items: center;
+  &__settings {
     align-self: center;
     justify-self: end;
-    gap: 12px;
   }
 
-  &__mobile_trigger {
+  &__mobile {
     display: none;
   }
 
   @media (max-width: 1280px) {
-    &__mobile_trigger {
-      display: block;
-    }
-  }
-
-  @media (max-width: 1150px) {
     grid-template-columns: minmax(0, 1fr) auto;
-    gap: 0;
+    align-items: center;
+    gap: 16px;
     padding-inline: 20px;
 
     &__desktop {
+      display: none;
+    }
+
+    &__mobile {
       display: block;
-      grid-column: 1 / -1;
-    }
-
-    &__controls {
-      grid-row: 1;
-      grid-column: 2;
-    }
-  }
-
-  @media (max-width: 800px) {
-    &__controls {
-      margin-block-start: 6px;
-    }
-  }
-
-  @media (max-width: 460px) {
-    &__controls {
-      grid-row: 3;
-      grid-column: 1 / -1;
-      justify-self: start;
-      gap: 8px;
-      margin-block: 4px 10px;
+      justify-self: end;
     }
   }
 }

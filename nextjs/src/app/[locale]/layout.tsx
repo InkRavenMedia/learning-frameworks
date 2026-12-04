@@ -3,7 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 
-import { initializeThemeScript } from "@/components/header/HeaderThemeToggle/header-theme-toggle.functions";
+import { initializeThemeScript } from "@/components/header/HeaderSettings/components/HeaderThemeToggle/header-theme-toggle.functions";
 import { routing } from "@/i18n/routing";
 
 import "@/styles/global.scss";

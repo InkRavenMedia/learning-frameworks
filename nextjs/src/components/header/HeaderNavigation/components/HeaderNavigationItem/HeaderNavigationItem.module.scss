@@ -36,26 +36,37 @@
       background: var(--ink);
     }
   }
-}
-
-.number {
-  color: var(--muted);
-  font: 10px var(--mono);
-}
-
-@media (max-width: 800px) {
-  .link {
-    padding-inline: 10px;
-
-    &[aria-current="page"]::after {
-      inset-inline: 10px;
-    }
+  .number {
+    color: var(--muted);
+    font: 10px var(--mono);
   }
-}
 
-@media (max-width: 460px) {
-  .link {
-    gap: 6px;
+  &__vertical {
+    min-height: 68px;
+    gap: 18px;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line);
+
+    font-size: clamp(24px, 5vw, 34px);
+    letter-spacing: -0.04em;
     white-space: normal;
+    overflow-wrap: anywhere;
+
+    .number {
+      font-size: 11px;
+      letter-spacing: normal;
+    }
+
+    &[aria-current="page"] {
+      color: var(--mint-dark);
+
+      &::after {
+        inset-inline: 10px auto;
+        bottom: -1px;
+        width: 42px;
+        height: 2px;
+        background: var(--mint-dark);
+      }
+    }
   }
 }

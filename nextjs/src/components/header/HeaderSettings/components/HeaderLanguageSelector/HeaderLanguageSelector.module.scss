@@ -1,6 +1,6 @@
 .selector {
-  --base-select-height: 37px;
-  --base-select-font: 11px var(--mono);
+  --base-select-height: var(--header-control-size, 37px);
+  --base-select-font: var(--header-select-font, 11px var(--mono));
   --base-select-min-width: 0;
 
   width: 130px;
@@ -13,7 +13,6 @@
   }
 
   @media (max-width: 460px) {
-    --base-select-height: 44px;
     --base-select-gap: 6px;
     --base-select-padding-inline: 8px;
 

@@ -3,49 +3,33 @@
   align-items: center;
   gap: 18px;
 
-  @media (max-width: 1280px) {
-    gap: 12px;
+  &__stacked {
+    .settings__status {
+      margin-bottom: 14px;
+    }
 
-    &__status {
-      display: none;
+    .settings__row {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+
+      > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
     }
   }
 
-  @media (max-width: 460px) {
-    gap: 8px;
-  }
-}
-
-.settings_control {
-  display: grid;
-  place-items: center;
-  width: 37px;
-  height: 37px;
-  padding: 0;
-
-  border: 1px solid var(--line);
-
-  &:hover:not(:disabled) {
-    background: var(--panel);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--mint-dark);
-    outline-offset: 3px;
-  }
-
-  &:disabled {
+  &__heading {
+    margin-bottom: 14px;
     color: var(--muted);
-  }
-
-  &__icon {
-    width: 18px;
-    height: 18px;
-    stroke-width: 1.5;
-  }
-
-  @media (max-width: 460px) {
-    width: 44px;
-    height: 44px;
+    font: 10px var(--mono);
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
   }
 }

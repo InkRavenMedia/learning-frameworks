@@ -9,9 +9,15 @@ import styles from "./HeaderLogo.module.scss";
 const [brandPrefix, ...brandWords] = displayName.split(" ");
 const brandSuffix = brandWords.join(" ");
 
-export default function HeaderLogo({ label }: { label: string }) {
+export default function HeaderLogo({
+  label,
+  onNavigate,
+}: {
+  label: string;
+  onNavigate?: () => void;
+}) {
   return (
-    <Link href="/chat" className={styles.logo} aria-label={label}>
+    <Link href="/chat" className={styles.logo} aria-label={label} onNavigate={onNavigate}>
       <span className={styles.symbol} aria-hidden="true">
         <Image src={headerLogo} alt="" loading="eager" unoptimized />
       </span>

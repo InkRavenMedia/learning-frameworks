@@ -1,5 +1,5 @@
 import HeaderLogo from "@/components/header/HeaderLogo/header-logo.component";
-import HeaderMobileMenuTrigger from "@/components/header/HeaderMobileMenuTrigger/header-mobile-menu-trigger.component";
+import HeaderMobileMenu from "@/components/header/HeaderMobileMenu/header-mobile-menu.component";
 import HeaderNavigation from "@/components/header/HeaderNavigation/header-navigation.component";
 import HeaderSettings from "@/components/header/HeaderSettings/header-settings.component";
 
@@ -14,12 +14,12 @@ export default function Header() {
       <HeaderLogo label={homeLabel} />
       <div className={styles.header__desktop}>
         <HeaderNavigation label={navigationLabel} links={links} />
-      </div>
-      <div className={styles.header__controls}>
-        <HeaderSettings />
-        <div className={styles.header__mobile_trigger}>
-          <HeaderMobileMenuTrigger />
+        <div className={styles.header__settings}>
+          <HeaderSettings />
         </div>
+      </div>
+      <div className={styles.header__mobile}>
+        <HeaderMobileMenu />
       </div>
     </header>
   );
