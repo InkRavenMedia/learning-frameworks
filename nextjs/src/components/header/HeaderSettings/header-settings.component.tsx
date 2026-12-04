@@ -1,4 +1,4 @@
-import { useTranslations } from "next-intl";
+import { useHeaderTranslations } from "@/components/header/Header/header.functions";
 
 import HeaderLanguageSelector from "./components/HeaderLanguageSelector/header-language-selector.component";
 import HeaderLocalIndicator from "./components/HeaderLocalIndicator/header-local-indicator.component";
@@ -15,10 +15,10 @@ export default function HeaderSettings({
   stacked?: boolean;
   onBeforeOpenWorkspace?: () => void;
 }) {
-  const translate = useTranslations("header");
+  const translations = useHeaderTranslations();
   const Container = stacked ? "section" : "div";
   const layoutClass = stacked ? styles.settings__stacked : styles.settings;
-  const preferencesLabel = stacked ? translate("preferences") : undefined;
+  const preferencesLabel = stacked ? translations.preferencesLabel : undefined;
 
   return (
     <Container
@@ -30,15 +30,15 @@ export default function HeaderSettings({
         <HeaderLocalIndicator />
       </div>
       <div className={styles.settings__row}>
-        {stacked && <span>{translate("workspace")}</span>}
+        {stacked && <span>{translations.workspaceLabel}</span>}
         <HeaderWorkspaceTrigger onBeforeOpen={onBeforeOpenWorkspace} />
       </div>
       <div className={styles.settings__row}>
-        {stacked && <span>{translate("language")}</span>}
+        {stacked && <span>{translations.languageLabel}</span>}
         <HeaderLanguageSelector />
       </div>
       <div className={styles.settings__row}>
-        {stacked && <span>{translate("darkMode")}</span>}
+        {stacked && <span>{translations.darkModeLabel}</span>}
         <HeaderThemeToggle />
       </div>
     </Container>

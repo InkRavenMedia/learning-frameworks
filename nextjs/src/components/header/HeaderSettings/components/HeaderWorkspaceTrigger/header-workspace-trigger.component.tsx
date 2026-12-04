@@ -1,16 +1,15 @@
 "use client";
 
 import { SlidersHorizontal } from "lucide-react";
-import { useTranslations } from "next-intl";
 
 import BaseButton from "@/components/generic/BaseButton/base-button.component";
+import { useHeaderTranslations } from "@/components/header/Header/header.functions";
 import { useWorkspaceModal } from "@/components/modals/WorkspaceModal/workspace-modal.functions";
 
 import styles from "./HeaderWorkspaceTrigger.module.scss";
 
 export default function HeaderWorkspaceTrigger({ onBeforeOpen }: { onBeforeOpen?: () => void }) {
-  const translate = useTranslations("header");
-  const label = translate("workspaceSettings");
+  const { workspaceSettingsLabel } = useHeaderTranslations();
   const workspaceModal = useWorkspaceModal();
 
   function openWorkspace() {
@@ -21,8 +20,8 @@ export default function HeaderWorkspaceTrigger({ onBeforeOpen }: { onBeforeOpen?
   return (
     <BaseButton
       className={styles.workspace_trigger}
-      aria-label={label}
-      title={label}
+      aria-label={workspaceSettingsLabel}
+      title={workspaceSettingsLabel}
       aria-haspopup="dialog"
       aria-controls={workspaceModal.dialogId}
       onClick={openWorkspace}

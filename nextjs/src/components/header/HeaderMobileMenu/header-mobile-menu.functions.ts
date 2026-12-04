@@ -1,4 +1,4 @@
-import { type RefObject, useLayoutEffect, useSyncExternalStore } from "react";
+import { useId, useLayoutEffect, useRef, useSyncExternalStore } from "react";
 
 import { usePathname } from "@/i18n/navigation";
 
@@ -19,57 +19,77 @@ function setOpenPathname(pathname: string | null) {
   listeners.forEach((listener) => listener());
 }
 
-function clearOpenMenu() {
+export function closeMobileMenu() {
   setOpenPathname(null);
 }
 
-export function useMobileMenu(
-  dialogRef: RefObject<HTMLDialogElement | null>,
-  triggerRef: RefObject<HTMLButtonElement | null>,
-  closeButtonRef: RefObject<HTMLButtonElement | null>,
-) {
+export function useMobileMenu() {
+  const menuId = useId();
+  const panelRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
   const openedPathname = useSyncExternalStore(subscribe, () => openPathname, () => null);
   const isOpen = openedPathname !== null && openedPathname === pathname;
 
   function close() {
-    dialogRef.current?.close();
-    clearOpenMenu();
+    closeMobileMenu();
     triggerRef.current?.focus({ preventScroll: true });
   }
 
   useLayoutEffect(() => {
     if (!isOpen) {
-      if (openedPathname !== null) clearOpenMenu();
+      if (openedPathname !== null) closeMobileMenu();
       return;
     }
 
-    const dialog = dialogRef.current;
+    const panel = panelRef.current;
     const trigger = triggerRef.current;
-    if (!dialog || !trigger) return;
+    if (!panel || !trigger) return;
 
     if (!trigger.getClientRects().length) {
-      clearOpenMenu();
+      closeMobileMenu();
       return;
     }
 
-    dialog.showModal();
-    closeButtonRef.current?.focus();
-    dialog.scrollTop = 0;
+    panel.scrollTop = 0;
+    if (document.activeElement === document.body) {
+      trigger.focus({ preventScroll: true });
+    }
 
     const handleResize = () => {
       if (trigger.getClientRects().length) return;
-      dialog.close();
-      clearOpenMenu();
-      trigger.closest("header")?.querySelector("a")?.focus();
+      closeMobileMenu();
+      trigger.closest("header")?.querySelector("a")?.focus({ preventScroll: true });
+    };
+
+    const handleKeydown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      closeMobileMenu();
+      trigger.focus({ preventScroll: true });
     };
 
     window.addEventListener("resize", handleResize);
+    window.addEventListener("keydown", handleKeydown);
     return () => {
       window.removeEventListener("resize", handleResize);
-      if (dialog.open) dialog.close();
+      window.removeEventListener("keydown", handleKeydown);
     };
-  }, [closeButtonRef, dialogRef, isOpen, openedPathname, triggerRef]);
+  }, [isOpen, openedPathname]);
 
-  return { isOpen, open: () => setOpenPathname(pathname), close };
+  function toggle() {
+    if (isOpen) {
+      close();
+    } else {
+      setOpenPathname(pathname);
+    }
+  }
+
+  return {
+    elements: {
+      trigger: { ref: triggerRef },
+      panel: { ref: panelRef },
+    },
+    menu: { id: menuId, isOpen, toggle, close },
+  };
 }

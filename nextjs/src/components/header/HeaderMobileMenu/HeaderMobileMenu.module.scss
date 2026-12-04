@@ -1,5 +1,9 @@
-html:has(.mobile_menu[open]) {
+html:has(.mobile_menu:not([hidden])) {
   overflow: hidden;
+}
+
+:global(.app):has(.mobile_menu:not([hidden])) > :is(main, footer) {
+  visibility: hidden;
 }
 
 .mobile_menu {
@@ -7,66 +11,16 @@ html:has(.mobile_menu[open]) {
   --header-select-font: 12px var(--mono);
 
   position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100dvh;
-  max-width: none;
-  max-height: none;
-  margin: 0;
-  padding: 0;
+  inset: var(--header-height) 0 0;
   overflow-y: auto;
   overscroll-behavior: contain;
 
-  border: 0;
   background: var(--paper);
   color: var(--ink);
 
-  &[open] {
+  &:not([hidden]) {
     display: flex;
     flex-direction: column;
-  }
-
-  &::backdrop {
-    background: var(--overlay);
-  }
-
-  &__heading {
-    position: sticky;
-    top: 0;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-shrink: 0;
-    gap: 20px;
-    padding: max(18px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 18px
-      max(20px, env(safe-area-inset-left));
-    border-bottom: 1px solid var(--line);
-    background: var(--paper);
-  }
-
-  &__close {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    padding: 0;
-    border: 1px solid var(--line);
-
-    &:hover {
-      background: var(--panel);
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--mint-dark);
-      outline-offset: 3px;
-    }
-  }
-
-  &__close_icon {
-    width: 20px;
-    height: 20px;
-    stroke-width: 1.5;
   }
 
   &__body {

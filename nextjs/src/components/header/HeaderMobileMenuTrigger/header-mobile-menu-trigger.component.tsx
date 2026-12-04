@@ -1,4 +1,4 @@
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import type { Ref } from "react";
 
 import BaseButton from "@/components/generic/BaseButton/base-button.component";
@@ -8,31 +8,32 @@ import styles from "./HeaderMobileMenuTrigger.module.scss";
 
 type HeaderMobileMenuTriggerProps = {
   ref: Ref<HTMLButtonElement>;
-  dialogId: string;
+  menuId: string;
   isOpen: boolean;
   onClick: () => void;
 };
 
 export default function HeaderMobileMenuTrigger({
   ref,
-  dialogId,
+  menuId,
   isOpen,
   onClick,
 }: HeaderMobileMenuTriggerProps) {
-  const { openMenuLabel } = useHeaderTranslations();
+  const translations = useHeaderTranslations();
+  const label = isOpen ? translations.closeMenuLabel : translations.openMenuLabel;
+  const Icon = isOpen ? X : Menu;
 
   return (
     <BaseButton
       ref={ref}
       className={styles.trigger}
-      aria-label={openMenuLabel}
-      title={openMenuLabel}
-      aria-haspopup="dialog"
+      aria-label={label}
+      title={label}
       aria-expanded={isOpen}
-      aria-controls={dialogId}
+      aria-controls={menuId}
       onClick={onClick}
     >
-      <Menu className={styles.trigger__icon} aria-hidden="true" />
+      <Icon className={styles.trigger__icon} aria-hidden="true" />
     </BaseButton>
   );
 }

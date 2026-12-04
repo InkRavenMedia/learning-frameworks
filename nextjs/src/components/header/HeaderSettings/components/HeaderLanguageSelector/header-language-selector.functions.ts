@@ -1,11 +1,12 @@
-import { hasLocale, useLocale, useTranslations } from "next-intl";
+import { hasLocale, useLocale } from "next-intl";
 
+import { useHeaderTranslations } from "@/components/header/Header/header.functions";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 
 export function useHeaderLanguageSelector() {
   const currentLocale = useLocale();
-  const translate = useTranslations("header");
+  const { languageLabel, languageOptions } = useHeaderTranslations();
   const router = useRouter();
   const pathname = usePathname();
 
@@ -26,12 +27,8 @@ export function useHeaderLanguageSelector() {
 
   return {
     currentLocale,
-    label: translate("language"),
-    options: routing.locales.map((value) => ({
-      value,
-      label: translate(`languages.${value}`),
-      lang: value,
-    })),
+    label: languageLabel,
+    options: languageOptions,
     changeLocale,
   };
 }
