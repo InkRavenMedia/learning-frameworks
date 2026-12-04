@@ -5,8 +5,9 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createI18n } from 'vue-i18n'
 import { createMemoryHistory, createRouter } from 'vue-router'
 
-import indicatorStyles from '@/components/header/HeaderSettings/components/HeaderLocalIndicator/HeaderLocalIndicator.module.scss'
+import Header from '@/components/header/Header/Header.vue'
 import navigationStyles from '@/components/header/HeaderNavigation/HeaderNavigation.module.scss'
+import indicatorStyles from '@/components/header/HeaderSettings/components/HeaderLocalIndicator/HeaderLocalIndicator.module.scss'
 import ModalHost from '@/components/modals/ModalHost/ModalHost.vue'
 import WorkspaceModal from '@/components/modals/WorkspaceModal/WorkspaceModal.vue'
 import { HEADER_TRANSLATION, MOBILE_MENU_ID } from '@/features/header/header-config'
@@ -76,22 +77,26 @@ async function openMenu() {
   })
   const i18n = createI18n({ legacy: false, locale: 'en', messages: { en, de } })
   await router.push('/chat')
-  const wrapper = mount(ModalHost, {
-    attachTo: document.body,
-    global: { plugins: [pinia, router, i18n], stubs: { WorkspaceModal: true } },
-  })
+  const wrapper = mount(
+    { components: { Header, ModalHost }, template: '<Header /><ModalHost />' },
+    {
+      attachTo: document.body,
+      global: { plugins: [pinia, router, i18n], stubs: { WorkspaceModal: true } },
+    },
+  )
   mounted.push(wrapper)
   const modals = useModalStore(pinia)
-  modals.open(MODAL_NAME.mobileMenu)
-  await nextTick()
+  const trigger = wrapper.get('[aria-label="Open navigation menu"]')
+  await trigger.trigger('click')
   const dialog = document.querySelector<HTMLDialogElement>(`#${MOBILE_MENU_ID}`)!
-  return { wrapper, modals, router, i18n, dialog }
+  return { wrapper, modals, router, i18n, dialog, trigger }
 }
 
-describe('MobileMenuModal', () => {
-  it('opens from shared modal state, locks scrolling, and closes on cancellation', async () => {
-    const { dialog, modals } = await openMenu()
+describe('HeaderMobileMenu', () => {
+  it('opens from the header trigger, locks scrolling, and closes on cancellation', async () => {
+    const { dialog, modals, trigger } = await openMenu()
     expect(dialog.open).toBe(true)
+    expect(trigger.attributes('aria-expanded')).toBe('true')
     expect(dialog.getAttribute('aria-label')).toBe('Navigation menu')
     expect(document.body.style.overflow).toBe('hidden')
     expect(dialog.querySelector('nav')?.className.split(' ')).toContain(
@@ -112,6 +117,7 @@ describe('MobileMenuModal', () => {
     expect(cancel.defaultPrevented).toBe(true)
     expect(modals.activeModal).toBeNull()
     expect(dialog.open).toBe(false)
+    expect(trigger.attributes('aria-expanded')).toBe('false')
     expect(document.body.style.overflow).toBe('auto')
   })
 
@@ -159,16 +165,15 @@ describe('MobileMenuModal', () => {
   })
 
   it('closes on resize when CSS has hidden the mobile trigger', async () => {
-    const header = document.createElement('header')
-    header.innerHTML = `<a href="/chat">Home</a><button aria-controls="${MOBILE_MENU_ID}" style="display:none"></button>`
-    document.body.append(header)
-    const { modals } = await openMenu()
+    const { modals, wrapper } = await openMenu()
+    const header = wrapper.get('header')
+    header.get<HTMLButtonElement>('[aria-label="Open navigation menu"]').element.style.display = 'none'
     window.dispatchEvent(new Event('resize'))
     await nextTick()
 
     expect(modals.activeModal).toBeNull()
     expect(document.body.style.overflow).toBe('auto')
-    expect(document.activeElement).toBe(header.querySelector('a'))
+    expect(document.activeElement).toBe(header.get('a').element)
   })
 
   it('restores scrolling when unmounted while open', async () => {

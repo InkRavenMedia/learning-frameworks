@@ -17,7 +17,6 @@ import en from '@/i18n/messages/en'
 import { MODAL_EVENTS } from '@/stores/modals'
 import { useWorkspaceStore } from '@/stores/workspace'
 import WorkspaceModal from '@/components/modals/WorkspaceModal/WorkspaceModal.vue'
-import MobileMenuModal from '@/components/header/MobileMenuModal/MobileMenuModal.vue'
 import { initializeTheme } from '@/features/theme/use-theme'
 import { WORKSPACE_STORAGE_STATUS } from '@/features/workspace/workspace-config'
 
@@ -51,7 +50,7 @@ describe('App', () => {
       attachTo: document.body,
       global: {
         plugins: [pinia, router, i18n],
-        stubs: { WorkspaceModal: true, MobileMenuModal: true },
+        stubs: { WorkspaceModal: true },
       },
     })
     try {
@@ -61,19 +60,12 @@ describe('App', () => {
       expect(logo.attributes('aria-label')).toBe(`${displayName} home`)
       expect(wrapper.get(`.${indicatorStyles.header_local_indicator}`).text()).toBe('LOCAL ONLY')
       expect(wrapper.find('[aria-label="Open workspace settings"]').exists()).toBe(true)
-      expect(wrapper.find('[aria-label="Open navigation menu"]').exists()).toBe(true)
+      expect(wrapper.get('[aria-label="Open navigation menu"]').attributes('aria-expanded')).toBe(
+        'false',
+      )
       const footer = wrapper.get('main.app-content + footer')
       expect(footer.get('[role="status"]').text()).toBe('Saved locally')
       expect(footer.text()).toContain(`${displayName.toUpperCase()} / V${version}`)
-      const mobileMenu = wrapper.getComponent(MobileMenuModal)
-      await wrapper.get('[aria-label="Open navigation menu"]').trigger('click')
-      expect(mobileMenu.props('open')).toBe(true)
-      expect(wrapper.get('[aria-label="Open navigation menu"]').attributes('aria-expanded')).toBe(
-        'true',
-      )
-      mobileMenu.vm.$emit(MODAL_EVENTS.close)
-      await nextTick()
-      expect(mobileMenu.props('open')).toBe(false)
       const themeSwitch = wrapper.get('[role="switch"]')
       expect(themeSwitch.attributes('aria-checked')).toBe('true')
       await themeSwitch.trigger('click')

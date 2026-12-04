@@ -20,7 +20,7 @@
     display: contents;
   }
 
-  &__mobile_trigger {
+  &__mobile {
     display: none;
   }
 
@@ -39,7 +39,7 @@
       display: none;
     }
 
-    &__mobile_trigger {
+    &__mobile {
       display: block;
       justify-self: end;
     }

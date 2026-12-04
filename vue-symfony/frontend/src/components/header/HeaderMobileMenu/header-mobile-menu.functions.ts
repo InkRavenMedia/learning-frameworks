@@ -1,11 +1,10 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
-import type { Ref } from 'vue'
 import { useRoute } from 'vue-router'
 
-import { MOBILE_MENU_ID } from './header-config'
+import { MOBILE_MENU_ID } from '@/features/header/header-config'
 import { MODAL_NAME, useModalStore } from '@/stores/modals'
 
-export function useMobileMenu(isOpen: Readonly<Ref<boolean>>, onClose: () => void) {
+export function useMobileMenu() {
   const dialog = ref<HTMLDialogElement | null>(null)
   const route = useRoute()
   const modals = useModalStore()
@@ -18,11 +17,11 @@ export function useMobileMenu(isOpen: Readonly<Ref<boolean>>, onClose: () => voi
   }
 
   function closeMenu() {
-    onClose()
+    modals.close(MODAL_NAME.mobileMenu)
   }
 
   function onDialogClose() {
-    if (isOpen.value && !dialog.value?.open) closeMenu()
+    if (modals.isMobileMenuOpen && !dialog.value?.open) closeMenu()
   }
 
   async function openWorkspace() {
@@ -32,7 +31,7 @@ export function useMobileMenu(isOpen: Readonly<Ref<boolean>>, onClose: () => voi
   }
 
   function onResize() {
-    if (!isOpen.value) return
+    if (!modals.isMobileMenuOpen) return
     const trigger = document.querySelector<HTMLElement>(`[aria-controls="${MOBILE_MENU_ID}"]`)
     // Follow the header's CSS visibility so the breakpoint stays in one stylesheet.
     if (trigger?.getClientRects().length) return
@@ -46,12 +45,12 @@ export function useMobileMenu(isOpen: Readonly<Ref<boolean>>, onClose: () => voi
       const element = dialog.value
       if (!element) return
 
-      if (isOpen.value && !element.open) {
+      if (modals.isMobileMenuOpen && !element.open) {
         previousOverflow = document.body.style.overflow
         document.body.style.overflow = 'hidden'
         element.showModal()
         element.scrollTop = 0
-      } else if (!isOpen.value) {
+      } else if (!modals.isMobileMenuOpen) {
         if (element.open) element.close()
         unlockScroll()
       }
@@ -62,7 +61,7 @@ export function useMobileMenu(isOpen: Readonly<Ref<boolean>>, onClose: () => voi
   watch(
     () => route.fullPath,
     () => {
-      if (isOpen.value) closeMenu()
+      if (modals.isMobileMenuOpen) closeMenu()
     },
   )
 
