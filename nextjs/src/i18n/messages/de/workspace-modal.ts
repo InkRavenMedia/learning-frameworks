@@ -1,0 +1,25 @@
+const workspaceModal = {
+  eyebrow: "ARBEITSBEREICH / DEINE DATEN",
+  title: "Dein lokaler Arbeitsbereich.",
+  storageHeading: "Arbeitsbereichsspeicher",
+  storageNotice: "Sicherungen, Simulation und Zurücksetzen benötigen einen verbundenen Arbeitsbereich.",
+  close: "Arbeitsbereich-Einstellungen schließen",
+  done: "Zurück zum Erkunden",
+  footer: "LOKALE DATEN / KEINE CLOUD",
+  export: "Arbeitsbereich exportieren",
+  import: "JSON importieren",
+  demoHeading: "Fehlerfälle erkunden.",
+  demoDescription: "Mit den Demo-Einstellungen kannst du Ladezeiten, leere Ergebnisse und Fehler erkunden.",
+  slow: "Simulierte Vorgänge verlangsamen",
+  noResults: "Keine Suchtreffer zurückgeben",
+  failNext: "Den nächsten passenden Vorgang einmal fehlschlagen lassen",
+  failureNone: "Keine — normales Verhalten",
+  failureIngestion: "Nächste Dokumentindexierung",
+  failureChat: "Nächste Chatantwort",
+  failureTool: "Nächste Werkzeugausführung",
+  resetHeading: "Ein neuer Anfang.",
+  resetDescription: "Stelle die Beispieldokumente wieder her und entferne lokale Unterhaltungen, Dokumente und Aktivitäten.",
+  reset: "Arbeitsbereich zurücksetzen",
+};
+
+export default workspaceModal;

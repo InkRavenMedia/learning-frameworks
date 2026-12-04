@@ -1,0 +1,25 @@
+const workspaceModal = {
+  eyebrow: "WORKSPACE / KEEP IT YOURS",
+  title: "Your local workspace.",
+  storageHeading: "Workspace storage",
+  storageNotice: "Backup, simulation, and reset controls require a connected workspace.",
+  close: "Close workspace settings",
+  done: "Back to exploring",
+  footer: "LOCAL DATA / NO CLOUD",
+  export: "Export workspace",
+  import: "Import JSON",
+  demoHeading: "See the unhappy paths.",
+  demoDescription: "Demo controls let you explore slow operations, empty results, and errors.",
+  slow: "Slow down simulated operations",
+  noResults: "Return no matches from retrieval",
+  failNext: "Fail the next operation, once",
+  failureNone: "None — normal behavior",
+  failureIngestion: "Next document indexing",
+  failureChat: "Next chat response",
+  failureTool: "Next tool execution",
+  resetHeading: "A fresh start.",
+  resetDescription: "Restore sample documents and clear local conversations, documents, and activity.",
+  reset: "Reset workspace",
+};
+
+export default workspaceModal;

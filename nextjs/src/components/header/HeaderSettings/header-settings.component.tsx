@@ -6,14 +6,23 @@ import HeaderThemeToggle from "./components/HeaderThemeToggle/header-theme-toggl
 import HeaderWorkspaceTrigger from "./components/HeaderWorkspaceTrigger/header-workspace-trigger.component";
 import styles from "./HeaderSettings.module.scss";
 
-export default function HeaderSettings({ stacked = false }: { stacked?: boolean }) {
+export default function HeaderSettings({
+  className,
+  stacked = false,
+  onBeforeOpenWorkspace,
+}: {
+  className?: string;
+  stacked?: boolean;
+  onBeforeOpenWorkspace?: () => void;
+}) {
   const translate = useTranslations("header");
   const Container = stacked ? "section" : "div";
+  const layoutClass = stacked ? styles.settings__stacked : styles.settings;
   const preferencesLabel = stacked ? translate("preferences") : undefined;
 
   return (
     <Container
-      className={stacked ? styles.settings__stacked : styles.settings}
+      className={[layoutClass, className].filter(Boolean).join(" ")}
       aria-label={preferencesLabel}
     >
       {stacked && <h2 className={styles.settings__heading}>{preferencesLabel}</h2>}
@@ -22,7 +31,7 @@ export default function HeaderSettings({ stacked = false }: { stacked?: boolean 
       </div>
       <div className={styles.settings__row}>
         {stacked && <span>{translate("workspace")}</span>}
-        <HeaderWorkspaceTrigger />
+        <HeaderWorkspaceTrigger onBeforeOpen={onBeforeOpenWorkspace} />
       </div>
       <div className={styles.settings__row}>
         {stacked && <span>{translate("language")}</span>}

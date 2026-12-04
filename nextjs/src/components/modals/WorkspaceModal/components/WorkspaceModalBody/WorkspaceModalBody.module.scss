@@ -1,0 +1,88 @@
+.workspace_modal_body {
+  padding: 24px 27px 28px;
+
+  h3 {
+    margin-bottom: 10px;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.3px;
+  }
+
+  p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  @media (max-width: 470px) {
+    padding: 20px;
+  }
+
+  &__section + &__section {
+    margin-top: 25px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+  }
+
+  &__controls {
+    display: grid;
+    gap: 17px;
+    margin-top: 18px;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 12px;
+
+    input {
+      appearance: none;
+      position: relative;
+      flex-shrink: 0;
+      width: 30px;
+      height: 17px;
+      margin: 0;
+      background: var(--switch-bg);
+      border: 1px solid var(--switch-border);
+
+      &::after {
+        content: "";
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        background: var(--switch-thumb);
+        top: 2px;
+        left: 2px;
+      }
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    label {
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    select {
+      width: 100%;
+      min-height: 43px;
+      padding: 11px 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 13px;
+    }
+  }
+}

@@ -62,7 +62,7 @@ export default function HeaderMobileMenu() {
             onNavigate={menu.close}
           />
           <div className={styles.mobile_menu__settings}>
-            <HeaderSettings stacked />
+            <HeaderSettings stacked onBeforeOpenWorkspace={menu.close} />
           </div>
         </div>
       </dialog>

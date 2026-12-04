@@ -14,9 +14,7 @@ export default function Header() {
       <HeaderLogo label={homeLabel} />
       <div className={styles.header__desktop}>
         <HeaderNavigation label={navigationLabel} links={links} />
-        <div className={styles.header__settings}>
-          <HeaderSettings />
-        </div>
+        <HeaderSettings className={styles.header__tools} />
       </div>
       <div className={styles.header__mobile}>
         <HeaderMobileMenu />
