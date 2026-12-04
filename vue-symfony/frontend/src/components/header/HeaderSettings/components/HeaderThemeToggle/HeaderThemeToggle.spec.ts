@@ -7,7 +7,7 @@ import { initializeTheme } from '@/features/theme/use-theme'
 import en from '@/i18n/messages/en'
 import de from '@/i18n/messages/de'
 
-import HeaderSettings from '../HeaderSettings/HeaderSettings.vue'
+import HeaderSettings from '../../HeaderSettings.vue'
 
 beforeEach(() => {
   localStorage.clear()

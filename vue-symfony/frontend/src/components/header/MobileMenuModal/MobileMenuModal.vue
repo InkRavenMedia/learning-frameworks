@@ -15,6 +15,8 @@ import { useHeaderTranslations } from '@/features/header/use-header-translations
 import { useMobileMenu } from '@/features/header/use-mobile-menu'
 import { MODAL_EVENTS } from '@/stores/modals'
 
+import styles from './MobileMenuModal.module.scss'
+
 const props = defineProps<{ open: boolean }>()
 const emit = defineEmits([MODAL_EVENTS.close])
 const translations = useHeaderTranslations()
@@ -29,15 +31,15 @@ const { dialog, closeMenu, onDialogClose, openWorkspace } = useMobileMenu(
     <dialog
       :id="MOBILE_MENU_ID"
       ref="dialog"
-      class="mobile-menu-modal"
+      :class="styles.mobile_menu_modal"
       :aria-label="translations.mobileMenu"
       @cancel.prevent="closeMenu"
       @close="onDialogClose"
     >
-      <div class="mobile-menu-modal__heading">
+      <div :class="styles.mobile_menu_modal__heading">
         <HeaderLogo :label="translations.home" @click="closeMenu" />
         <BaseButton
-          class="mobile-menu-modal__close"
+          :class="styles.mobile_menu_modal__close"
           :aria-label="translations.closeMenu"
           autofocus
           :action="closeMenu"
@@ -46,14 +48,14 @@ const { dialog, closeMenu, onDialogClose, openWorkspace } = useMobileMenu(
         </BaseButton>
       </div>
 
-      <div class="mobile-menu-modal__body">
+      <div :class="styles.mobile_menu_modal__body">
         <HeaderNavigation
           :orientation="NAVIGATION_ORIENTATION.vertical"
           @[HEADER_EVENTS.navigate]="closeMenu"
         />
 
         <HeaderSettings
-          class="mobile-menu-modal__settings"
+          :class="styles.mobile_menu_modal__settings"
           stacked
           @[HEADER_EVENTS.openWorkspaceSettings]="openWorkspace"
         />
@@ -61,5 +63,3 @@ const { dialog, closeMenu, onDialogClose, openWorkspace } = useMobileMenu(
     </dialog>
   </Teleport>
 </template>
-
-<style scoped lang="scss" src="./MobileMenuModal.scss"></style>

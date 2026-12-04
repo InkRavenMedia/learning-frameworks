@@ -1,6 +1,6 @@
 <script setup lang="ts">
+import MobileMenuModal from '@/components/header/MobileMenuModal/MobileMenuModal.vue'
 import WorkspaceModal from '@/components/modals/WorkspaceModal/WorkspaceModal.vue'
-import MobileMenuModal from '@/components/modals/MobileMenuModal/MobileMenuModal.vue'
 import { MODAL_EVENTS, MODAL_NAME, useModalStore } from '@/stores/modals'
 
 const modals = useModalStore()

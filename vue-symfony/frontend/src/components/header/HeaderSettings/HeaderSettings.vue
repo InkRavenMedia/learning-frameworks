@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import HeaderLanguageSelector from '@/components/header/HeaderLanguageSelector/HeaderLanguageSelector.vue'
-import HeaderLocalIndicator from '@/components/header/HeaderLocalIndicator/HeaderLocalIndicator.vue'
-import HeaderThemeToggle from '@/components/header/HeaderThemeToggle/HeaderThemeToggle.vue'
-import HeaderWorkspaceTrigger from '@/components/header/HeaderWorkspaceTrigger/HeaderWorkspaceTrigger.vue'
 import { HEADER_EVENTS } from '@/features/header/header-config'
 import { useHeaderSettingsTranslations } from '@/features/header/use-header-settings-translations'
 
+import HeaderLanguageSelector from './components/HeaderLanguageSelector/HeaderLanguageSelector.vue'
+import HeaderLocalIndicator from './components/HeaderLocalIndicator/HeaderLocalIndicator.vue'
+import HeaderThemeToggle from './components/HeaderThemeToggle/HeaderThemeToggle.vue'
+import HeaderWorkspaceTrigger from './components/HeaderWorkspaceTrigger/HeaderWorkspaceTrigger.vue'
 import styles from './HeaderSettings.module.scss'
 
 defineProps<{ stacked?: boolean }>()
