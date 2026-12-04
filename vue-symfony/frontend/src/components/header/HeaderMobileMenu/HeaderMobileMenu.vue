@@ -7,12 +7,11 @@ import {
   MOBILE_MENU_ID,
   NAVIGATION_ORIENTATION,
 } from '@/features/header/header-config'
-import { useHeaderTranslations } from '@/features/header/use-header-translations'
 
-import { useMobileMenu } from './header-mobile-menu.functions'
+import { useHeaderMobileMenuTranslations, useMobileMenu } from './header-mobile-menu.functions'
 import styles from './HeaderMobileMenu.module.scss'
 
-const translations = useHeaderTranslations()
+const translations = useHeaderMobileMenuTranslations()
 const { panel, isOpen, toggleMenu, closeMenu, openWorkspace } = useMobileMenu()
 </script>
 

@@ -6,9 +6,9 @@ import {
   NAVIGATION_ORIENTATION,
   type NavigationOrientation,
 } from '@/features/header/header-config'
-import { useHeaderNavigationTranslations } from '@/features/header/use-header-navigation-translations'
 
 import HeaderNavigationItem from './components/HeaderNavigationItem/HeaderNavigationItem.vue'
+import { useHeaderNavigationTranslations } from './header-navigation.functions'
 import styles from './HeaderNavigation.module.scss'
 
 const props = withDefaults(defineProps<{ orientation?: NavigationOrientation }>(), {

@@ -22,7 +22,7 @@ const number = computed(() => String(props.item.order).padStart(2, '0'))
     :class="[styles.header_navigation_item, vertical && styles.header_navigation_item__vertical]"
     @click="$emit(HEADER_EVENTS.navigate)"
   >
-    <span :class="styles.header_navigation_number">
+    <span :class="styles.header_navigation_number" aria-hidden="true">
       {{ number }}
     </span>
 

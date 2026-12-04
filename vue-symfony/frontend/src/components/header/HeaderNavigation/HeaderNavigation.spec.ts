@@ -54,6 +54,9 @@ describe('HeaderNavigation', () => {
     })
 
     expect(wrapper.findAll('a').map((link) => link.text())).toEqual(['01 Chat', '02 Knowledge'])
+    expect(
+      wrapper.findAll('a > span[aria-hidden="true"]').map((number) => number.text()),
+    ).toEqual(['01', '02'])
 
     i18n.global.locale.value = 'de'
     await nextTick()

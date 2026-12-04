@@ -1,8 +1,13 @@
+:global(html:has(.workspace-modal[open])) {
+  overflow: hidden;
+}
+
 .workspace-modal {
   width: min(560px, calc(100% - 32px));
   max-height: calc(100dvh - 48px);
   padding: 0;
   overflow: auto;
+  overscroll-behavior: contain;
 
   border: 1px solid var(--line-strong);
   background: var(--paper);

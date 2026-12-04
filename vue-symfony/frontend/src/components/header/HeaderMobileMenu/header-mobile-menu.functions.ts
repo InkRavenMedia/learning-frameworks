@@ -1,8 +1,19 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 
-import { MOBILE_MENU_ID } from '@/features/header/header-config'
+import { HEADER_TRANSLATION, MOBILE_MENU_ID } from '@/features/header/header-config'
+import { useTranslations } from '@/i18n/use-translations'
 import { MODAL_NAME, useModalStore } from '@/stores/modals'
+
+export function useHeaderMobileMenuTranslations() {
+  const { translate } = useTranslations()
+
+  return computed(() => ({
+    openMenu: translate(HEADER_TRANSLATION.openMenu),
+    mobileMenu: translate(HEADER_TRANSLATION.mobileMenu),
+    closeMenu: translate(HEADER_TRANSLATION.closeMenu),
+  }))
+}
 
 export function useMobileMenu() {
   const panel = ref<HTMLElement | null>(null)

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { HEADER_EVENTS } from '@/features/header/header-config'
-import { useHeaderSettingsTranslations } from '@/features/header/use-header-settings-translations'
 
 import HeaderLanguageSelector from './components/HeaderLanguageSelector/HeaderLanguageSelector.vue'
 import HeaderLocalIndicator from './components/HeaderLocalIndicator/HeaderLocalIndicator.vue'
 import HeaderThemeToggle from './components/HeaderThemeToggle/HeaderThemeToggle.vue'
 import HeaderWorkspaceTrigger from './components/HeaderWorkspaceTrigger/HeaderWorkspaceTrigger.vue'
+import { useHeaderSettingsTranslations } from './header-settings.functions'
 import styles from './HeaderSettings.module.scss'
 
 defineProps<{ stacked?: boolean }>()
@@ -21,12 +21,11 @@ const translations = useHeaderSettingsTranslations()
     :aria-label="stacked ? translations.preferences : undefined"
   >
     <h2 v-if="stacked" :class="styles.header_settings__heading">{{ translations.preferences }}</h2>
-    <HeaderLocalIndicator :class="styles.header_settings__status" :label="translations.localOnly" />
+    <HeaderLocalIndicator :class="styles.header_settings__status" />
 
     <div :class="styles.header_settings__setting">
       <span v-if="stacked">{{ translations.workspace }}</span>
       <HeaderWorkspaceTrigger
-        :label="translations.workspaceSettings"
         @[HEADER_EVENTS.openWorkspaceSettings]="emit(HEADER_EVENTS.openWorkspaceSettings)"
       />
     </div>
@@ -38,11 +37,7 @@ const translations = useHeaderSettingsTranslations()
 
     <div :class="styles.header_settings__setting">
       <span v-if="stacked">{{ translations.darkMode }}</span>
-      <HeaderThemeToggle
-        :label="translations.darkMode"
-        :switch-to-light-label="translations.switchToLight"
-        :switch-to-dark-label="translations.switchToDark"
-      />
+      <HeaderThemeToggle />
     </div>
   </component>
 </template>
