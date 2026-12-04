@@ -2,7 +2,7 @@
 import { computed, useId } from 'vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useMcpTranslations } from '@/features/mcp/use-mcp-translations'
 import { MAX_TOOL_ARGUMENT_TEXT_LENGTH } from '@/features/workspace/workspace-config'
 import type { WorkspaceTool, WorkspaceToolTestOutcome } from '@/features/workspace/workspace-types'

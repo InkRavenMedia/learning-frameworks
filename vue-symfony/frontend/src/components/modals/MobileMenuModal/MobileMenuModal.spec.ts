@@ -7,6 +7,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 import ModalHost from '../ModalHost/ModalHost.vue'
 import WorkspaceModal from '../WorkspaceModal/WorkspaceModal.vue'
+import indicatorStyles from '@/components/header/HeaderLocalIndicator/HeaderLocalIndicator.module.scss'
 import navigationStyles from '@/components/header/HeaderNavigation/HeaderNavigation.module.scss'
 import { HEADER_TRANSLATION, MOBILE_MENU_ID } from '@/features/header/header-config'
 import { initializeTheme } from '@/features/theme/use-theme'
@@ -98,7 +99,7 @@ describe('MobileMenuModal', () => {
     )
     const preferences = dialog.querySelector('section[aria-label="Preferences"]')!
     const controls = preferences.querySelectorAll(
-      '.header-local-indicator, [aria-label="Open workspace settings"], [role="combobox"], [role="switch"]',
+      `.${indicatorStyles.header_local_indicator}, [aria-label="Open workspace settings"], [role="combobox"], [role="switch"]`,
     )
     expect(
       Array.from(controls, (control) => control.getAttribute('aria-label') ?? control.textContent),

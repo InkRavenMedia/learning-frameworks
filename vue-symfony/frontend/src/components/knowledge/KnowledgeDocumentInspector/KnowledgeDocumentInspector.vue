@@ -3,7 +3,7 @@ import { computed, ref, useId } from 'vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import BaseDialog from '@/components/generic/BaseDialog/BaseDialog.vue'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { formatKnowledgeSize } from '@/features/knowledge/knowledge-document-rows'
 import { useKnowledgeLibraryTranslations } from '@/features/knowledge/use-knowledge-library-translations'
 import type {

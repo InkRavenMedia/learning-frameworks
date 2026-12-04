@@ -26,8 +26,6 @@ const number = computed(() => String(props.item.order).padStart(2, '0'))
       {{ number }}
     </span>
 
-    <span :class="styles.header_navigation_label">
-      {{ item.label }}
-    </span>
+    {{ item.label }}
   </RouterLink>
 </template>

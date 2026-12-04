@@ -1,9 +1,17 @@
 <script setup lang="ts">
-import { ref, type ButtonHTMLAttributes } from 'vue'
+import { computed, ref, type ButtonHTMLAttributes } from 'vue'
 
-import type { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from './button-config'
+import styles from './BaseButton.module.scss'
 
-withDefaults(
+const variantStyles = {
+  [ButtonVariant.Primary]: styles.base_button__primary,
+  [ButtonVariant.Secondary]: styles.base_button__secondary,
+  [ButtonVariant.Danger]: styles.base_button__danger,
+  [ButtonVariant.Icon]: styles.base_button__icon,
+}
+
+const props = withDefaults(
   defineProps<{
     variant?: ButtonVariant
     type?: ButtonHTMLAttributes['type']
@@ -14,6 +22,12 @@ withDefaults(
 )
 
 const button = ref<HTMLButtonElement | null>(null)
+const variantClasses = computed(() => {
+  if (props.variant) {
+    return [styles.base_button, variantStyles[props.variant]]
+  }
+  return undefined
+})
 
 function focus() {
   button.value?.focus()
@@ -26,12 +40,10 @@ defineExpose({ focus })
   <button
     ref="button"
     :type="type"
-    :class="variant ? ['base-button', `base-button--${variant}`] : undefined"
+    :class="variantClasses"
     :disabled="disabled"
     @click="action"
   >
     <slot />
   </button>
 </template>
-
-<style scoped lang="scss" src="./BaseButton.scss"></style>

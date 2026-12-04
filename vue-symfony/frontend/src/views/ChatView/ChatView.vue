@@ -8,7 +8,7 @@ import BaseDialog from '@/components/generic/BaseDialog/BaseDialog.vue'
 import ChatMain from '@/components/chat/ChatMain/ChatMain.vue'
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import { useChatViewTranslations } from '@/features/chat/composables/translations/use-chat-view-translations'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useWorkspaceConversations } from '@/features/workspace/use-workspace-conversations'
 import {
   MAX_CONVERSATIONS,

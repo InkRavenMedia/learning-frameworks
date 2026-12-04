@@ -1,4 +1,4 @@
-.base-button {
+.base_button {
   min-height: 42px;
   display: inline-flex;
   align-items: center;
@@ -13,7 +13,7 @@
     color var(--motion),
     border-color var(--motion);
 
-  :deep(svg) {
+  svg {
     flex-shrink: 0;
   }
 
@@ -26,7 +26,7 @@
     opacity: 0.5;
   }
 
-  &--primary {
+  &__primary {
     border: 1px solid var(--primary-bg);
     background: var(--primary-bg);
     color: var(--primary-text);
@@ -37,7 +37,7 @@
     }
   }
 
-  &--secondary {
+  &__secondary {
     border: 1px solid var(--line);
     background: transparent;
 
@@ -47,7 +47,7 @@
     }
   }
 
-  &--danger {
+  &__danger {
     border: 1px solid var(--danger);
     background: var(--danger-button-bg);
     color: var(--danger-button-text);
@@ -58,7 +58,7 @@
     }
   }
 
-  &--icon {
+  &__icon {
     --base-button-icon-size: 1.375rem;
 
     width: 34px;
@@ -70,7 +70,7 @@
     padding: 0;
     transition: background var(--motion);
 
-    :deep(svg) {
+    svg {
       width: var(--base-button-icon-size);
       height: var(--base-button-icon-size);
     }

@@ -1,8 +1,8 @@
-:global(html:has(.base-dialog[open])) {
+html:has(.base_dialog[open]) {
   overflow: hidden;
 }
 
-.base-dialog {
+.base_dialog {
   width: min(calc(100% - 32px), 540px);
   max-height: calc(100dvh - 32px);
   padding: 20px;
@@ -13,7 +13,7 @@
   overflow-wrap: anywhere;
   overscroll-behavior: contain;
 
-  &--wide {
+  &__wide {
     width: min(calc(100% - 32px), 860px);
   }
 

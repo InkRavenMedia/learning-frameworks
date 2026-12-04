@@ -3,7 +3,7 @@ import { ref, useId } from 'vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import BaseDialog from '@/components/generic/BaseDialog/BaseDialog.vue'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useKnowledgeLibraryTranslations } from '@/features/knowledge/use-knowledge-library-translations'
 
 defineProps<{ busy: boolean; error: string }>()

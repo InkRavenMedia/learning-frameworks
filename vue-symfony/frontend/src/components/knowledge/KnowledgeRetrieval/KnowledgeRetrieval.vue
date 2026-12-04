@@ -4,7 +4,7 @@ import { computed, nextTick, shallowRef, useId } from 'vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import WorkspaceRunDialog from '@/components/workspace/WorkspaceRunDialog/WorkspaceRunDialog.vue'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useKnowledgeLibraryTranslations } from '@/features/knowledge/use-knowledge-library-translations'
 import { useKnowledgeRetrieval } from '@/features/knowledge/use-knowledge-retrieval'
 import type { WorkspaceSource } from '@/features/workspace/workspace-types'

@@ -1,12 +1,12 @@
-.header-settings {
+.header_settings {
   display: flex;
   align-items: center;
   gap: 18px;
 
-  &--stacked {
+  &__stacked {
     display: block;
 
-    .header-settings__setting {
+    .header_settings__setting {
       min-height: 64px;
       display: flex;
       align-items: center;
@@ -31,7 +31,7 @@
     text-transform: uppercase;
   }
 
-  &--stacked &__status {
+  &__stacked &__status {
     margin-bottom: 14px;
   }
 }

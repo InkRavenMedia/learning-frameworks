@@ -4,7 +4,7 @@ import { ref, watchEffect } from 'vue'
 
 import WorkspaceModalBody from './components/WorkspaceModalBody/WorkspaceModalBody.vue'
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useWorkspaceModalTranslations } from '@/features/workspace/use-workspace-modal-translations'
 import { MODAL_EVENTS } from '@/stores/modals'
 

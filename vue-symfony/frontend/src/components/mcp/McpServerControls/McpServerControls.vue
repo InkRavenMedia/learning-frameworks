@@ -2,7 +2,7 @@
 import { Cable } from '@lucide/vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useMcpTranslations } from '@/features/mcp/use-mcp-translations'
 
 defineProps<{ connected: boolean; busy: boolean }>()

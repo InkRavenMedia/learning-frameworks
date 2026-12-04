@@ -8,7 +8,7 @@ import KnowledgePasteDialog from '@/components/knowledge/KnowledgePasteDialog/Kn
 import KnowledgeRetrieval from '@/components/knowledge/KnowledgeRetrieval/KnowledgeRetrieval.vue'
 import KnowledgeTabs from '@/components/knowledge/KnowledgeTabs/KnowledgeTabs.vue'
 import PageHeader from '@/components/layout/PageHeader/PageHeader.vue'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useKnowledgeLibraryTranslations } from '@/features/knowledge/use-knowledge-library-translations'
 import { useKnowledgeViewActions } from '@/features/knowledge/use-knowledge-view-actions'
 import { useWorkspaceStore } from '@/stores/workspace'

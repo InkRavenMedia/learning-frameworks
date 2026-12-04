@@ -4,6 +4,7 @@ import { Languages } from '@lucide/vue'
 import BaseSelect from '@/components/generic/BaseSelect/BaseSelect.vue'
 
 import { useHeaderLanguageSelector } from './header-language-selector.functions'
+import styles from './HeaderLanguageSelector.module.scss'
 
 const { selectedLocale, translations } = useHeaderLanguageSelector()
 </script>
@@ -11,11 +12,9 @@ const { selectedLocale, translations } = useHeaderLanguageSelector()
 <template>
   <BaseSelect
     v-model="selectedLocale"
-    class="header-language-selector"
+    :class="styles.header_language_selector"
     :options="translations.options"
     :label="translations.label"
     :icon="Languages"
   />
 </template>
-
-<style scoped lang="scss" src="./HeaderLanguageSelector.scss"></style>

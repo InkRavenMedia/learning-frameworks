@@ -2,7 +2,9 @@
 import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
+
+import styles from './BaseDialog.module.scss'
 
 defineProps<{ title: string; closeLabel: string; id?: string; wide?: boolean }>()
 const emit = defineEmits<{ close: [] }>()
@@ -17,12 +19,11 @@ onBeforeUnmount(() => dialog.value?.close())
     <dialog
       :id="id"
       ref="dialog"
-      class="base-dialog"
-      :class="{ 'base-dialog--wide': wide }"
+      :class="[styles.base_dialog, wide && styles.base_dialog__wide]"
       :aria-label="title"
       @cancel.prevent="emit('close')"
     >
-      <header class="base-dialog__heading">
+      <header :class="styles.base_dialog__heading">
         <h2>{{ title }}</h2>
         <BaseButton :variant="ButtonVariant.Secondary" :action="() => emit('close')">
           {{ closeLabel }}
@@ -33,5 +34,3 @@ onBeforeUnmount(() => dialog.value?.close())
     </dialog>
   </Teleport>
 </template>
-
-<style scoped lang="scss" src="./BaseDialog.scss"></style>

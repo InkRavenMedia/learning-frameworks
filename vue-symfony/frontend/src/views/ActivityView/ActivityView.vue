@@ -13,7 +13,7 @@ import {
   type ActivityOperationFilter,
   type ActivityOutcomeFilter,
 } from '@/features/activity/activity-history'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useWorkspaceRunTranslations } from '@/features/workspace/use-workspace-run-translations'
 import { MAX_ACTIVITY_RUNS } from '@/features/workspace/workspace-config'
 import { useWorkspaceStore } from '@/stores/workspace'

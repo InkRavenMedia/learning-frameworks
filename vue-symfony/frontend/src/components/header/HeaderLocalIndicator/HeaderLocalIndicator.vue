@@ -1,12 +1,12 @@
 <script setup lang="ts">
+import styles from './HeaderLocalIndicator.module.scss'
+
 defineProps<{ label: string }>()
 </script>
 
 <template>
-  <div class="header-local-indicator">
-    <span class="header-local-indicator__dot" aria-hidden="true"></span>
+  <div :class="styles.header_local_indicator">
+    <span :class="styles.header_local_indicator__dot" aria-hidden="true"></span>
     <span>{{ label }}</span>
   </div>
 </template>
-
-<style scoped lang="scss" src="./HeaderLocalIndicator.scss"></style>

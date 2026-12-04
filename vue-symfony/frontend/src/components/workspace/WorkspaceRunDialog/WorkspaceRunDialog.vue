@@ -3,7 +3,7 @@ import { computed, ref } from 'vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
 import BaseDialog from '@/components/generic/BaseDialog/BaseDialog.vue'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useWorkspaceRunTranslations } from '@/features/workspace/use-workspace-run-translations'
 import type { WorkspaceRun } from '@/features/workspace/workspace-types'
 import { useTranslations } from '@/i18n/use-translations'

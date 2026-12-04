@@ -3,7 +3,7 @@ import { Plus, Upload } from '@lucide/vue'
 import { ref, useTemplateRef } from 'vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useKnowledgeLibraryTranslations } from '@/features/knowledge/use-knowledge-library-translations'
 
 const props = defineProps<{ busy: boolean; dropzone?: boolean }>()

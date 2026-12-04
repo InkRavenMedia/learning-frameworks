@@ -3,7 +3,7 @@ import { Download, RefreshCw, Upload } from '@lucide/vue'
 import { ref, watch } from 'vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
-import { ButtonVariant } from '@/features/generic/button-config'
+import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useWorkspaceControls } from '@/features/workspace/use-workspace-controls'
 import { WORKSPACE_STORAGE_STATUS } from '@/features/workspace/workspace-config'
 

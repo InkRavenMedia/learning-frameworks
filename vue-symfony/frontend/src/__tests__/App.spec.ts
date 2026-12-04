@@ -8,6 +8,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 import { displayName, version } from '@/package.json'
 import App from '../App.vue'
+import indicatorStyles from '@/components/header/HeaderLocalIndicator/HeaderLocalIndicator.module.scss'
 import logoStyles from '@/components/header/HeaderLogo/HeaderLogo.module.scss'
 import ChatView from '@/views/ChatView/ChatView.vue'
 import KnowledgeView from '@/views/KnowledgeView/KnowledgeView.vue'
@@ -58,7 +59,7 @@ describe('App', () => {
       const logo = wrapper.get(`.${logoStyles.header_logo}`)
       expect(logo.text()).toBe(displayName.replace(' ', '/'))
       expect(logo.attributes('aria-label')).toBe(`${displayName} home`)
-      expect(wrapper.find('.header-local-indicator').text()).toBe('LOCAL ONLY')
+      expect(wrapper.get(`.${indicatorStyles.header_local_indicator}`).text()).toBe('LOCAL ONLY')
       expect(wrapper.find('[aria-label="Open workspace settings"]').exists()).toBe(true)
       expect(wrapper.find('[aria-label="Open navigation menu"]').exists()).toBe(true)
       const footer = wrapper.get('main.app-content + footer')
