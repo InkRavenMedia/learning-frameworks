@@ -29,16 +29,12 @@
   }
 
   @media (max-width: 1280px) {
-    &__local_indicator {
-      display: none;
-    }
-
     &__mobile_trigger {
       display: block;
     }
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 1150px) {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 0;
     padding-inline: 20px;
@@ -62,7 +58,11 @@
 
   @media (max-width: 460px) {
     &__controls {
+      grid-row: 3;
+      grid-column: 1 / -1;
+      justify-self: start;
       gap: 8px;
+      margin-block: 4px 10px;
     }
   }
 }

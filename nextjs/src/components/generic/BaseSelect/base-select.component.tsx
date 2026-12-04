@@ -1,5 +1,7 @@
 import { Check, ChevronDown } from "lucide-react";
 
+import BaseButton from "@/components/generic/BaseButton/base-button.component";
+
 import { type BaseSelectProps, useBaseSelect } from "./base-select.functions";
 import styles from "./BaseSelect.module.scss";
 
@@ -21,9 +23,8 @@ export default function BaseSelect<Value extends string>({
       {...baseSelect.elements.root}
       className={className ? `${styles.base_select} ${className}` : styles.base_select}
     >
-      <button
+      <BaseButton
         {...baseSelect.elements.trigger}
-        type="button"
         role="combobox"
         className={styles.base_select__trigger}
         aria-label={label}
@@ -47,7 +48,7 @@ export default function BaseSelect<Value extends string>({
           {dropdown.selectedOption?.label}
         </span>
         <ChevronDown className={styles.base_select__chevron} aria-hidden="true" />
-      </button>
+      </BaseButton>
 
       {isOpen && (
         <ul
