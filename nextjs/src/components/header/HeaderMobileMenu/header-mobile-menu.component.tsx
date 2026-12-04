@@ -27,14 +27,16 @@ export default function HeaderMobileMenu() {
         aria-label={mobileMenuLabel}
         hidden={!menu.isOpen}
       >
-        <div className={styles.mobile_menu__body}>
-          <HeaderNavigation vertical onNavigate={menu.close} />
-          <HeaderSettings
-            className={styles.mobile_menu__settings}
-            stacked
-            onBeforeOpenWorkspace={menu.close}
-          />
-        </div>
+        {menu.isOpen && (
+          <div className={styles.mobile_menu__body}>
+            <HeaderNavigation vertical onNavigate={menu.close} />
+            <HeaderSettings
+              className={styles.mobile_menu__settings}
+              stacked
+              onBeforeOpenWorkspace={menu.close}
+            />
+          </div>
+        )}
       </section>
     </>
   );
