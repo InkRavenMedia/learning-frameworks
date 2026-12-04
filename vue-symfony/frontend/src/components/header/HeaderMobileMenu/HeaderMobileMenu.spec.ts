@@ -16,27 +16,11 @@ import en from '@/i18n/messages/en'
 import de from '@/i18n/messages/de'
 import { MODAL_NAME, useModalStore } from '@/stores/modals'
 
-const originalShowModal = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'showModal')
-const originalClose = Object.getOwnPropertyDescriptor(HTMLDialogElement.prototype, 'close')
 const originalOverflow = document.body.style.overflow
 const originalLanguage = document.documentElement.lang
 const mounted: { unmount: () => void }[] = []
 
 beforeEach(() => {
-  // JSDOM has dialog elements but does not implement these browser methods.
-  Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
-    configurable: true,
-    value(this: HTMLDialogElement) {
-      this.open = true
-    },
-  })
-  Object.defineProperty(HTMLDialogElement.prototype, 'close', {
-    configurable: true,
-    value(this: HTMLDialogElement) {
-      this.open = false
-      this.dispatchEvent(new Event('close'))
-    },
-  })
   localStorage.clear()
   initializeTheme()
   document.body.style.overflow = 'auto'
@@ -44,11 +28,6 @@ beforeEach(() => {
 
 afterEach(() => {
   mounted.splice(0).forEach((wrapper) => wrapper.unmount())
-  if (originalShowModal)
-    Object.defineProperty(HTMLDialogElement.prototype, 'showModal', originalShowModal)
-  else Reflect.deleteProperty(HTMLDialogElement.prototype, 'showModal')
-  if (originalClose) Object.defineProperty(HTMLDialogElement.prototype, 'close', originalClose)
-  else Reflect.deleteProperty(HTMLDialogElement.prototype, 'close')
   document.body.innerHTML = ''
   document.body.style.overflow = originalOverflow
   document.documentElement.lang = originalLanguage
@@ -86,23 +65,26 @@ async function openMenu() {
   )
   mounted.push(wrapper)
   const modals = useModalStore(pinia)
-  const trigger = wrapper.get('[aria-label="Open navigation menu"]')
+  const trigger = wrapper.get<HTMLButtonElement>('[aria-label="Open navigation menu"]')
   await trigger.trigger('click')
-  const dialog = document.querySelector<HTMLDialogElement>(`#${MOBILE_MENU_ID}`)!
-  return { wrapper, modals, router, i18n, dialog, trigger }
+  const panel = wrapper.get<HTMLElement>(`#${MOBILE_MENU_ID}`).element
+  return { wrapper, modals, router, i18n, panel, trigger }
 }
 
 describe('HeaderMobileMenu', () => {
-  it('opens from the header trigger, locks scrolling, and closes on cancellation', async () => {
-    const { dialog, modals, trigger } = await openMenu()
-    expect(dialog.open).toBe(true)
+  it('opens below the original header and returns focus to the trigger on Escape', async () => {
+    const { panel, modals, trigger } = await openMenu()
+    expect(panel.hidden).toBe(false)
     expect(trigger.attributes('aria-expanded')).toBe('true')
-    expect(dialog.getAttribute('aria-label')).toBe('Navigation menu')
+    expect(trigger.attributes('aria-label')).toBe('Close navigation menu')
+    expect(trigger.attributes('aria-controls')).toBe(panel.id)
+    expect(panel.closest('header')?.querySelectorAll('img')).toHaveLength(1)
+    expect(panel.getAttribute('aria-label')).toBe('Navigation menu')
     expect(document.body.style.overflow).toBe('hidden')
-    expect(dialog.querySelector('nav')?.className.split(' ')).toContain(
+    expect(panel.querySelector('nav')?.className.split(' ')).toContain(
       navigationStyles.header_navigation__vertical,
     )
-    const preferences = dialog.querySelector('section[aria-label="Preferences"]')!
+    const preferences = panel.querySelector('section[aria-label="Preferences"]')!
     const controls = preferences.querySelectorAll(
       `.${indicatorStyles.header_local_indicator}, [aria-label="Open workspace settings"], [role="combobox"], [role="switch"]`,
     )
@@ -110,64 +92,71 @@ describe('HeaderMobileMenu', () => {
       Array.from(controls, (control) => control.getAttribute('aria-label') ?? control.textContent),
     ).toEqual(['LOCAL ONLY', 'Open workspace settings', 'Language', 'Dark mode'])
 
-    const cancel = new Event('cancel', { cancelable: true })
-    dialog.dispatchEvent(cancel)
+    await trigger.trigger('click')
+    expect(panel.hidden).toBe(true)
+    expect(modals.activeModal).toBeNull()
+    await trigger.trigger('click')
+    expect(panel.hidden).toBe(false)
+
+    const escape = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })
+    panel.querySelector('a')?.dispatchEvent(escape)
     await nextTick()
 
-    expect(cancel.defaultPrevented).toBe(true)
+    expect(escape.defaultPrevented).toBe(true)
     expect(modals.activeModal).toBeNull()
-    expect(dialog.open).toBe(false)
+    expect(panel.hidden).toBe(true)
     expect(trigger.attributes('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(trigger.element)
     expect(document.body.style.overflow).toBe('auto')
   })
 
   it.each(['/chat', '/knowledge'])(
     'closes when selecting %s, including the current page',
     async (path) => {
-      const { dialog, modals, router } = await openMenu()
-      dialog.querySelector<HTMLAnchorElement>(`nav a[href="${path}"]`)!.click()
+      const { panel, modals, router } = await openMenu()
+      panel.querySelector<HTMLAnchorElement>(`nav a[href="${path}"]`)!.click()
       await flushPromises()
 
       expect(router.currentRoute.value.path).toBe(path)
       expect(modals.activeModal).toBeNull()
-      expect(dialog.open).toBe(false)
+      expect(panel.hidden).toBe(true)
       expect(document.body.style.overflow).toBe('auto')
     },
   )
 
   it('keeps the menu open while changing language and theme', async () => {
-    const { dialog, modals, i18n } = await openMenu()
-    dialog.querySelector<HTMLButtonElement>('[role="combobox"]')!.click()
+    const { panel, modals, i18n } = await openMenu()
+    panel.querySelector<HTMLButtonElement>('[role="combobox"]')!.click()
     await nextTick()
-    dialog.querySelector<HTMLElement>('[role="option"][lang="de"]')!.click()
+    panel.querySelector<HTMLElement>('[role="option"][lang="de"]')!.click()
     await nextTick()
 
     expect(i18n.global.locale.value).toBe('de')
-    expect(dialog.getAttribute('aria-label')).toBe('Navigationsmenü')
-    expect(dialog.querySelector('nav')?.textContent).toContain('Wissen')
+    expect(panel.getAttribute('aria-label')).toBe('Navigationsmenü')
+    expect(panel.querySelector('nav')?.textContent).toContain('Wissen')
 
-    dialog.querySelector<HTMLButtonElement>('[role="switch"]')!.click()
+    panel.querySelector<HTMLButtonElement>('[role="switch"]')!.click()
     await nextTick()
     expect(document.documentElement.dataset.theme).toBe('light')
     expect(modals.activeModal).toBe(MODAL_NAME.mobileMenu)
-    expect(dialog.open).toBe(true)
+    expect(panel.hidden).toBe(false)
   })
 
   it('closes the menu before handing over to the workspace modal', async () => {
-    const { dialog, modals, wrapper } = await openMenu()
-    dialog.querySelector<HTMLButtonElement>('[aria-label="Open workspace settings"]')!.click()
+    const { panel, modals, wrapper } = await openMenu()
+    panel.querySelector<HTMLButtonElement>('[aria-label="Open workspace settings"]')!.click()
     await flushPromises()
 
-    expect(dialog.open).toBe(false)
+    expect(panel.hidden).toBe(true)
     expect(document.body.style.overflow).toBe('auto')
     expect(modals.activeModal).toBe(MODAL_NAME.workspace)
     expect(wrapper.getComponent(WorkspaceModal).props('open')).toBe(true)
   })
 
   it('closes on resize when CSS has hidden the mobile trigger', async () => {
-    const { modals, wrapper } = await openMenu()
+    const { modals, wrapper, trigger } = await openMenu()
     const header = wrapper.get('header')
-    header.get<HTMLButtonElement>('[aria-label="Open navigation menu"]').element.style.display = 'none'
+    trigger.element.style.display = 'none'
     window.dispatchEvent(new Event('resize'))
     await nextTick()
 

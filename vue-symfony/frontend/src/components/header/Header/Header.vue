@@ -15,7 +15,7 @@ const translations = useHeaderTranslations()
 
 <template>
   <header :class="styles.header">
-    <HeaderLogo :label="translations.home" />
+    <HeaderLogo :label="translations.home" @click="modals.close(MODAL_NAME.mobileMenu)" />
     <div :class="styles.header__desktop">
       <HeaderNavigation />
       <HeaderSettings

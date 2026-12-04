@@ -1,5 +1,5 @@
 .header {
-  height: 80px;
+  height: var(--header-height);
 
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);

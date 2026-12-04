@@ -2,6 +2,7 @@ import { computed, ref, shallowRef, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
 import type { WorkspaceSearchRequest, WorkspaceSource } from '@/features/workspace/workspace-types'
+import { ROUTE_NAME } from '@/router/route-names'
 import type { WorkspaceStore } from '@/stores/workspace'
 
 export function useKnowledgeRetrieval(workspace: WorkspaceStore) {
@@ -52,7 +53,7 @@ export function useKnowledgeRetrieval(workspace: WorkspaceStore) {
       error.value = 'DRAFT_LIMIT'
       return
     }
-    await router.push({ name: 'chat' })
+    await router.push({ name: ROUTE_NAME.chat })
   }
 
   return { askInChat, error, limit, pending, query, readyDocuments, response, run, scope, search }

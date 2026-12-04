@@ -7,6 +7,7 @@ import McpToolInspector from '@/components/mcp/McpToolInspector/McpToolInspector
 import McpToolList from '@/components/mcp/McpToolList/McpToolList.vue'
 import { useMcpToolTester } from '@/features/mcp/use-mcp-tool-tester'
 import { useMcpTranslations } from '@/features/mcp/use-mcp-translations'
+import { ROUTE_NAME } from '@/router/route-names'
 import { useWorkspaceStore } from '@/stores/workspace'
 
 const workspace = useWorkspaceStore()
@@ -32,7 +33,7 @@ const {
       :description="translations.intro"
     >
       <template #trailing>
-        <RouterLink class="mcp-tools-view__chat-link" :to="{ name: 'chat' }">
+        <RouterLink class="mcp-tools-view__chat-link" :to="{ name: ROUTE_NAME.chat }">
           {{ translations.openChat }}
           <ArrowUpRight aria-hidden="true" />
         </RouterLink>

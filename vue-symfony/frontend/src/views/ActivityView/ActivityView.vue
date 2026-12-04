@@ -16,6 +16,7 @@ import {
 import { ButtonVariant } from '@/components/generic/BaseButton/button-config'
 import { useWorkspaceRunTranslations } from '@/features/workspace/use-workspace-run-translations'
 import { MAX_ACTIVITY_RUNS } from '@/features/workspace/workspace-config'
+import { ROUTE_NAME } from '@/router/route-names'
 import { useWorkspaceStore } from '@/stores/workspace'
 
 const workspace = useWorkspaceStore()
@@ -85,7 +86,7 @@ function exportActivity() {
         <BaseButton v-if="hasRuns" :variant="ButtonVariant.Primary" :action="clearFilters">
           {{ translations.clearFilters }}
         </BaseButton>
-        <RouterLink v-else class="activity-view__start" :to="{ name: 'chat' }">
+        <RouterLink v-else class="activity-view__start" :to="{ name: ROUTE_NAME.chat }">
           {{ translations.start }}
           <ArrowUpRight class="activity-view__button-icon" aria-hidden="true" />
         </RouterLink>

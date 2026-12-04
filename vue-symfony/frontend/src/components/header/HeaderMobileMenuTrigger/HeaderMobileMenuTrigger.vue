@@ -1,27 +1,35 @@
 <script setup lang="ts">
-import { Menu } from '@lucide/vue'
+import { Menu, X } from '@lucide/vue'
+import { computed } from 'vue'
 
 import BaseButton from '@/components/generic/BaseButton/BaseButton.vue'
-import { MOBILE_MENU_ID } from '@/features/header/header-config'
 import { useHeaderTranslations } from '@/features/header/use-header-translations'
-import { MODAL_NAME, useModalStore } from '@/stores/modals'
 
 import styles from './HeaderMobileMenuTrigger.module.scss'
 
-const modals = useModalStore()
+const props = defineProps<{ menuId: string; isOpen: boolean }>()
+const emit = defineEmits<{ toggle: [] }>()
+
 const translations = useHeaderTranslations()
+const label = computed(() =>
+  props.isOpen ? translations.value.closeMenu : translations.value.openMenu,
+)
 </script>
 
 <template>
   <BaseButton
     :class="styles.header_mobile_menu_trigger"
-    :aria-label="translations.openMenu"
-    :title="translations.openMenu"
-    aria-haspopup="dialog"
-    :aria-expanded="modals.isMobileMenuOpen"
-    :aria-controls="MOBILE_MENU_ID"
-    :action="() => modals.open(MODAL_NAME.mobileMenu)"
+    :aria-label="label"
+    :title="label"
+    :aria-expanded="isOpen"
+    :aria-controls="menuId"
+    :action="() => emit('toggle')"
   >
-    <Menu :class="styles.header_mobile_menu_trigger__icon" aria-hidden="true" />
+    <X
+      v-if="isOpen"
+      :class="styles.header_mobile_menu_trigger__icon"
+      aria-hidden="true"
+    />
+    <Menu v-else :class="styles.header_mobile_menu_trigger__icon" aria-hidden="true" />
   </BaseButton>
 </template>

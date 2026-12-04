@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
+import { ROUTE_NAME } from '@/router/route-names'
 import { useWorkspaceStore } from '@/stores/workspace'
 
 import { useWorkspaceModalTranslations } from './use-workspace-modal-translations'
@@ -91,7 +92,7 @@ export function useWorkspaceControls() {
       cancelReplacement()
       feedback.value =
         action === 'restore' ? translations.value.restored : translations.value.resetDone
-      await router.push({ name: 'chat' })
+      await router.push({ name: ROUTE_NAME.chat })
     } catch (cause) {
       error.value = cause instanceof Error ? cause.message : translations.value.operationFailed
     } finally {

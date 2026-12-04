@@ -7,17 +7,19 @@ import KnowledgeView from '@/views/KnowledgeView/KnowledgeView.vue'
 import McpToolsView from '@/views/McpToolsView/McpToolsView.vue'
 import ChatView from '@/views/ChatView/ChatView.vue'
 
+import { ROUTE_NAME } from './route-names'
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
 
   routes: [
     {
       path: '/',
-      redirect: { name: 'chat' },
+      redirect: { name: ROUTE_NAME.chat },
     },
     {
       path: '/chat',
-      name: 'chat',
+      name: ROUTE_NAME.chat,
       component: ChatView,
       meta: {
         navigation: {

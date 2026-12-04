@@ -1,13 +1,14 @@
-import { nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 
 import { MOBILE_MENU_ID } from '@/features/header/header-config'
 import { MODAL_NAME, useModalStore } from '@/stores/modals'
 
 export function useMobileMenu() {
-  const dialog = ref<HTMLDialogElement | null>(null)
+  const panel = ref<HTMLElement | null>(null)
   const route = useRoute()
   const modals = useModalStore()
+  const isOpen = computed(() => modals.isMobileMenuOpen)
   let previousOverflow: string | null = null
 
   function unlockScroll() {
@@ -16,12 +17,22 @@ export function useMobileMenu() {
     previousOverflow = null
   }
 
-  function closeMenu() {
-    modals.close(MODAL_NAME.mobileMenu)
+  function getTrigger() {
+    return document.querySelector<HTMLButtonElement>(`[aria-controls="${MOBILE_MENU_ID}"]`)
   }
 
-  function onDialogClose() {
-    if (modals.isMobileMenuOpen && !dialog.value?.open) closeMenu()
+  function closeMenu() {
+    if (!isOpen.value) return
+    modals.close(MODAL_NAME.mobileMenu)
+    getTrigger()?.focus({ preventScroll: true })
+  }
+
+  function toggleMenu() {
+    if (isOpen.value) {
+      closeMenu()
+    } else {
+      modals.open(MODAL_NAME.mobileMenu)
+    }
   }
 
   async function openWorkspace() {
@@ -31,27 +42,28 @@ export function useMobileMenu() {
   }
 
   function onResize() {
-    if (!modals.isMobileMenuOpen) return
-    const trigger = document.querySelector<HTMLElement>(`[aria-controls="${MOBILE_MENU_ID}"]`)
+    if (!isOpen.value) return
+    const trigger = getTrigger()
     // Follow the header's CSS visibility so the breakpoint stays in one stylesheet.
     if (trigger?.getClientRects().length) return
     const logo = trigger?.closest('header')?.querySelector<HTMLAnchorElement>('a')
+    modals.close(MODAL_NAME.mobileMenu)
+    logo?.focus({ preventScroll: true })
+  }
+
+  function onKeydown(event: KeyboardEvent) {
+    if (!isOpen.value || event.key !== 'Escape' || event.defaultPrevented) return
+    event.preventDefault()
     closeMenu()
-    void nextTick(() => logo?.focus())
   }
 
   watchEffect(
     () => {
-      const element = dialog.value
-      if (!element) return
-
-      if (modals.isMobileMenuOpen && !element.open) {
+      if (isOpen.value && panel.value && previousOverflow === null) {
         previousOverflow = document.body.style.overflow
         document.body.style.overflow = 'hidden'
-        element.showModal()
-        element.scrollTop = 0
-      } else if (!modals.isMobileMenuOpen) {
-        if (element.open) element.close()
+        panel.value.scrollTop = 0
+      } else if (!isOpen.value) {
         unlockScroll()
       }
     },
@@ -60,17 +72,18 @@ export function useMobileMenu() {
 
   watch(
     () => route.fullPath,
-    () => {
-      if (modals.isMobileMenuOpen) closeMenu()
-    },
+    closeMenu,
   )
 
-  onMounted(() => window.addEventListener('resize', onResize))
+  onMounted(() => {
+    window.addEventListener('resize', onResize)
+    window.addEventListener('keydown', onKeydown)
+  })
   onBeforeUnmount(() => {
     window.removeEventListener('resize', onResize)
-    if (dialog.value?.open) dialog.value.close()
+    window.removeEventListener('keydown', onKeydown)
     unlockScroll()
   })
 
-  return { dialog, closeMenu, onDialogClose, openWorkspace }
+  return { panel, isOpen, toggleMenu, closeMenu, openWorkspace }
 }
