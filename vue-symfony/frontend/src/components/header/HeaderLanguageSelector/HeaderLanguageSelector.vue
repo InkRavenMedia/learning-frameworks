@@ -2,7 +2,8 @@
 import { Languages } from '@lucide/vue'
 
 import BaseSelect from '@/components/generic/BaseSelect/BaseSelect.vue'
-import { useHeaderLanguageSelector } from '@/features/header/use-header-language-selector'
+
+import { useHeaderLanguageSelector } from './header-language-selector.functions'
 
 const { selectedLocale, translations } = useHeaderLanguageSelector()
 </script>
@@ -13,11 +14,8 @@ const { selectedLocale, translations } = useHeaderLanguageSelector()
     class="header-language-selector"
     :options="translations.options"
     :label="translations.label"
-  >
-    <template #icon>
-      <Languages class="header-language-selector__icon" aria-hidden="true" />
-    </template>
-  </BaseSelect>
+    :icon="Languages"
+  />
 </template>
 
 <style scoped lang="scss" src="./HeaderLanguageSelector.scss"></style>

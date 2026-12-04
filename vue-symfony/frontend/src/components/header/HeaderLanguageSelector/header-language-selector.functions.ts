@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 
-import { HEADER_TRANSLATION, LANGUAGE_TRANSLATION } from './header-config'
+import { HEADER_TRANSLATION, LANGUAGE_TRANSLATION } from '@/features/header/header-config'
 import { SUPPORTED_LOCALES } from '@/i18n/locale'
 import { useTranslations } from '@/i18n/use-translations'
 

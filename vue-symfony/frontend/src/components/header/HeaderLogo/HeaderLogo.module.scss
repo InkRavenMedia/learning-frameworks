@@ -23,6 +23,11 @@
     place-items: center;
 
     background: var(--mint);
+
+    img {
+      width: 24px;
+      height: auto;
+    }
   }
 
   &__word {

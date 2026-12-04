@@ -2,6 +2,7 @@
 import { RouterLink } from 'vue-router'
 
 import { displayName } from '@/package.json'
+import headerLogo from '@/assets/images/header-logo.svg'
 
 import styles from './HeaderLogo.module.scss'
 
@@ -14,16 +15,7 @@ const brandSuffix = brandWords.join(' ')
 <template>
   <RouterLink :to="{ name: 'chat' }" :class="styles.header_logo" :aria-label="label">
     <span :class="styles.header_logo__symbol" aria-hidden="true">
-      <svg
-        width="24"
-        height="24"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.4"
-      >
-        <path d="M12 2v20M2 12h20M5 5l14 14M5 19 19 5" />
-      </svg>
+      <img :src="headerLogo" alt="" />
     </span>
 
     <span :class="styles.header_logo__word">

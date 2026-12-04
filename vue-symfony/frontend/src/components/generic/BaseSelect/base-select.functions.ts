@@ -1,9 +1,10 @@
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
-import type { Ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, useId, watch } from 'vue'
+import type { Component, Ref } from 'vue'
 
 export interface BaseSelectProps<Value extends string> {
   label: string
   options: readonly { value: Value; label: string; lang?: string }[]
+  icon?: Component
   disabled?: boolean
 }
 
@@ -39,6 +40,11 @@ export function useBaseSelect<Value extends string>(
   function close() {
     isOpen.value = false
     search = ''
+  }
+
+  function toggle() {
+    if (isOpen.value) close()
+    else open()
   }
 
   function select(index = activeIndex.value, restoreFocus = false) {
@@ -130,18 +136,17 @@ export function useBaseSelect<Value extends string>(
   onBeforeUnmount(() => document.removeEventListener('pointerdown', onPointerDown))
 
   return {
-    root,
-    trigger,
-    listbox,
-    listboxId,
-    isOpen,
-    activeIndex,
-    selectedOption,
-    highlight,
-    open,
-    close,
-    select,
-    onKeydown,
-    onBlur,
+    elements: { root, trigger, listbox },
+    dropdown: reactive({
+      listboxId,
+      isOpen,
+      activeIndex,
+      selectedOption,
+      highlight,
+      toggle,
+      select,
+      onKeydown,
+      onBlur,
+    }),
   }
 }

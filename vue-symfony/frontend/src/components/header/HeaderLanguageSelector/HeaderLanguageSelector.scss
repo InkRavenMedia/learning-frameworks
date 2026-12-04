@@ -3,11 +3,4 @@
   --base-select-font: var(--header-select-font, 11px var(--mono));
 
   min-width: 130px;
-
-  &__icon {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-    stroke-width: 1.5;
-  }
 }
