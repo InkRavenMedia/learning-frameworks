@@ -1,3 +1,5 @@
+import HeaderLanguageSelector from "@/components/header/HeaderLanguageSelector/header-language-selector.component";
+import HeaderLocalIndicator from "@/components/header/HeaderLocalIndicator/header-local-indicator.component";
 import HeaderLogo from "@/components/header/HeaderLogo/header-logo.component";
 import HeaderMobileMenuTrigger from "@/components/header/HeaderMobileMenuTrigger/header-mobile-menu-trigger.component";
 import HeaderNavigation from "@/components/header/HeaderNavigation/header-navigation.component";
@@ -14,8 +16,14 @@ export default function Header() {
       <div className={styles.header__desktop}>
         <HeaderNavigation label={navigationLabel} links={links} />
       </div>
-      <div className={styles.header__mobile_trigger}>
-        <HeaderMobileMenuTrigger />
+      <div className={styles.header__controls}>
+        <div className={styles.header__local_indicator}>
+          <HeaderLocalIndicator />
+        </div>
+        <HeaderLanguageSelector />
+        <div className={styles.header__mobile_trigger}>
+          <HeaderMobileMenuTrigger />
+        </div>
       </div>
     </header>
   );

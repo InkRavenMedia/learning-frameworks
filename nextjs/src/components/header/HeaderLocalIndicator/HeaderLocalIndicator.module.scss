@@ -1,0 +1,21 @@
+.local_indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  font: 10px var(--mono);
+  letter-spacing: 0.07em;
+  white-space: nowrap;
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+
+    // Center the dot against the visible capitals.
+    transform: translateY(-1.5px);
+
+    border-radius: 50%;
+    background: var(--success);
+  }
+}

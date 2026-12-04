@@ -1,0 +1,22 @@
+.selector {
+  --base-select-height: 37px;
+  --base-select-font: 11px var(--mono);
+  --base-select-min-width: 0;
+
+  width: 130px;
+
+  &__icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    stroke-width: 1.5;
+  }
+
+  @media (max-width: 460px) {
+    --base-select-height: 44px;
+    --base-select-gap: 6px;
+    --base-select-padding-inline: 8px;
+
+    width: 112px;
+  }
+}
