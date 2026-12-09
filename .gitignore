@@ -9,3 +9,7 @@
 
 # Generated Symfony configuration reference
 /vue-symfony/backend/config/reference.php
+
+# Generated ASP.NET Core build output
+/angular-aspnet-core/backend/bin/
+/angular-aspnet-core/backend/obj/
