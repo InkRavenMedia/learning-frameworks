@@ -13,3 +13,14 @@
 # Generated ASP.NET Core build output
 /angular-aspnet-core/backend/bin/
 /angular-aspnet-core/backend/obj/
+
+# Machine-local environment overrides
+.env.local
+.env.*.local
+
+# Local Django environment and generated files
+/svelte-django/backend/.venv/
+/svelte-django/backend/**/__pycache__/
+/svelte-django/backend/**/*.py[cod]
+/svelte-django/backend/db.sqlite3
+/svelte-django/backend/db.sqlite3-*
