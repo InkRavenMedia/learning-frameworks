@@ -16,6 +16,13 @@ export function useFooterTranslations() {
   return computed(() => ({
     demo: translate(FOOTER_TRANSLATION.demo),
     tagline: translate(FOOTER_TRANSLATION.tagline),
+  }))
+}
+
+export function useFooterStorageTranslations() {
+  const { translate } = useTranslations()
+
+  return computed(() => ({
     saved: translate(FOOTER_TRANSLATION.saved),
     session: translate(FOOTER_TRANSLATION.session),
     storageHint: translate(FOOTER_TRANSLATION.storageHint),
