@@ -6,8 +6,16 @@ export function useFooterTranslations() {
   return {
     demo: translate("demo"),
     tagline: translate("tagline"),
+  };
+}
+
+export function useFooterStorageTranslations() {
+  const translate = useTranslations("footer");
+
+  return {
     saved: translate("saved"),
     session: translate("session"),
     storageHint: translate("storageHint"),
+    storageUnavailable: translate("storageUnavailable"),
   };
 }

@@ -3,7 +3,8 @@ const footer = {
   tagline: "BUILT TO BE TAKEN APART.",
   saved: "Saved locally",
   session: "Session only",
-  storageHint: "Browser storage is best-effort. Export important work.",
+  storageHint: "The browser may clear locally saved data.",
+  storageUnavailable: "Browser storage is unavailable or the workspace could not be read.",
 };
 
 export default footer;
