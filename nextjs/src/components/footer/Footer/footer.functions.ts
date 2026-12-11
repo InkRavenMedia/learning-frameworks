@@ -1,11 +1,25 @@
 import { useTranslations } from "next-intl";
 
+import type { AppMode } from "@/api/app-info";
+
+export const MODE_UNAVAILABLE = "unavailable";
+
+export type FooterMode = AppMode | typeof MODE_UNAVAILABLE;
+
 export function useFooterTranslations() {
   const translate = useTranslations("footer");
 
   return {
-    demo: translate("demo"),
     tagline: translate("tagline"),
+  };
+}
+
+export function useFooterModeTranslations(mode: FooterMode) {
+  const translate = useTranslations("footer");
+
+  return {
+    modeLabel: translate(mode),
+    localOnly: translate("localOnly"),
   };
 }
 

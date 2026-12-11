@@ -1,3 +1,4 @@
+import FooterMode from "./footer-mode.component";
 import FooterStorageStatus from "./footer-storage-status.component";
 import { useFooterTranslations } from "./footer.functions";
 
@@ -12,7 +13,7 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.footer__group}>
-        <span>{translations.demo}</span>
+        <FooterMode />
         <span className={styles.footer__detail}>{translations.tagline}</span>
       </div>
       <div className={styles.footer__group}>
