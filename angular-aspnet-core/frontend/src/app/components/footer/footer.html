@@ -6,10 +6,7 @@
     <span class="footer__detail">{{ footerLabels.tagline }}</span>
   </div>
   <div class="footer__group">
-    <span class="footer__storage" role="status" [attr.title]="footerLabels.storageHint">
-      <span class="footer__dot" aria-hidden="true"></span>
-      {{ isWorkspaceSaved ? footerLabels.saved : footerLabels.session }}
-    </span>
+    <app-footer-storage-status />
     <span class="footer__detail">{{ versionLabel }}</span>
   </div>
 </footer>

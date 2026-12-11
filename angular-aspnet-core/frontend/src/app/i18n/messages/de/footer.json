@@ -3,5 +3,6 @@
   "tagline": "ZUM AUSEINANDERNEHMEN GEBAUT.",
   "saved": "Lokal gespeichert",
   "session": "Nur für diese Sitzung",
-  "storageHint": "Der Browser kann den Speicher leeren. Exportiere wichtige Daten."
+  "storageHint": "Der Browser kann lokal gespeicherte Daten löschen.",
+  "storageUnavailable": "Der Browserspeicher ist nicht verfügbar oder der Arbeitsbereich konnte nicht gelesen werden."
 }
