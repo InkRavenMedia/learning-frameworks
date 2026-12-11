@@ -20,6 +20,20 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## App mode
+
+The footer reads the server's app mode from `GET /api/app-info`. It defaults to
+`demo` when `APP_MODE` is unset. To start the project in live mode, run this from
+the repository root:
+
+```bash
+APP_MODE=live ./dev.sh nextjs
+```
+
+You can also put `APP_MODE=live` in `nextjs/.env.local` and restart the server.
+Set `APP_MODE=demo` to switch back. `GET /api/health` reports whether the Next.js
+server is responding.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
