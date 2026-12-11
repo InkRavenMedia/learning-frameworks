@@ -14,7 +14,7 @@ const versionLabel = `${displayName.toUpperCase()} / V${version}`
 <template>
   <footer :class="styles.footer">
     <div :class="styles.footer__group">
-      <span>{{ translations.demo }}</span>
+      <span>{{ translations.modeLabel }} · {{ translations.localOnly }}</span>
       <span :class="styles.footer__detail">{{ translations.tagline }}</span>
     </div>
     <div :class="styles.footer__group">

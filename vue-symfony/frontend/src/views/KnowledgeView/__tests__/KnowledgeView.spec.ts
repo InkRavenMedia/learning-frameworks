@@ -186,7 +186,7 @@ describe('Knowledge library', () => {
     await flushPromises()
     expect(fetch).toHaveBeenCalledWith('/api/documents', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: new Headers({ Accept: 'application/json', 'Content-Type': 'application/json' }),
       body: JSON.stringify({ name, text }),
     })
     expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
@@ -208,7 +208,7 @@ describe('Knowledge library', () => {
     expect(wrapper.get('.knowledge-document-list__row').text()).toContain(filename)
   })
 
-  it('opens a saved Symfony Markdown document in the read-only inspector', async () => {
+  it('opens saved Markdown read-only and reports when the document is missing', async () => {
     const name = 'Symfony notes.md'
     const text = 'Saved Markdown text.'
     const metadata = {
@@ -223,7 +223,9 @@ describe('Knowledge library', () => {
     vi.mocked(fetch).mockResolvedValueOnce(Response.json({ documents: [metadata] }))
     await openLibrary()
     await flushPromises()
-    expect(fetch).toHaveBeenCalledWith('/api/documents')
+    expect(fetch).toHaveBeenCalledWith('/api/documents', {
+      headers: new Headers({ Accept: 'application/json' }),
+    })
 
     const rows = wrapper.findAll<HTMLButtonElement>('.knowledge-document-list__row button')
     const serverRow = rows.find((row) => row.text().includes(name))
@@ -233,9 +235,19 @@ describe('Knowledge library', () => {
     vi.mocked(fetch).mockResolvedValueOnce(Response.json({ document: { metadata, text } }))
     await serverRow?.trigger('click')
     await flushPromises()
-    expect(fetch).toHaveBeenCalledWith('/api/documents/1', { signal: expect.any(AbortSignal) })
+    expect(fetch).toHaveBeenCalledWith('/api/documents/1', {
+      headers: new Headers({ Accept: 'application/json' }),
+      signal: expect.any(AbortSignal),
+    })
     const dialog = wrapper.get(`[role="dialog"][aria-label="${name}"]`)
     expect(dialog.get('pre').text()).toBe(text)
     expect(dialog.find('form').exists()).toBe(false)
+
+    await dialog.get('button').trigger('click')
+    vi.mocked(fetch).mockResolvedValueOnce(new Response(null, { status: 404 }))
+    await serverRow?.trigger('click')
+    await flushPromises()
+    expect(wrapper.find('[role="dialog"]').exists()).toBe(false)
+    expect(wrapper.get('[role="alert"]').text()).toBe(en.knowledge.errors.notFound)
   })
 })

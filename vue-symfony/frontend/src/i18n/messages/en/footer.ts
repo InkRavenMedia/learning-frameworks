@@ -1,5 +1,8 @@
 export default {
-  demo: 'DEMO MODE · LOCAL ONLY',
+  demo: 'DEMO MODE',
+  live: 'LIVE WORKSPACE',
+  unavailable: 'MODE UNAVAILABLE',
+  localOnly: 'LOCAL ONLY',
   tagline: 'BUILT TO BE TAKEN APART.',
   saved: 'Saved locally',
   session: 'Session only',

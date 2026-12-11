@@ -1,5 +1,8 @@
 export default {
-  demo: 'DEMO-MODUS · NUR LOKAL',
+  demo: 'DEMO-MODUS',
+  live: 'LIVE-ARBEITSBEREICH',
+  unavailable: 'MODUS NICHT VERFÜGBAR',
+  localOnly: 'NUR LOKAL',
   tagline: 'ZUM AUSEINANDERNEHMEN GEBAUT.',
   saved: 'Lokal gespeichert',
   session: 'Nur für diese Sitzung',

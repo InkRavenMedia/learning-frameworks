@@ -8,6 +8,7 @@ import { createMemoryHistory, createRouter } from 'vue-router'
 
 import { displayName, version } from '@/package.json'
 import App from '../App.vue'
+import Footer from '@/components/footer/Footer/Footer.vue'
 import indicatorStyles from '@/components/header/HeaderSettings/components/HeaderLocalIndicator/HeaderLocalIndicator.module.scss'
 import logoStyles from '@/components/header/HeaderLogo/HeaderLogo.module.scss'
 import ChatView from '@/views/ChatView/ChatView.vue'
@@ -23,7 +24,12 @@ import { WORKSPACE_STORAGE_STATUS } from '@/features/workspace/workspace-config'
 describe('App', () => {
   it('connects the header to the modal host and preserves the chat draft across page navigation', async () => {
     vi.stubGlobal('TextEncoder', TextEncoder)
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ documents: [] })))
+    const fetchApi = vi.fn((url: string) =>
+      Promise.resolve(
+        Response.json(url === '/api/app-info' ? { mode: 'live' } : { documents: [] }),
+      ),
+    )
+    vi.stubGlobal('fetch', fetchApi)
     localStorage.clear()
     initializeTheme()
     const pinia = createPinia()
@@ -64,6 +70,8 @@ describe('App', () => {
         'false',
       )
       const footer = wrapper.get('main.app-content + footer')
+      await flushPromises()
+      expect(footer.text()).toContain('LIVE WORKSPACE · LOCAL ONLY')
       expect(footer.get('[role="status"]').text()).toBe('Saved locally')
       expect(footer.text()).toContain(`${displayName.toUpperCase()} / V${version}`)
       const themeSwitch = wrapper.get('[role="switch"]')
@@ -110,6 +118,8 @@ describe('App', () => {
       await nextTick()
       expect(logo.attributes('aria-label')).toBe(`${displayName} – Startseite`)
       expect(footer.get('[role="status"]').text()).toBe('Nur für diese Sitzung')
+      expect(footer.text()).toContain('LIVE-ARBEITSBEREICH · NUR LOKAL')
+      expect(fetchApi.mock.calls.filter(([url]) => url === '/api/app-info')).toHaveLength(1)
     } finally {
       wrapper.unmount()
       useWorkspaceStore(pinia).$dispose()
@@ -117,6 +127,49 @@ describe('App', () => {
       vi.unstubAllGlobals()
       localStorage.removeItem('ai-lab.theme')
       initializeTheme()
+    }
+  })
+
+  it.each([
+    {
+      cause: 'the response has the wrong content type',
+      fetchAppInfo: async () =>
+        new Response(JSON.stringify({ mode: 'live' }), {
+          headers: { 'Content-Type': 'text/html' },
+        }),
+    },
+    {
+      cause: 'the response has an unsupported mode',
+      fetchAppInfo: async () => Response.json({ mode: 'unknown' }),
+    },
+    {
+      cause: 'the request fails',
+      fetchAppInfo: async () => {
+        throw new TypeError('Network unavailable')
+      },
+    },
+  ])('localizes the unavailable footer mode when $cause', async ({ fetchAppInfo }) => {
+    vi.stubGlobal('fetch', vi.fn(fetchAppInfo))
+    const i18n = createI18n({ legacy: false, locale: 'en', messages: { en, de } })
+    const wrapper = mount(Footer, {
+      global: {
+        plugins: [i18n],
+        stubs: { FooterStorageStatus: true },
+      },
+    })
+
+    try {
+      await flushPromises()
+      expect(wrapper.text()).toContain('MODE UNAVAILABLE')
+      expect(wrapper.text()).not.toContain('DEMO MODE')
+
+      i18n.global.locale.value = 'de'
+      await nextTick()
+      expect(wrapper.text()).toContain('MODUS NICHT VERFÜGBAR')
+      expect(wrapper.text()).not.toContain('DEMO-MODUS')
+    } finally {
+      wrapper.unmount()
+      vi.unstubAllGlobals()
     }
   })
 })

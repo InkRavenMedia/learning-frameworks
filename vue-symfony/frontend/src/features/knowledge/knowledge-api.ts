@@ -1,33 +1,59 @@
+import { fetchJson, HttpResponseError, isJsonObject } from '@/api/json/fetch'
+import { JSON_HEADERS } from '@/api/json/headers'
+
 import type { KnowledgeDocumentRow } from './knowledge-document-rows'
 
 export type KnowledgeDocumentDetail = KnowledgeDocumentRow & { text: string }
+
+function isKnowledgeDocumentRow(value: unknown): value is KnowledgeDocumentRow {
+  return (
+    isJsonObject(value) &&
+    typeof value.id === 'string' &&
+    typeof value.name === 'string' &&
+    (value.type === 'txt' || value.type === 'md') &&
+    (value.status === 'imported' ||
+      value.status === 'processing' ||
+      value.status === 'ready' ||
+      value.status === 'error') &&
+    typeof value.size === 'number' &&
+    Number.isInteger(value.size) &&
+    value.size >= 0 &&
+    typeof value.createdAt === 'string' &&
+    Number.isFinite(Date.parse(value.createdAt)) &&
+    typeof value.indexedPassages === 'number' &&
+    Number.isInteger(value.indexedPassages) &&
+    value.indexedPassages >= 0
+  )
+}
 
 export async function createKnowledgeDocument(input: {
   name: string
   text: string
 }): Promise<KnowledgeDocumentRow> {
-  const response = await fetch('/api/documents', {
+  const body = await fetchJson('/api/documents', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: JSON_HEADERS.contentType,
     body: JSON.stringify(input),
   })
 
-  if (!response.ok) {
-    throw new Error(`Could not save document (${response.status})`)
+  if (!isJsonObject(body) || !isKnowledgeDocumentRow(body.document)) {
+    throw new Error('Invalid document response')
   }
 
-  const body: { document: KnowledgeDocumentRow } = await response.json()
   return { ...body.document, readonly: true }
 }
 
 export async function fetchKnowledgeDocuments(): Promise<KnowledgeDocumentRow[]> {
-  const response = await fetch('/api/documents')
+  const body = await fetchJson('/api/documents')
 
-  if (!response.ok) {
-    throw new Error(`Could not load documents (${response.status})`)
+  if (
+    !isJsonObject(body) ||
+    !Array.isArray(body.documents) ||
+    !body.documents.every(isKnowledgeDocumentRow)
+  ) {
+    throw new Error('Invalid documents response')
   }
 
-  const body: { documents: KnowledgeDocumentRow[] } = await response.json()
   return body.documents.map((document) => ({ ...document, readonly: true }))
 }
 
@@ -35,14 +61,21 @@ export async function fetchKnowledgeDocument(
   id: string,
   signal: AbortSignal,
 ): Promise<KnowledgeDocumentDetail | undefined> {
-  const response = await fetch(`/api/documents/${encodeURIComponent(id)}`, { signal })
+  try {
+    const body = await fetchJson(`/api/documents/${encodeURIComponent(id)}`, { signal })
 
-  if (response.status === 404) return undefined
-  if (!response.ok) {
-    throw new Error(`Could not load document (${response.status})`)
+    if (
+      !isJsonObject(body) ||
+      !isJsonObject(body.document) ||
+      !isKnowledgeDocumentRow(body.document.metadata) ||
+      typeof body.document.text !== 'string'
+    ) {
+      throw new Error('Invalid document detail response')
+    }
+
+    return { ...body.document.metadata, text: body.document.text }
+  } catch (error) {
+    if (error instanceof HttpResponseError && error.status === 404) return undefined
+    throw error
   }
-
-  const body: { document: { metadata: KnowledgeDocumentRow; text: string } } = await response.json()
-
-  return { ...body.document.metadata, text: body.document.text }
 }
