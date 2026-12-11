@@ -9,7 +9,9 @@ export function useFooterTranslations() {
 
 export function useFooterStorageTranslations() {
 	return {
+		saved: m.footer_saved(),
 		session: m.footer_session(),
-		storageHint: m.footer_storage_hint()
+		storageHint: m.footer_storage_hint(),
+		storageUnavailable: m.footer_storage_unavailable()
 	};
 }

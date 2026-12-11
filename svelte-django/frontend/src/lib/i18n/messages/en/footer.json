@@ -4,5 +4,6 @@
 	"footer_tagline": "BUILT TO BE TAKEN APART.",
 	"footer_saved": "Saved locally",
 	"footer_session": "Session only",
-	"footer_storage_hint": "Browser storage is best-effort. Export important work."
+	"footer_storage_hint": "The browser may clear locally saved data.",
+	"footer_storage_unavailable": "Browser storage is unavailable or the workspace could not be read."
 }

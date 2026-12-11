@@ -4,5 +4,6 @@
 	"footer_tagline": "ZUM AUSEINANDERNEHMEN GEBAUT.",
 	"footer_saved": "Lokal gespeichert",
 	"footer_session": "Nur für diese Sitzung",
-	"footer_storage_hint": "Der Browser kann den Speicher leeren. Exportiere wichtige Daten."
+	"footer_storage_hint": "Der Browser kann lokal gespeicherte Daten löschen.",
+	"footer_storage_unavailable": "Der Browserspeicher ist nicht verfügbar oder der Arbeitsbereich konnte nicht gelesen werden."
 }
